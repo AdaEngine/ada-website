@@ -43,8 +43,8 @@ let termsAccepted = operatorSignIn
 let desktopRequestId: string | null = null
 let availability: Json = { cloudServicesAvailable: false, billingAvailable: false }
 
-function comingSoon() {
-  const section = panel(tr("Cloud Services will open soon."))
+function comingSoon(host?: HTMLElement) {
+  const section = panel(tr("Cloud Services will open soon."), host)
   section.classList.add('cloud-coming-soon')
   section.append(el('p', tr("Cloud Services are launching in selected countries first. You can create an account now. Payments, settings sync and publishing will become available when we launch in your region.")))
 }
@@ -92,7 +92,7 @@ function field(label: CloudText, type = 'text', value = '') {
   const wrapper = el('label', label), input = el('input'); input.type = type; input.value = value; wrapper.append(input)
   return { wrapper, input }
 }
-function panel(title: CloudText) { const section = el('section', '', 'cloud-panel'); section.append(el('h2', title)); root.append(section); return section }
+function panel(title: CloudText, host: HTMLElement = root) { const section = el('section', '', 'cloud-panel'); section.append(el('h2', title)); host.append(section); return section }
 function base64url(bytes: Uint8Array) { return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '') }
 async function pkce() {
   const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)))
@@ -127,8 +127,8 @@ function providerButton(provider: 'apple' | 'google') {
   }
   return node
 }
-function signIn() {
-  const section = panel(account ? tr("Link another sign-in method") : desktopRequestId ? tr("Sign in to Ada Editor") : tr("Sign in to Ada"))
+function signIn(host?: HTMLElement) {
+  const section = panel(account ? tr("Link another sign-in method") : desktopRequestId ? tr("Sign in to Ada Editor") : tr("Sign in to Ada"), host)
   section.classList.add(account ? 'cloud-link-identity' : 'cloud-signin')
   if (window.location.hostname.startsWith('store') || sessionStorage.getItem('ada.store.return')) section.append(link(tr("Return to Ada Store →"), '/store'))
   if (operatorSignIn) section.append(el('p', tr("Only existing organization operators can sign in."), 'cloud-signin-description'))
@@ -241,16 +241,16 @@ async function reloadAccount(message: CloudText) {
 }
 
 /** Access is granted by the provider's notification to the server, never by the browser result. */
-async function subscribe(planID: string) {
+async function subscribe(planID: string, report: (message: CloudText) => void) {
   const checkout = await api('/billing/checkout', 'POST', { plan: planID, autoRenewConsent: true, termsVersion: legal.version, email: account?.email || undefined })
   const widget = await loadPaymentWidget()
   const result = await new widget.CloudPayments().start(checkout.intentParams)
   if (result?.status !== 'success') {
-    if (result?.type !== 'cancel') status(tr("The payment did not go through. No access was changed."))
+    if (result?.type !== 'cancel') report(tr("The payment did not go through. No access was changed."))
     return
   }
   const epoch = renderEpoch
-  status(tr("Payment received. Activating your plan…"))
+  report(tr("Payment received. Activating your plan…"))
   for (let attempt = 0; attempt < 10; attempt++) {
     const billing = await api('/billing')
     if (epoch !== renderEpoch) return
@@ -258,29 +258,40 @@ async function subscribe(planID: string) {
     await new Promise(resolve => setTimeout(resolve, 2000))
     if (epoch !== renderEpoch) return
   }
-  status(tr("Payment is being processed. Refresh this page in a minute."))
+  report(tr("Payment is being processed. Refresh this page in a minute."))
 }
 
 function planChoice(section: HTMLElement) {
-  section.append(el('h3', tr("Choose a plan")))
   let selected: string = 'pro'
+  const cards = el('div', '', 'cloud-plans')
   for (const plan of cloudPaidPlans) {
-    const row = el('label', '', 'cloud-agreement'), radio = el('input')
+    const card = el('label', '', 'cloud-plan'), radio = el('input')
     radio.type = 'radio'; radio.name = 'cloud-plan'; radio.value = plan.id; radio.checked = plan.id === selected
     radio.onchange = () => { selected = plan.id }
     const number = (value: number) => () => formatPlanNumber(value, cloudLanguage() === 'ru' ? 'ru' : 'en')
-    row.append(radio, el('span', tr("{0} · {1} ₽ per month · {2} AI credits", plan.name, number(plan.priceRUB), number(plan.monthlyCredits))))
-    section.append(row)
+    const price = el('span', '', 'cloud-plan-price'), amount = el('strong', tr("{0} ₽", number(plan.priceRUB)))
+    price.append(amount, el('span', tr("per month")))
+    card.append(radio, el('span', plan.name, 'cloud-plan-name'), price, el('span', tr("{0} AI credits a month", number(plan.monthlyCredits)), 'cloud-plan-credits'))
+    cards.append(card)
   }
   const agreement = el('label', '', 'cloud-agreement'), checkbox = el('input')
   checkbox.type = 'checkbox'
   const text = el('span'); text.append(sentence('I accept the {0} and agree to a monthly charge for the selected plan until I turn off renewal.', link(tr("Public offer"), '/legal/offer')))
   agreement.append(checkbox, text)
+  // The result stays next to the button: the page notice is out of sight after the payment form closes.
+  const note = el('p', '', 'cloud-plan-note')
+  note.setAttribute('role', 'status')
+  const report = (message: CloudText) => setText(note, message)
   const pay = button(tr("Subscribe monthly"), async () => {
-    if (!checkbox.checked) throw new CloudPanelError("Accept the offer and monthly renewal before paying.")
-    await subscribe(selected)
+    report('')
+    try {
+      if (!checkbox.checked) throw new CloudPanelError("Accept the offer and monthly renewal before paying.")
+      await subscribe(selected, report)
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'AbortError')) report(errorText(error))
+    }
   })
-  section.append(agreement, pay)
+  section.append(cards, el('p', tr("Paid plans: one active build per project · five uploads per day · 10 GB game traffic per month"), 'cloud-muted cloud-plan-limits'), agreement, pay, note)
 }
 
 /** Renewal can be turned off in any region and even when new purchases are closed. */
@@ -296,7 +307,7 @@ function webSubscriptionControls(section: HTMLElement, billing: Json) {
     return
   }
   if (web?.status === 'PastDue') section.append(el('p', tr("The last charge failed. We will retry unless you turn off renewal.")))
-  else if (web?.nextPaymentAt) section.append(el('p', tr("Next charge: {0}", () => (new Date(web.nextPaymentAt * 1000).toLocaleDateString(cloudLanguage()))), 'cloud-muted'))
+  else if (web?.nextPaymentAt) section.append(el('p', tr("Next charge: {0}", () => (new Date(web.nextPaymentAt * 1000).toLocaleDateString(cloudLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }))), 'cloud-muted'))
   section.append(button(tr("Turn off automatic renewal"), async () => {
     if (!confirm(cloudMessage('Turn off automatic renewal? Your plan stays active until the end of the paid period.'))) return
     const result = await api('/billing/subscription/cancel', 'POST', {})
@@ -304,46 +315,82 @@ function webSubscriptionControls(section: HTMLElement, billing: Json) {
   }, true))
 }
 
+const sectionStorageKey = 'ada.cloud.section'
+/** Account pages keep every section mounted; the menu only decides which one is visible. */
+function accountSections(entries: [id: string, label: CloudText][]) {
+  const layout = el('div', '', 'cloud-account'), menu = el('nav', '', 'cloud-account-nav'), content = el('div', '', 'cloud-account-content')
+  textAttribute(menu, 'aria-label', tr("Account sections"))
+  const sections = new Map<string, HTMLElement>(), tabs = new Map<string, HTMLButtonElement>()
+  const show = (id: string) => {
+    for (const [key, node] of sections) node.hidden = key !== id
+    for (const [key, tab] of tabs) key === id ? tab.setAttribute('aria-current', 'page') : tab.removeAttribute('aria-current')
+  }
+  for (const [id, label] of entries) {
+    const tab = el('button', label, 'cloud-account-tab'), node = el('div', '', 'cloud-account-section')
+    tab.type = 'button'; node.dataset.section = id
+    tab.onclick = () => { sessionStorage.setItem(sectionStorageKey, id); status(''); show(id) }
+    tabs.set(id, tab); sections.set(id, node); menu.append(tab); content.append(node)
+  }
+  const saved = sessionStorage.getItem(sectionStorageKey)
+  show(saved && sections.has(saved) ? saved : entries[0][0])
+  layout.append(menu, content); root.append(layout)
+  return (id: string) => sections.get(id)!
+}
+
 async function dashboard() {
   if (!account) { if (!availability.cloudServicesAvailable) comingSoon(); signIn(); return }
-  const profile = panel(tr("Your account"))
+  const billing = await api('/billing')
+  availability = billing.availability ?? availability
+  const cloudAvailable = availability.cloudServicesAvailable === true
+  const section = accountSections([
+    ['profile', tr("Profile")],
+    ['plan', tr("Plan")],
+    ...(cloudAvailable ? [['editor', tr("Editor")] as [string, CloudText]] : []),
+    ['security', tr("Sign-in and security")],
+  ])
+  const profile = panel(tr("Your account"), section('profile'))
   const name = field(tr("Display name"), 'text', account.name)
   profile.append(name.wrapper, el('p', account.email ?? ''), button(tr("Save name"), async () => { account = await api('/me', 'PATCH', { name: name.input.value }); status(tr("Saved")) }))
   const accountID = el('div', '', 'cloud-row')
   accountID.append(el('code', account.id), button(tr("Copy account ID"), async () => { await navigator.clipboard.writeText(account!.id); status(tr("Account ID copied.")) }, true))
   profile.append(el('p', tr("Account ID"), 'cloud-muted'), accountID)
-  const billing = await api('/billing')
-  availability = billing.availability ?? availability
-  if (availability.cloudServicesAvailable === true) {
-  const plan = panel(billing.pro ? cloudPaidPlans.find(item => item.id === billing.plan)?.name ?? 'Cloud Pro' : tr("Free"))
-  plan.append(el('p', billing.pro ? tr("Paid access until {0}", () => (new Date(billing.expiresAt * 1000).toLocaleString(cloudLanguage()))) : tr("Sync your editor settings for free. Paid plans add web build publishing and Cloud AI.")))
-  plan.append(el('p', tr("Paid plans: one active build per project · five uploads per day · 10 GB game traffic per month")))
+  if (cloudAvailable) {
+  const plan = panel(billing.pro ? cloudPaidPlans.find(item => item.id === billing.plan)?.name ?? 'Cloud Pro' : tr("Free"), section('plan'))
+  plan.prepend(el('span', tr("Current plan"), 'cloud-eyebrow'))
+  plan.append(el('p', billing.pro ? tr("Paid access until {0}", () => (new Date(billing.expiresAt * 1000).toLocaleDateString(cloudLanguage(), { day: 'numeric', month: 'long', year: 'numeric' }))) : tr("Sync your editor settings for free. Paid plans add web build publishing and Cloud AI.")))
+  const canChoosePlan = !!billing.webCheckoutAvailable && availability.billingAvailable === true && !billing.paidPro && !billing.accessSuspended
+  // The plan picker lists the limits itself.
+  if (!canChoosePlan) plan.append(el('p', tr("Paid plans: one active build per project · five uploads per day · 10 GB game traffic per month"), 'cloud-muted'))
   if (billing.providers?.includes('apple')) plan.append(link(tr("Manage App Store subscription"), 'https://apps.apple.com/account/subscriptions'))
   webSubscriptionControls(plan, billing)
   if (!billing.webCheckoutAvailable || availability.billingAvailable !== true) plan.append(el('p', tr("Web payments are not available yet. App Store purchases are managed in Ada Editor."), 'cloud-muted'))
-  else if (!billing.paidPro && !billing.accessSuspended) planChoice(plan)
-  const settings = panel(tr("Editor settings"))
+  else if (canChoosePlan) planChoice(panel(tr("Choose a plan"), section('plan')))
+  const settings = panel(tr("Editor settings"), section('editor'))
   settings.append(button(tr("Show synced settings"), async () => {
     const snapshot = await api('/settings'); const pre = el('pre', JSON.stringify(snapshot.values, null, 2)); settings.querySelector('pre')?.remove(); settings.append(pre)
   }, true))
   } else {
-    comingSoon()
+    comingSoon(section('profile'))
     // Existing subscriptions remain manageable; projects and builds live in My Projects.
-    const management = panel(tr("Existing subscription"))
+    const management = panel(tr("Existing subscription"), section('plan'))
     management.append(link(tr("Manage App Store subscription"), 'https://apps.apple.com/account/subscriptions'))
     webSubscriptionControls(management, billing)
   }
-  signIn()
-  const sessions = panel(tr("Devices and account access"))
+  signIn(section('security'))
+  const sessions = panel(tr("Devices and account access"), section('security'))
   for (const session of await api('/auth/sessions')) {
     if (session.revoked) continue
     const row = el('div', '', 'cloud-row')
     row.append(el('span', tr("Signed in {0}", () => (new Date(session.createdAt * 1000).toLocaleString(cloudLanguage())))), button(tr("Revoke"), async () => { await api(`/auth/sessions/${encodeURIComponent(session.id)}`, 'DELETE'); row.remove() }, true)); sessions.append(row)
   }
-  sessions.append(button(tr("Sign out on all devices"), async () => { await api('/auth/logout', 'POST', {}); account = null; termsAccepted = false; await renderCloud(root.parentElement!) }, true), button(tr("Delete account"), async () => {
+  sessions.append(button(tr("Sign out on all devices"), async () => { await api('/auth/logout', 'POST', {}); account = null; termsAccepted = false; await renderCloud(root.parentElement!) }, true))
+  const removal = panel(tr("Delete account"), section('security'))
+  const remove = button(tr("Delete account"), async () => {
     if (!confirm(cloudMessage('Delete your account, synced settings and game publications? A web subscription is cancelled automatically; manage an App Store subscription in your Apple account.'))) return
     await api('/me', 'DELETE'); account = null; termsAccepted = false; await renderCloud(root.parentElement!)
-  }, true))
+  }, true)
+  remove.classList.add('cloud-danger')
+  removal.append(remove)
 }
 async function uploadProjectBuild(section: HTMLElement, project: Json, pro: boolean) {
   const title = el('div', '', 'cloud-section-heading')

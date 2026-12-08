@@ -71,6 +71,41 @@
 
 .cloud-panel [hidden] { display: none !important; }
 
+/* Inside Playground the host frame supplies the background and the spacing. */
+.ada-cloud.cloud-embedded { background: transparent; }
+.cloud-embedded .cloud-main { padding: 0; }
+
+.cloud-account { display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); gap: 24px; align-items: start; width: 100%; }
+.cloud-account-nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 16px; }
+.cloud-account-tab { min-height: 44px; padding: 10px 14px; border: 0; border-left: 2px solid transparent; background: transparent; color: var(--muted); font: 500 14px/1.4 var(--font-body); text-align: left; cursor: pointer; }
+.cloud-account-tab:hover { color: var(--fg); background: var(--surface-hover); }
+.cloud-account-tab[aria-current=page] { color: var(--fg); background: var(--accent-muted); border-left-color: var(--accent); }
+.cloud-account-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cloud-account-section { display: grid; gap: 24px; min-width: 0; }
+.cloud-account-section[hidden] { display: none; }
+.cloud-embedded .cloud-account-tab { border-radius: 10px; border-left: 0; }
+.cloud-link-identity > :is(.cloud-provider-actions, .cloud-auth-divider, .cloud-auth-fields) { max-width: 440px; }
+@media (max-width: 820px) {
+  .cloud-account { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .cloud-account-nav { position: static; flex-direction: row; overflow-x: auto; }
+  .cloud-account-tab { flex: 0 0 auto; border-left: 0; white-space: nowrap; }
+}
+
+.cloud-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; width: 100%; }
+.cloud-panel .cloud-plan { position: relative; display: flex; flex-direction: column; gap: 10px; max-width: none; padding: 20px; border: 1px solid var(--border); background: var(--code-bg); font-weight: 400; cursor: pointer; transition: border-color .15s, background .15s; }
+.cloud-panel .cloud-plan:hover { border-color: var(--muted); }
+.cloud-panel .cloud-plan:has(input:checked) { border-color: var(--accent); background: var(--accent-muted); box-shadow: inset 0 0 0 1px var(--accent); }
+.cloud-panel .cloud-plan:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.cloud-panel .cloud-plan input { position: absolute; top: 18px; right: 18px; margin: 0; }
+.cloud-plan-name { padding-right: 32px; font-size: 16px; font-weight: 600; }
+.cloud-plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; color: var(--muted); }
+.cloud-plan-price strong { color: var(--fg); font-size: 32px; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
+.cloud-plan-credits { color: var(--muted); }
+.cloud-plan-limits { font-size: 14px; }
+.cloud-plan-note:empty { display: none; }
+.cloud-embedded .cloud-plan { border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .cloud-panel .cloud-plan { transition: none; } }
+
 .cloud-projects-layout { display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .cloud-projects-sidebar { padding: 20px; gap: 16px; position: sticky; top: 80px; }
 .cloud-projects-sidebar-header, .cloud-project-detail-header, .cloud-build-summary, .cloud-build-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }

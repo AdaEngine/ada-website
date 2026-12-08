@@ -159,6 +159,16 @@ test('a plan is bought only after consent, through the payment widget', () => ac
   assert.deepEqual(posts[0].body, { plan: 'max', autoRenewConsent: true, termsVersion: '2026-10-24', email: 'qa@example.test' });
   assert.deepEqual(started, [{ externalId: 'order-1' }]);
 }));
+test('the account is split into sections and the chosen one is kept', () => accountWith({ pro: false, webCheckoutAvailable: true }, async ({ w, host, click }) => {
+  const visible = () => [...host.querySelectorAll('.cloud-account-section')].filter(node => !node.hidden).map(node => node.dataset.section);
+  assert.deepEqual([...host.querySelectorAll('.cloud-account-tab')].map(node => node.textContent), ['Profile', 'Plan', 'Editor', 'Sign-in and security']);
+  assert.deepEqual(visible(), ['profile']);
+  host.querySelectorAll('.cloud-account-tab')[1].onclick(new w.MouseEvent('click'));
+  assert.deepEqual(visible(), ['plan']);
+  assert(host.querySelector('[data-section=plan] input[name=cloud-plan]'));
+  assert(host.querySelector('[data-section=security] .cloud-danger'));
+  assert.equal(sessionStorage.getItem('ada.cloud.section'), 'plan');
+}));
 test('a paid web subscriber can turn off renewal and is not offered another plan', () => accountWith({ pro: true, paidPro: true, plan: 'lite', expiresAt: 1900000000, providers: ['cloudpayments'], webCheckoutAvailable: true, webSubscription: { autoRenew: true, status: 'Active', nextPaymentAt: 1900000000 } }, async ({ w, host, posts, click }) => {
   assert(host.textContent.includes('Cloud Lite'));
   assert.equal(host.querySelector('input[name=cloud-plan]'), null);
