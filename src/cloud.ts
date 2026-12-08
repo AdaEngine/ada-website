@@ -7,6 +7,7 @@ import { renderTestAccess } from './cloudTestAccess'
 import { rememberPlaygroundReturn, takePlaygroundReturn, clearPlaygroundReturn } from './cloudReturn'
 import { playgroundURL } from './routing'
 import { restoreBrowserSession } from './browserSSO'
+import { cloudPaidPlans, formatPlanNumber } from './cloudPlans'
 
 type Json = { [key: string]: any }
 const apiBase = (import.meta.env.VITE_CLOUD_API_URL as string | undefined) ?? ''
@@ -218,6 +219,91 @@ async function approveEditorSignIn() {
     button(tr("Cancel"), async () => { sessionStorage.removeItem('ada.cloud.desktop'); desktopRequestId = null; history.replaceState({}, '', panelURL('/cloud')); await renderCloud(root.parentElement!) }, true))
 }
 
+// Loaded only from the provider and only when a payment starts; card data never reaches Ada.
+const paymentWidgetURL = 'https://widget.cloudpayments.ru/bundles/cloudpayments.js'
+type PaymentWidget = { CloudPayments: new () => { start(params: unknown): Promise<{ type?: string; status?: string }> } }
+function loadPaymentWidget(): Promise<PaymentWidget> {
+  const host = window as unknown as { cp?: PaymentWidget }
+  if (host.cp) return Promise.resolve(host.cp)
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    const fail = () => { script.remove(); reject(new CloudPanelError("The payment form could not be loaded. Please try again.")) }
+    script.src = paymentWidgetURL
+    script.onload = () => { if (host.cp) resolve(host.cp); else fail() }
+    script.onerror = fail
+    document.head.append(script)
+  })
+}
+
+async function reloadAccount(message: CloudText) {
+  await renderCloud(root.parentElement!)
+  status(message)
+}
+
+/** Access is granted by the provider's notification to the server, never by the browser result. */
+async function subscribe(planID: string) {
+  const checkout = await api('/billing/checkout', 'POST', { plan: planID, autoRenewConsent: true, termsVersion: legal.version, email: account?.email || undefined })
+  const widget = await loadPaymentWidget()
+  const result = await new widget.CloudPayments().start(checkout.intentParams)
+  if (result?.status !== 'success') {
+    if (result?.type !== 'cancel') status(tr("The payment did not go through. No access was changed."))
+    return
+  }
+  const epoch = renderEpoch
+  status(tr("Payment received. Activating your plan…"))
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const billing = await api('/billing')
+    if (epoch !== renderEpoch) return
+    if (billing.paidPro) { await renderCloud(root.parentElement!); return }
+    await new Promise(resolve => setTimeout(resolve, 2000))
+    if (epoch !== renderEpoch) return
+  }
+  status(tr("Payment is being processed. Refresh this page in a minute."))
+}
+
+function planChoice(section: HTMLElement) {
+  section.append(el('h3', tr("Choose a plan")))
+  let selected: string = 'pro'
+  for (const plan of cloudPaidPlans) {
+    const row = el('label', '', 'cloud-agreement'), radio = el('input')
+    radio.type = 'radio'; radio.name = 'cloud-plan'; radio.value = plan.id; radio.checked = plan.id === selected
+    radio.onchange = () => { selected = plan.id }
+    const number = (value: number) => () => formatPlanNumber(value, cloudLanguage() === 'ru' ? 'ru' : 'en')
+    row.append(radio, el('span', tr("{0} · {1} ₽ per month · {2} AI credits", plan.name, number(plan.priceRUB), number(plan.monthlyCredits))))
+    section.append(row)
+  }
+  const agreement = el('label', '', 'cloud-agreement'), checkbox = el('input')
+  checkbox.type = 'checkbox'
+  const text = el('span'); text.append(sentence('I accept the {0} and agree to a monthly charge for the selected plan until I turn off renewal.', link(tr("Public offer"), '/legal/offer')))
+  agreement.append(checkbox, text)
+  const pay = button(tr("Subscribe monthly"), async () => {
+    if (!checkbox.checked) throw new CloudPanelError("Accept the offer and monthly renewal before paying.")
+    await subscribe(selected)
+  })
+  section.append(agreement, pay)
+}
+
+/** Renewal can be turned off in any region and even when new purchases are closed. */
+function webSubscriptionControls(section: HTMLElement, billing: Json) {
+  const web = billing.webSubscription
+  const paidOnWeb = !!billing.providers?.includes('cloudpayments')
+  if (web?.cancelPending) {
+    section.append(el('p', tr("Turning off automatic renewal is still being processed. No new charge will be accepted."), 'cloud-muted'))
+    return
+  }
+  if (!web?.autoRenew && !(paidOnWeb && !web)) {
+    if (paidOnWeb) section.append(el('p', tr("Automatic renewal is off. Your plan stays active until the end of the paid period."), 'cloud-muted'))
+    return
+  }
+  if (web?.status === 'PastDue') section.append(el('p', tr("The last charge failed. We will retry unless you turn off renewal.")))
+  else if (web?.nextPaymentAt) section.append(el('p', tr("Next charge: {0}", () => (new Date(web.nextPaymentAt * 1000).toLocaleDateString(cloudLanguage()))), 'cloud-muted'))
+  section.append(button(tr("Turn off automatic renewal"), async () => {
+    if (!confirm(cloudMessage('Turn off automatic renewal? Your plan stays active until the end of the paid period.'))) return
+    const result = await api('/billing/subscription/cancel', 'POST', {})
+    await reloadAccount(result.webSubscription?.cancelPending ? tr("Turning off automatic renewal is still being processed. No new charge will be accepted.") : tr("Automatic renewal is off. Your plan stays active until the end of the paid period."))
+  }, true))
+}
+
 async function dashboard() {
   if (!account) { if (!availability.cloudServicesAvailable) comingSoon(); signIn(); return }
   const profile = panel(tr("Your account"))
@@ -229,12 +315,13 @@ async function dashboard() {
   const billing = await api('/billing')
   availability = billing.availability ?? availability
   if (availability.cloudServicesAvailable === true) {
-  const plan = panel(billing.pro ? tr("Ada Pro") : tr("Free"))
-  plan.append(el('p', billing.pro ? tr("Paid access until {0}", () => (new Date(billing.expiresAt * 1000).toLocaleString(cloudLanguage()))) : tr("Sync your editor settings for free. Pro adds web build publishing.")))
-  plan.append(el('p', tr("Pro: one active build per project · five uploads per day · 10 GB game traffic per month")))
+  const plan = panel(billing.pro ? cloudPaidPlans.find(item => item.id === billing.plan)?.name ?? 'Cloud Pro' : tr("Free"))
+  plan.append(el('p', billing.pro ? tr("Paid access until {0}", () => (new Date(billing.expiresAt * 1000).toLocaleString(cloudLanguage()))) : tr("Sync your editor settings for free. Paid plans add web build publishing and Cloud AI.")))
+  plan.append(el('p', tr("Paid plans: one active build per project · five uploads per day · 10 GB game traffic per month")))
   if (billing.providers?.includes('apple')) plan.append(link(tr("Manage App Store subscription"), 'https://apps.apple.com/account/subscriptions'))
-  if (billing.webCheckoutAvailable && availability.billingAvailable === true) plan.append(button(tr("Subscribe monthly"), async () => { const checkout = await api('/billing/checkout', 'POST', {}); window.location.assign(checkout.url) }))
-  else plan.append(el('p', tr("Web payments are not available yet. App Store purchases are managed in Ada Editor."), 'cloud-muted'))
+  webSubscriptionControls(plan, billing)
+  if (!billing.webCheckoutAvailable || availability.billingAvailable !== true) plan.append(el('p', tr("Web payments are not available yet. App Store purchases are managed in Ada Editor."), 'cloud-muted'))
+  else if (!billing.paidPro && !billing.accessSuspended) planChoice(plan)
   const settings = panel(tr("Editor settings"))
   settings.append(button(tr("Show synced settings"), async () => {
     const snapshot = await api('/settings'); const pre = el('pre', JSON.stringify(snapshot.values, null, 2)); settings.querySelector('pre')?.remove(); settings.append(pre)
@@ -244,6 +331,7 @@ async function dashboard() {
     // Existing subscriptions remain manageable; projects and builds live in My Projects.
     const management = panel(tr("Existing subscription"))
     management.append(link(tr("Manage App Store subscription"), 'https://apps.apple.com/account/subscriptions'))
+    webSubscriptionControls(management, billing)
   }
   signIn()
   const sessions = panel(tr("Devices and account access"))
@@ -253,7 +341,7 @@ async function dashboard() {
     row.append(el('span', tr("Signed in {0}", () => (new Date(session.createdAt * 1000).toLocaleString(cloudLanguage())))), button(tr("Revoke"), async () => { await api(`/auth/sessions/${encodeURIComponent(session.id)}`, 'DELETE'); row.remove() }, true)); sessions.append(row)
   }
   sessions.append(button(tr("Sign out on all devices"), async () => { await api('/auth/logout', 'POST', {}); account = null; termsAccepted = false; await renderCloud(root.parentElement!) }, true), button(tr("Delete account"), async () => {
-    if (!confirm(cloudMessage('Delete your account, synced settings and game publications? Subscription cancellation is managed separately with your payment provider.'))) return
+    if (!confirm(cloudMessage('Delete your account, synced settings and game publications? A web subscription is cancelled automatically; manage an App Store subscription in your Apple account.'))) return
     await api('/me', 'DELETE'); account = null; termsAccepted = false; await renderCloud(root.parentElement!)
   }, true))
 }
@@ -296,7 +384,7 @@ async function uploadProjectBuild(section: HTMLElement, project: Json, pro: bool
   })
   upload.disabled = !pro
   section.append(zip.wrapper, modeLabel, progress, upload)
-  if (!pro) section.append(el('p', tr("Publishing requires an active Pro subscription."), 'cloud-muted'))
+  if (!pro) section.append(el('p', tr("Publishing requires an active paid plan."), 'cloud-muted'))
 }
 
 async function createProjectForm(host: HTMLElement) {

@@ -124,3 +124,45 @@ test('mounted OTP prompt preserves its flow, code and user email while language 
     } finally { stop(); }
   }, false, locale.options);
 });
+
+// Billing: the server decides what may be bought; the browser only starts the provider's widget.
+async function accountWith(billing, run) {
+  const w = new Window({ url: 'http://localhost:8080/account' });
+  for (const key of ['window', 'document', 'location', 'navigator', 'HTMLElement', 'Element', 'sessionStorage', 'history']) Object.defineProperty(globalThis, key, { value: key === 'window' ? w : w[key], configurable: true });
+  const posts = [];
+  globalThis.fetch = async (url, init = {}) => {
+    if (init.method === 'POST') {
+      posts.push({ url: String(url), body: JSON.parse(init.body) });
+      if (url === '/v1/billing/checkout') return Response.json({ intentParams: { externalId: 'order-1' } });
+      return Response.json({ webSubscription: { autoRenew: false, cancelPending: false } });
+    }
+    const data = ({ '/v1/me': { id: 'owner', name: 'Creator', email: 'qa@example.test' }, '/v1/legal': {}, '/v1/availability': { cloudServicesAvailable: true, billingAvailable: true }, '/v1/billing': billing, '/v1/auth/sessions': [] })[url];
+    if (data === undefined) throw new Error(`Unexpected API: ${url}`);
+    return Response.json(url === '/v1/billing' ? { availability: { cloudServicesAvailable: true, billingAvailable: true }, ...data } : data);
+  };
+  const host = document.createElement('div'); document.body.append(host);
+  const cleanup = mountCloudPanel(host, { onNavigate: async () => {} });
+  const click = async text => { const node = [...host.querySelectorAll('button')].find(item => item.textContent === text); assert(node, `button ${text}`); await node.onclick(new w.MouseEvent('click')); await settle(); };
+  try { await settle(); await run({ w, host, posts, click }); } finally { cleanup(); await w.happyDOM.close(); }
+}
+test('a plan is bought only after consent, through the payment widget', () => accountWith({ pro: false, webCheckoutAvailable: true }, async ({ w, host, posts, click }) => {
+  const started = [];
+  w.cp = { CloudPayments: class { async start(params) { started.push(params); return { type: 'cancel', status: 'cancel' }; } } };
+  assert.equal(host.querySelectorAll('input[name=cloud-plan]').length, 3);
+  assert(host.querySelector('a[href="/legal/offer"]'));
+  await click('Subscribe monthly');
+  assert.equal(posts.length, 0);
+  assert(host.textContent.includes('Accept the offer and monthly renewal before paying.'));
+  const max = host.querySelector('input[value=max]'); max.checked = true; max.dispatchEvent(new w.Event('change'));
+  host.querySelector('input[type=checkbox]').checked = true;
+  await click('Subscribe monthly');
+  assert.deepEqual(posts[0].body, { plan: 'max', autoRenewConsent: true, termsVersion: '2026-10-24', email: 'qa@example.test' });
+  assert.deepEqual(started, [{ externalId: 'order-1' }]);
+}));
+test('a paid web subscriber can turn off renewal and is not offered another plan', () => accountWith({ pro: true, paidPro: true, plan: 'lite', expiresAt: 1900000000, providers: ['cloudpayments'], webCheckoutAvailable: true, webSubscription: { autoRenew: true, status: 'Active', nextPaymentAt: 1900000000 } }, async ({ w, host, posts, click }) => {
+  assert(host.textContent.includes('Cloud Lite'));
+  assert.equal(host.querySelector('input[name=cloud-plan]'), null);
+  w.confirm = globalThis.confirm = () => true;
+  await click('Turn off automatic renewal');
+  assert.equal(posts[0].url, '/v1/billing/subscription/cancel');
+}));
