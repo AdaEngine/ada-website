@@ -12,7 +12,7 @@
     "pretest": "npm run geo",
     "preview": "vite preview",
     "test": "node src/routing.test.ts && node --test --test-concurrency=1 scripts/auth-contracts.test.mjs scripts/browser-sso.test.mjs scripts/cloud-panels.test.mjs scripts/localization.test.mjs",
-    "postbuild": "node scripts/generate-static-pages.mjs",
+    "postbuild": "node scripts/generate-static-pages.mjs && node scripts/publish-release-page.mjs",
     "build:store": "tsc -b && vite build --config vite.store.config.ts",
     "build:console": "tsc -b && vite build --config vite.console.config.ts",
     "dev:cloud": "npm run build:cloud && vite --config vite.cloud.config.ts",

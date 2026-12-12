@@ -531,4 +531,3 @@ scene.render.filepath = str(Path(tempfile.gettempdir())/'ada-release-preview.png
 scene.view_settings.view_transform = 'AgX'
 scene.view_settings.look = 'AgX - Medium High Contrast'
 bpy.ops.render.render(write_still=True)
-

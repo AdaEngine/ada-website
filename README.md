@@ -4,7 +4,7 @@
 
 The site is built with Vite and deployed to GitHub Pages through `.github/workflows/pages.yml`.
 
-The workflow runs on pushes to `main` or `master`, installs dependencies with `npm ci`, runs `npm run test`, builds the static bundle with `npm run build`, and publishes `dist` to `AdaEngine/adaengine.github.io`.
+The workflow runs on pushes to `main` or `master`, installs dependencies with `npm ci` and `npm ci --prefix release-preview`, runs `npm run test`, builds the static bundle with `npm run build`, and publishes `dist` to `AdaEngine/adaengine.github.io`.
 
 The production site is published at `https://adaengine.org/`, so the Vite base path defaults to `/`. The `AdaEngine/adaengine.github.io` repository owns the custom domain, and this repository only builds and pushes the generated site there. Use `VITE_BASE_PATH` only for explicit non-root preview deployments.
 
@@ -101,7 +101,7 @@ Creator-provided asset names, descriptions and reviews remain unchanged.
 UI translations live in `src/locales/ru.json`, keyed by the English source copy.
 Use `t('English source copy')` for new website text; untranslated keys fall back
 to English. Product names, source code, and documentation links stay intact.
-The two release articles remain English and show a notice on Russian pages.
+Release articles are written in English and show a notice on Russian pages.
 
 `npm run build` generates static entry points for both languages, with localized
 metadata, canonical URLs and `hreflang` links. `npm run geo` includes both language

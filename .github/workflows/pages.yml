@@ -62,6 +62,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            release-preview/package-lock.json
 
       - name: Install Swift WASM SDK
         if: env.BUILD_DEMOS == 'true'
@@ -78,6 +81,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --include=dev
+
+      - name: Install release page dependencies
+        run: npm ci --include=dev --prefix release-preview
 
       - name: Test
         run: npm run test

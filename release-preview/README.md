@@ -1,6 +1,6 @@
 # AdaEngine 1.1.0 release page draft
 
-This is a local preview project. It is separate from the website build and deployment.
+This project provides the AdaEngine 1.1.0 article and its AdaScript companion. The main website build assembles their public routes in `scripts/publish-release-page.mjs`.
 
 From this directory, install dependencies with `npm ci`. Start the page with
 `npm run dev -- --host 127.0.0.1 --port 4326` and open
@@ -23,12 +23,17 @@ off and on. The preview imports the public website's shared theme from
 
 Feature summaries, source links, and tile ordering live in `src/content.js`.
 
-The **Read more** links use the static DocC preview in development and the
-public documentation origin in a release build. Generate the AdaEngine catalog
-with DocC's static hosting transform and `--hosting-base-path reference`, then
-place the generated site's contents in `public/reference/` for local preview.
-The source is `Sources/AdaEngine/AdaEngine.docc/Articles/Release110Guides.md` in
-the engine checkout. The generated folder is ignored by Git.
+The **Read more** links use the static DocC export at `/reference/`. Build the
+engine catalog with DocC's static hosting transform and
+`--hosting-base-path reference`, then place the generated site's contents in
+`public/reference/` for local preview. The main website extracts the checked-in
+`release-reference.tar.gz` into `dist/reference/`. Update the archive from
+the same generated folder with
+`tar -czf release-reference.tar.gz -C public/reference .`.
+
+The feature guide source is
+`Sources/AdaEngine/AdaEngine.docc/Articles/Release110Guides.md` in the engine
+checkout.
 
 The CSG and Tweaks tiles use cropped Windows Ada Studio captures from
 `2c8b930e`. The Meshlets tile uses the Sponza meshlet debug map from the
