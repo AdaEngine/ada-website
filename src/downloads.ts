@@ -1,6 +1,10 @@
 export type DesktopPlatform = 'windows' | 'macos' | 'linux'
 export type ReleaseAsset = { name: string; url: string }
 export type DownloadRelease = { version: string; url: string; assets: ReleaseAsset[] }
+export type DownloadCatalog = {
+  latest: DownloadRelease
+  platforms: Partial<Record<DesktopPlatform, DownloadRelease>>
+}
 
 export const appStoreURL = 'https://apps.apple.com/app/id6809145006'
 // Last verified public release. Keep links usable when the GitHub API is unavailable.
@@ -56,22 +60,29 @@ export function assetLabel(asset: ReleaseAsset): string {
   return 'Download'
 }
 
-export function selectDownloadRelease(data: unknown): DownloadRelease {
-  if (!Array.isArray(data)) return fallbackRelease
-  const releases = data.map(parseRelease).filter((release): release is DownloadRelease => release !== undefined)
-  // A source-only engine release must not hide an already published editor installer.
-  return releases.find(release => (['macos', 'windows', 'linux'] as const).some(platform => assetsFor(platform, release).length > 0))
-    ?? (fallbackRelease.assets.length ? fallbackRelease : releases[0] ?? fallbackRelease)
+export function selectDownloadCatalog(data: unknown): DownloadCatalog {
+  const releases = Array.isArray(data)
+    ? data.map(parseRelease).filter((release): release is DownloadRelease => release !== undefined)
+    : []
+  const platforms = ['macos', 'windows', 'linux'] as const
+  const candidates = [...releases, fallbackRelease]
+  const hasInstaller = (release: DownloadRelease, platform: DesktopPlatform) => assetsFor(platform, release).length > 0
+  return {
+    latest: candidates.find(release => platforms.some(platform => hasInstaller(release, platform))) ?? fallbackRelease,
+    platforms: Object.fromEntries(platforms.map(platform => [platform, candidates.find(release => hasInstaller(release, platform))])),
+  }
 }
 
-export async function loadDownloadRelease(): Promise<DownloadRelease> {
+export const fallbackDownloadCatalog = selectDownloadCatalog(undefined)
+
+export async function loadDownloadCatalog(): Promise<DownloadCatalog> {
   try {
     const response = await fetch('https://api.github.com/repos/AdaEngine/Ada/releases?per_page=20', {
       headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(5000),
     })
-    if (!response.ok) return fallbackRelease
+    if (!response.ok) return fallbackDownloadCatalog
     const data: unknown = await response.json()
-    return selectDownloadRelease(data)
+    return selectDownloadCatalog(data)
   } catch { /* The checked-in release stays available when offline or rate limited. */ }
-  return fallbackRelease
+  return fallbackDownloadCatalog
 }

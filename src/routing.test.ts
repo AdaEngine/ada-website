@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { assetsFor, parseRelease, selectDownloadRelease, appStoreURL } from './downloads.ts'
+import { assetsFor, parseRelease, selectDownloadCatalog, appStoreURL } from './downloads.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { markdownToHtml } from './content.ts'
@@ -265,11 +265,19 @@ const releaseFixture = (tag: string, names: string[]) => ({
   assets: names.map(name => ({ name, browser_download_url: `https://github.com/AdaEngine/AdaEngine/releases/download/${tag}/${name}` })),
 })
 const installerRelease = releaseFixture('editor-v1.0-3', ['AdaEngine-1.0-3-macOS.zip', 'AdaEngine-windows.zip', 'AdaEngine-Linux.AppImage', 'AdaEngine-1.0-3-macOS.zip.sha256'])
-const selectedRelease = selectDownloadRelease([releaseFixture('2.0.0', []), installerRelease])
+const selectedRelease = selectDownloadCatalog([releaseFixture('2.0.0', []), installerRelease]).latest
 assert.equal(selectedRelease.version, '1.0')
 assert.equal(assetsFor('macos', selectedRelease).length, 1)
 assert.equal(assetsFor('windows', selectedRelease).length, 1)
 assert.equal(assetsFor('linux', selectedRelease).length, 1)
+const staggeredRelease = selectDownloadCatalog([
+  releaseFixture('v1.1.0', ['AdaStudio-v1.1.0-windows-x86_64.zip']),
+  installerRelease,
+])
+assert.equal(staggeredRelease.latest.version, '1.1.0')
+assert.equal(staggeredRelease.platforms.windows?.version, '1.1.0')
+assert.equal(staggeredRelease.platforms.macos?.version, '1.0')
+assert.equal(staggeredRelease.platforms.linux?.version, '1.0')
 assert.equal(parseRelease({ ...installerRelease, prerelease: true }), undefined)
 assert.equal(parseRelease({ ...installerRelease, html_url: 'javascript:alert(1)' }), undefined)
 assert.equal(parseRelease({ ...installerRelease, assets: [{ name: 'bad.exe', browser_download_url: 'https://example.com/bad.exe' }] })?.assets.length, 0)
@@ -279,7 +287,7 @@ const canonicalInstaller = {
   html_url: installerRelease.html_url.replace('/AdaEngine/AdaEngine/', '/AdaEngine/Ada/'),
   assets: installerRelease.assets.map(asset => ({ ...asset, browser_download_url: asset.browser_download_url.replace('/AdaEngine/AdaEngine/', '/AdaEngine/Ada/') })),
 }
-assert.equal(assetsFor('macos', selectDownloadRelease([canonicalInstaller])).length, 1)
+assert.equal(assetsFor('macos', selectDownloadCatalog([canonicalInstaller]).latest).length, 1)
 assert.equal(parseRelease(canonicalInstaller)?.url, canonicalInstaller.html_url)
 
 assert.equal(playgroundURL('adaengine.org'), 'https://cloud.adaengine.org/games')

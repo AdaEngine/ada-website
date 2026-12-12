@@ -6,7 +6,7 @@ import { renderStudioContent } from './studio'
 import './theme.css'
 import './commercial.css'
 import { renderPricingContent, renderPublicLegalContent } from './commercial'
-import { appStoreURL, assetsFor, assetLabel, fallbackRelease, loadDownloadRelease, type DownloadRelease, type DesktopPlatform } from './downloads'
+import { appStoreURL, assetsFor, assetLabel, fallbackDownloadCatalog, fallbackRelease, loadDownloadCatalog, type DownloadCatalog, type DesktopPlatform } from './downloads'
 import { languageClass, renderHighlightedCodeLines } from './codeHighlight'
 import { articles, getArticleBySlug, type ArticleAuthor, type ArticleHeading } from './content'
 import { findDemoBySlug, groupDemosByTag, loadDemoSource, loadDemosManifest, type DemoEntry, type DemosManifest } from './demos'
@@ -1501,20 +1501,21 @@ function setupDemoCategoryNavigation() {
   setActiveCategory()
 }
 
-function renderDownloadCards(release: DownloadRelease): string {
+function renderDownloadCards(catalog: DownloadCatalog): string {
   const platforms: Array<{ id: DesktopPlatform; title: string; description: string }> = [
     { id: 'macos', title: 'Mac', description: t('The native editor for your Mac. Build with AdaScript and Swift.') },
     { id: 'windows', title: 'Windows', description: t('Create Ada games on your Windows PC.') },
     { id: 'linux', title: 'Linux', description: t('Build with the open-source engine on Linux.') },
   ]
   return platforms.map(({ id, title, description }) => {
-    const assets = assetsFor(id, release)
+    const release = catalog.platforms[id]
+    const assets = release ? assetsFor(id, release) : []
     return `<article class="platform-download" aria-labelledby="download-${id}">
       <span class="platform-symbol platform-symbol-image" aria-hidden="true" style="--platform-icon: url('${assetFor(`images/downloads/${id}.svg`)}')"></span>
       <h2 id="download-${id}">${title}</h2><p>${description}</p>
-      <div class="platform-download-actions">${assets.length
-        ? assets.map(asset => `<a class="header-buttons" href="${escapeHtml(asset.url)}">${t(assetLabel(asset))}</a>`).join('')
-        : `<span class="download-status">${t("Installer coming soon")}</span><a class="download-source-link" href="${escapeHtml(release.url)}">${t("Get the source code ↗")}</a>`
+      <div class="platform-download-actions">${release && assets.length
+        ? assets.map(asset => `<a class="header-buttons" href="${escapeHtml(asset.url)}">${t(assetLabel(asset))} <span>v${escapeHtml(release.version)}</span></a>`).join('')
+        : `<span class="download-status">${t("Installer coming soon")}</span><a class="download-source-link" href="${escapeHtml(catalog.latest.url)}">${t("Get the source code ↗")}</a>`
       }</div>
     </article>`
   }).join('') + `<article class="platform-download platform-download-ios" aria-labelledby="download-ios">
@@ -1534,7 +1535,7 @@ function renderDownloadPage() {
           <a class="download-release" data-release-link href="${fallbackRelease.url}">${t("Release notes ·")} <span data-download-version>v${fallbackRelease.version}</span> ↗</a>
         </div>
       </header>
-      <div class="download-grid" data-download-cards>${renderDownloadCards(fallbackRelease)}</div>
+      <div class="download-grid" data-download-cards>${renderDownloadCards(fallbackDownloadCatalog)}</div>
       <p class="download-footnote">${t("Ada is free and open source. Desktop downloads appear here as installers are released.")}</p>
     </section></main>${renderFooter()}`
 }
@@ -1542,10 +1543,11 @@ function renderDownloadPage() {
 async function refreshDownloads() {
   const cards = document.querySelector('[data-download-cards]')
   if (!cards) return
-  const release = await loadDownloadRelease()
+  const catalog = await loadDownloadCatalog()
+  const release = catalog.latest
   document.querySelectorAll('[data-download-version]').forEach(node => { node.textContent = `v${release.version}` })
   document.querySelectorAll<HTMLAnchorElement>('[data-release-link]').forEach(link => { link.href = release.url })
-  cards.innerHTML = renderDownloadCards(release)
+  cards.innerHTML = renderDownloadCards(catalog)
 }
 
 async function renderRoute() {
