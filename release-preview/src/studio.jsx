@@ -4,8 +4,8 @@ import { CaptureMotion, LightComparison } from './motion.jsx';
 
 registerRoot(function ReleaseCompositions() {
   return <>
-    <Composition id="Terrain" component={CaptureMotion} width={1200} height={680} fps={30} durationInFrames={150} defaultProps={{ image: 'terrain', secondImage: 'valley' }} />
+    <Composition id="Terrain" component={CaptureMotion} width={1200} height={680} fps={30} durationInFrames={150} defaultProps={{ image: 'terrain', secondImage: 'studio-terrain' }} />
     <Composition id="DynamicGI" component={LightComparison} width={1200} height={680} fps={30} durationInFrames={150} />
-    <Composition id="Animation" component={CaptureMotion} width={1200} height={680} fps={30} durationInFrames={150} defaultProps={{ image: 'animation', secondImage: 'animation-key' }} />
+    <Composition id="Animation" component={CaptureMotion} width={1200} height={680} fps={30} durationInFrames={150} defaultProps={{ image: 'studio-animation', secondImage: 'studio-keys' }} />
   </>;
 });
