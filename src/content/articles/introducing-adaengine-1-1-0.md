@@ -2,7 +2,7 @@
 title: "AdaEngine 1.1.0: Build, light, and animate 3D worlds"
 slug: "introducing-adaengine-1-1-0"
 description: "A first look at AdaEngine and Ada Studio 1.1.0, with SAGA rendering, dynamic lighting, terrain tools, Full Body IK, and an expanded command line."
-date: "2026-12-12"
+date: "2026-12-13"
 author: "SpectralDragon"
 tags:
   - release
@@ -30,6 +30,8 @@ Edit skeletal animation curves on a timeline and combine animation logic in a gr
 ![Ada Studio showing a humanoid rig, animation timeline, and Full Body IK inspector](images/articles/adaengine-1-1-0/studio-full-body-ik.jpg "Full Body IK controls and the animation timeline in a Windows development build of Ada Studio.")
 
 For 2D projects, Studio can edit sprite clips, preview Spine skeletons, and adjust particle emitters and lifetime curves with a live preview. The engine supports atlas and Aseprite sprite animation, plus a pixel-perfect camera preset with integer scaling and full-resolution UI.
+
+[Play Horde Survival](https://adaengine.org/demos/horde-survival), a WebGPU demo of the sprite batching used in the native stress test.
 
 [Animation authoring](https://github.com/AdaEngine/Ada/pull/209) · [Full Body IK](https://github.com/AdaEngine/Ada/pull/246) · [3D character locomotion](https://github.com/AdaEngine/Ada/pull/226) · [Particle FX](https://github.com/AdaEngine/Ada/blob/2c8b930e/Documentation/ParticleFX.md)
 

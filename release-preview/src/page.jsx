@@ -102,7 +102,7 @@ function ReleasePage() {
       <section className="hero">
         <div className="hero-layout page-width">
           <div className="hero-copy">
-            <p className="eyebrow">ADAENGINE + ADA STUDIO</p>
+            <p className="eyebrow">ADAENGINE + ADA STUDIO · <time dateTime="2026-12-13">13/12/2026</time></p>
             <h1>AdaEngine <span>1.1.0</span></h1>
             <p className="hero-text">Build 3D worlds, animate characters, and run projects in the browser.</p>
             <div className="hero-actions">
@@ -126,6 +126,7 @@ function ReleasePage() {
         {groups.map(group => <section key={group.id} id={group.id} aria-labelledby={group.id + '-title'}>
           <h2 id={group.id + '-title'}>{group.title}</h2>
           <div className="tiles">{group.items.map(item => <Tile key={item.title} item={item} />)}</div>
+          {group.id === 'gameplay' && <div className="tile-links"><a href={isLocalDraft ? 'https://adaengine.org/demos/horde-survival' : '/demos/horde-survival'}>Play Horde Survival <span aria-hidden="true">↗</span></a></div>}
         </section>)}
         <footer className="release-footer">
           <h2>Upgrading an existing project</h2>

@@ -776,8 +776,9 @@ async function renderDemoPage(slug: string) {
   applySeo(createDemoSeo(demo, getLocale()))
 
   const source = await loadDemoSource(demo)
-  const repositoryRef = manifest.commit ?? 'main'
-  const sourceUrl = `https://github.com/${manifest.repository}/blob/${repositoryRef}/${demo.sourcePath}`
+  const repository = demo.sourceRepository ?? manifest.repository
+  const repositoryRef = demo.sourceRef ?? manifest.commit ?? 'main'
+  const sourceUrl = `https://github.com/${repository}/blob/${repositoryRef}/${demo.sourcePath}`
 
   app.innerHTML = `
     ${renderHeader()}

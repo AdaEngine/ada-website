@@ -8,6 +8,8 @@ export type DemoEntry = {
   tagTitle: string
   description: string
   sourcePath: string
+  sourceRepository?: string
+  sourceRef?: string
   source: string
   embed: string
   hasBuild: boolean

@@ -1,0 +1,1214 @@
+[
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Info.plist",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Info.plist"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/CORTAO-LICENSE.txt",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/CORTAO-LICENSE.txt"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/FullScreenShader.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/FullScreenShader.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/FullScreenShader.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/FullScreenShader.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/FullScreenShader.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/FullScreenShader.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_aerial_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_aerial_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_aerial_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_aerial_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_aerial_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_aerial_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_common.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_common.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_multiscatter_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_multiscatter_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_multiscatter_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_multiscatter_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_multiscatter_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_multiscatter_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_skyview_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_skyview_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_skyview_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_skyview_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_skyview_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_skyview_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_transmittance_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_transmittance_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_transmittance_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_transmittance_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_transmittance_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/atmosphere_transmittance_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/auto_exposure_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/auto_exposure_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/auto_exposure_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/auto_exposure_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/auto_exposure_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/auto_exposure_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/bloom_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/bloom_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/bloom_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/bloom_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/bloom_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/bloom_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/camera_effects_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/camera_effects_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/camera_effects_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/camera_effects_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/camera_effects_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/camera_effects_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/circle.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/circle.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/circle.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/circle.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/circle.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/circle.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_common.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_common.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_layer_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_layer_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_layer_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_layer_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_layer_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_layer_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_march_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_march_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_march_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_march_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_march_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_march_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_common.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_common.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_detail_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_detail_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_detail_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_detail_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_detail_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_detail_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_shape_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_shape_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_shape_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_shape_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_shape_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_shape_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_weather_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_weather_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_weather_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_weather_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_weather_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_noise_weather_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_resolve_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_resolve_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_resolve_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_resolve_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_resolve_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/clouds_resolve_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/color_grading.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/color_grading.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_common.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_common.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_pyramid_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_pyramid_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_pyramid_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_pyramid_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_temporal_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_temporal_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_temporal_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_temporal_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_temporal_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/cortao_temporal_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/debug_view_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/debug_view_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/debug_view_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/debug_view_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/debug_view_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/debug_view_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/depth_of_field_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/depth_of_field_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/depth_of_field_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/depth_of_field_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/depth_of_field_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/depth_of_field_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.ADA_MORPH.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.ADA_MORPH.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.ADA_MORPH.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.ADA_MORPH.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_shadow_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_visibility_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_visibility_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_visibility_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/directional_visibility_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/dynamic_irradiance_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/dynamic_irradiance_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/dynamic_irradiance_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/dynamic_irradiance_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/dynamic_irradiance_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/dynamic_irradiance_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/environment_composite.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/environment_composite.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.ADA_WIREFRAME.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.ADA_WIREFRAME.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.ADA_WIREFRAME.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.ADA_WIREFRAME.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_TERRAIN.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_WIREFRAME.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_WIREFRAME.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_WIREFRAME.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.ADA_WIREFRAME.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/flat3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fullscreen.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fullscreen.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fxaa_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fxaa_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fxaa_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fxaa_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fxaa_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/fxaa_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/glass.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/glass.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/glass.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/glass.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/glass.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/glass.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_debug_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_debug_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_debug_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_debug_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_debug_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_debug_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_trace_3d.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/global_illumination_trace_3d.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/gradient.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/gradient.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/gradient.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/gradient.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/gradient.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/gradient.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/height_fog_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/height_fog_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/line.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/line.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/line.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/line.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/line.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/line.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/local_volumetric_fog_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/local_volumetric_fog_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/local_volumetric_fog_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/local_volumetric_fog_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/local_volumetric_fog_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/local_volumetric_fog_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/mesh_morph.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/mesh_morph.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/mesh_visibility.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/mesh_visibility.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.MAP_SURFACE.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.MAP_SURFACE.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.MAP_SURFACE.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.MAP_SURFACE.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_RESPONSE.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_SURFACE.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_SURFACE.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_SURFACE.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.MAP_SURFACE.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/meshlet_map_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.ADA_MORPH.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.ADA_MORPH.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.ADA_MORPH.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.ADA_MORPH.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/motion_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/particles_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/particles_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/particles_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/particles_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/particles_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/particles_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_composite_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_composite_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_composite_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_composite_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_composite_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_composite_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_radiance_cache.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_radiance_cache.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_terrain.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/path_tracing_terrain.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/portable_temporal_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/portable_temporal_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/portable_temporal_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/portable_temporal_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/portable_temporal_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/portable_temporal_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/quad.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/quad.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/quad.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/quad.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/quad.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/quad.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/scene_distance_field_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/scene_distance_field_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/scene_distance_field_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/scene_distance_field_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_common.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_common.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_filter_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_filter_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_filter_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_filter_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_history_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_history_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_history_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_history_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_place_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_place_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_place_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_place_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_previous.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_previous.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_resolve_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_resolve_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_resolve_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_resolve_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_trace_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_trace_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_trace_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_probe_trace_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_gi_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_gi_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_gi_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_gi_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_gi_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_gi_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.ADA_PROCEDURAL_COMPOSITE.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.ADA_PROCEDURAL_COMPOSITE.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.ADA_PROCEDURAL_COMPOSITE.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.ADA_PROCEDURAL_COMPOSITE.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/screen_space_reflection.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_clear_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_clear_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_clear_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_clear_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_clear_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_clear_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_merge_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_merge_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_merge_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_merge_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_merge_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/shadow_merge_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_motion_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_motion_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_motion_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_motion_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_motion_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_motion_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_visibility_filter_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_visibility_filter_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_visibility_filter_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/sky_visibility_filter_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/ssao_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/ssao_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/ssao_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/ssao_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/ssao_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/ssao_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_light_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_light_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_light_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_light_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_material_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_material_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_material_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_material_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_store_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_store_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_store_3d.wesl.comp.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/surface_cache_store_3d.wesl.comp.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_depth_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_depth_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_depth_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_depth_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_depth_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_depth_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_tonemap_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_tonemap_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_tonemap_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_tonemap_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_tonemap_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/temporal_tonemap_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/tonemapping.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/tonemapping.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_3d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_3d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_3d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_3d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_3d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_3d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_common.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaCorePipelines.resources\/Shaders\/volumetric_fog_common.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaEngine.resources\/Images\/AdaEngineLogo.png",
+    "url" : ".\/resources\/AdaEngine_AdaEngine.resources\/Images\/AdaEngineLogo.png"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaEngine.resources\/Info.plist",
+    "url" : ".\/resources\/AdaEngine_AdaEngine.resources\/Info.plist"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Info.plist",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Info.plist"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/circle_canvas_material.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_COLORS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/Materials\/color_canvas_material.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/baked_diffuse.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/baked_diffuse.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/color_grading.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/color_grading.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/distance_field.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/distance_field.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/mesh2d.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/mesh2d.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/morph.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/morph.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/shadow_pcf.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/shadow_pcf.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/tonemapping.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/tonemapping.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/view.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/WESL\/view.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_COLORS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_NORMALS.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.VERTEX_UVS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.VERTEX_UVS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.VERTEX_POSITIONS.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaRender.resources\/Shaders\/mesh2d\/mesh2d.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_composite.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_composite.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_composite.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_composite.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_composite.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_composite.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_directional.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_directional.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_directional.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_directional.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_directional.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_directional.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_fullscreen.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_fullscreen.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_point.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_point.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_point.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_point.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/light2d_point.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/light2d_point.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/sprite.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/sprite.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/sprite.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/sprite.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/sprite.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/sprite.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/sprite_instanced.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/sprite_instanced.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/sprite_instanced.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/sprite_instanced.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/sprite_instanced.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/sprite_instanced.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Assets\/sprite_surface.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Assets\/sprite_surface.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaSprite.resources\/Info.plist",
+    "url" : ".\/resources\/AdaEngine_AdaSprite.resources\/Info.plist"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/LICENSE.txt",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/LICENSE.txt"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Bold.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Bold.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-BoldItalic.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-BoldItalic.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-ExtraBoldItalic.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-ExtraBoldItalic.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Heavy.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Heavy.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Italic.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Italic.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Light.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Light.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-LightItalic.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-LightItalic.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Regular.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Regular.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Semibold.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-Semibold.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-SemiboldItalic.ttf",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/Fonts\/opensans\/OpenSans-SemiboldItalic.ttf"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/text.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/text.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/text.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/text.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Assets\/text.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Assets\/text.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaText.resources\/Info.plist",
+    "url" : ".\/resources\/AdaEngine_AdaText.resources\/Info.plist"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaTilemap.resources\/Assets\/tilemap_chunk.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaTilemap.resources\/Assets\/tilemap_chunk.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaTilemap.resources\/Assets\/tilemap_chunk.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaTilemap.resources\/Assets\/tilemap_chunk.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaTilemap.resources\/Assets\/tilemap_chunk.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaTilemap.resources\/Assets\/tilemap_chunk.wesl.vert.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaTilemap.resources\/Info.plist",
+    "url" : ".\/resources\/AdaEngine_AdaTilemap.resources\/Info.plist"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaUI.resources\/Icons\/arrow_back.png",
+    "url" : ".\/resources\/AdaEngine_AdaUI.resources\/Icons\/arrow_back.png"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaUI.resources\/Info.plist",
+    "url" : ".\/resources\/AdaEngine_AdaUI.resources\/Info.plist"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaUI.resources\/Shaders\/ui_shadow.wesl",
+    "url" : ".\/resources\/AdaEngine_AdaUI.resources\/Shaders\/ui_shadow.wesl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaUI.resources\/Shaders\/ui_shadow.wesl.frag.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaUI.resources\/Shaders\/ui_shadow.wesl.frag.wgsl"
+  },
+  {
+    "path" : "\/Users\/vlad-prusakov\/.codex\/visualizations\/2026\/12\/12\/01a26c2a-3702-78f1-90a2-b9309ceed944\/horde-demo.pPxcCZ\/AdaExamples\/Examples\/Technical\/HordeSurvival\/.build-web-horde\/wasm32-unknown-wasip1\/release\/AdaEngine_AdaUI.resources\/Shaders\/ui_shadow.wesl.vert.wgsl",
+    "url" : ".\/resources\/AdaEngine_AdaUI.resources\/Shaders\/ui_shadow.wesl.vert.wgsl"
+  }
+]
