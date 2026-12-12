@@ -101,7 +101,7 @@ Creator-provided asset names, descriptions and reviews remain unchanged.
 UI translations live in `src/locales/ru.json`, keyed by the English source copy.
 Use `t('English source copy')` for new website text; untranslated keys fall back
 to English. Product names, source code, and documentation links stay intact.
-Release articles are written in English and show a notice on Russian pages.
+The two release articles remain English and show a notice on Russian pages.
 
 `npm run build` generates static entry points for both languages, with localized
 metadata, canonical URLs and `hreflang` links. `npm run geo` includes both language
