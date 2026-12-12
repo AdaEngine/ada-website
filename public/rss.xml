@@ -5,16 +5,7 @@
     <link>https://adaengine.org/blog</link>
     <description>Read Ada updates, release notes, engineering deep dives, and Swift game development articles from the project team.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
-    <item>
-      <title>AdaEngine 1.1.0: Build, light, and animate 3D worlds</title>
-      <link>https://adaengine.org/articles/introducing-adaengine-1-1-0</link>
-      <guid isPermaLink="true">https://adaengine.org/articles/introducing-adaengine-1-1-0</guid>
-      <description>A first look at AdaEngine and Ada Studio 1.1.0, with SAGA rendering, dynamic lighting, terrain tools, Full Body IK, and an expanded command line.</description>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-      <author>SpectralDragon</author>
-      <category>release</category>
-    </item>
+    <lastBuildDate>Sun, 11 Oct 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>AdaEngine 1.0.0: From an Engine to a Game Development Environment</title>
       <link>https://adaengine.org/articles/introducing-adaengine-1-0-0</link>

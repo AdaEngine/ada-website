@@ -1529,10 +1529,7 @@ function renderDownloadPage() {
     <main class="page-shell download-page-shell"><section class="container content-restriction download-page">
       <header class="download-hero"><p class="hero-eyebrow">${t("Make something of your own")}</p>
         <h1>${t("Download Ada")}</h1><p>${t("Choose your platform. Start building.")}</p>
-        <div class="download-release-links">
-          <a class="download-release" href="${hrefFor('/articles/introducing-adaengine-1-1-0')}">${t("What's new in 1.1.0")} <span aria-hidden="true">↗</span></a>
-          <a class="download-release" data-release-link href="${fallbackRelease.url}">${t("Release notes ·")} <span data-download-version>v${fallbackRelease.version}</span> ↗</a>
-        </div>
+        <a class="download-release" data-release-link href="${fallbackRelease.url}">${t("Release notes ·")} <span data-download-version>v${fallbackRelease.version}</span> ↗</a>
       </header>
       <div class="download-grid" data-download-cards>${renderDownloadCards(fallbackRelease)}</div>
       <p class="download-footnote">${t("Ada is free and open source. Desktop downloads appear here as installers are released.")}</p>
