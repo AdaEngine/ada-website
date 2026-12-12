@@ -41,9 +41,7 @@ function ShaderDiagram() {
 
 function Tile({ item }) {
   return <article id={item.id} className="tile" style={{ '--span': item.span || 4 }}>
-    {item.motion ? <MotionTile item={item} /> : item.image && <div className="card-media">
-      <img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async" />
-    </div>}
+    {item.motion ? <MotionTile item={item} /> : item.image && <TileImage item={item} />}
     {item.diagram && <ShaderDiagram />}
     <div className="tile-copy">
       {item.label && <p className="tile-label">{item.label}</p>}
@@ -56,6 +54,13 @@ function Tile({ item }) {
       </div>
     </div>
   </article>;
+}
+
+function TileImage({ item }) {
+  const image = <img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async" />;
+  return item.imageLink
+    ? <a className="card-media" href={media(item.image)} target="_blank" rel="noreferrer" aria-label={'View image · ' + item.title}>{image}</a>
+    : <div className="card-media">{image}</div>;
 }
 
 function ReleasePage() {

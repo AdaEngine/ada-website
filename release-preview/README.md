@@ -15,3 +15,14 @@ off and on. The preview imports the public website's shared theme from
 `../src/theme.css`.
 
 Feature summaries, source links, and tile ordering live in `src/content.js`.
+
+The **Read more** links use the static DocC preview in development and the
+public documentation origin in a release build. Generate the AdaEngine catalog
+with DocC's static hosting transform and `--hosting-base-path reference`, then
+place the generated site's contents in `public/reference/` for local preview.
+The source is `Sources/AdaEngine/AdaEngine.docc/Articles/Release110Guides.md` in
+the engine checkout. The generated folder is ignored by Git.
+
+The CSG and Tweaks tiles use cropped Windows Ada Studio captures from
+`2c8b930e`. The Meshlets tile uses the Sponza meshlet debug map from the
+engine's November 3 validation captures.

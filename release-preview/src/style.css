@@ -44,6 +44,7 @@ h2 { margin: 0 0 23px; font-size: clamp(30px, 4vw, 49px); line-height: 1.06; let
 
 .card-media { position: relative; aspect-ratio: 1200 / 680; background: var(--code-bg); border-bottom: 1px solid var(--border); overflow: hidden; }
 .card-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a.card-media:focus-visible { outline-offset: -3px; z-index: 1; }
 #highlights .card-media { aspect-ratio: auto; height: clamp(228px, 26vw, 350px); }
 #highlights .motion > div { height: 100%; }
 .play { position: absolute; bottom: 13px; right: 13px; display: flex; min-height: 44px; align-items: center; gap: 9px; padding: 8px 12px; color: var(--fg); background: var(--surface-opaque); border: 1px solid var(--border); cursor: pointer; font: 400 .72rem/1.5 var(--font-mono); text-transform: uppercase; }
