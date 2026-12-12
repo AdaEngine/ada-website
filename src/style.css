@@ -4576,7 +4576,6 @@ body.modal-opened {
 }
 
 /* Platform downloads share the home page's quiet, dark surfaces. */
-.download-version { font-size: .8em; opacity: .78; white-space: nowrap; }
 .download-button .navigation-item-link, .hero-actions > .header-buttons { display: inline-flex; align-items: center; gap: 9px; }
 .download-page { padding-top: clamp(46px, 7vw, 96px); padding-bottom: 96px; }
 .download-hero { max-width: 720px; margin: 0 auto 52px; text-align: center; }
@@ -4698,14 +4697,6 @@ body.modal-opened {
         color: var(--bg);
         background: color-mix(in oklab, var(--accent-hover) 85%, white);
         transform: none;
-    }
-    .header ul.navigation li.download-button .download-version {
-        padding: 3px 7px;
-        border-radius: 6px;
-        background: rgba(0, 0, 0, 0.08);
-        font-size: 12px;
-        line-height: 1.3;
-        opacity: 1;
     }
     .header.menu-opened ul.navigation {
         max-height: calc(100vh - 88px);
