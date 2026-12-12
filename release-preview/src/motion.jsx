@@ -1,14 +1,19 @@
 import React from 'react';
-import { AbsoluteFill, Easing, Img, Interactive, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Easing, Html5Video, Img, Interactive, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export const motionFormat = { width: 1200, height: 680, fps: 30, durationInFrames: 150 };
 
-function ImageLayer({ name }) {
-  const fit = name.startsWith('studio-') ? 'contain' : 'cover';
-  return <Img alt="" src={staticFile('media/' + name + '.webp')} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: fit }} />;
+export function releaseMotionAsset(name, releaseBase) {
+  const relativePath = 'media/' + name;
+  return releaseBase ? releaseBase + relativePath : staticFile(relativePath);
 }
 
-export function CaptureMotion({ image, secondImage }) {
+function ImageLayer({ name, releaseBase }) {
+  const fit = name.startsWith('studio-') ? 'contain' : 'cover';
+  return <Img alt="" src={releaseMotionAsset(name + '.webp', releaseBase)} style={{ position: 'absolute', width: '100%', height: '100%', objectFit: fit }} />;
+}
+
+export function CaptureMotion({ image, secondImage, releaseBase }) {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 
@@ -19,7 +24,7 @@ export function CaptureMotion({ image, secondImage }) {
           easing: Easing.inOut(Easing.sin),
         }),
       }}>
-        <ImageLayer name={image} />
+        <ImageLayer name={image} releaseBase={releaseBase} />
       </Interactive.Div>
       <Interactive.Div name="Second capture" style={{
         position: 'absolute', inset: 0, backgroundColor: '#17181c',
@@ -27,7 +32,7 @@ export function CaptureMotion({ image, secondImage }) {
           easing: Easing.inOut(Easing.sin),
         }),
       }}>
-        <ImageLayer name={secondImage} />
+        <ImageLayer name={secondImage} releaseBase={releaseBase} />
       </Interactive.Div>
     </AbsoluteFill>
   );
@@ -54,4 +59,11 @@ export function LightComparison() {
       <Interactive.Div name="After label" style={{ ...labelStyle, right: 28 }}>DYNAMIC GI</Interactive.Div>
     </AbsoluteFill>
   );
+}
+
+export function RecordedMotion({ recording, releaseBase }) {
+  return <AbsoluteFill style={{ backgroundColor: '#17181c' }}>
+    <Html5Video src={releaseMotionAsset(recording + '.mp4', releaseBase)} muted
+      style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+  </AbsoluteFill>;
 }

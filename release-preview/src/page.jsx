@@ -1,16 +1,30 @@
-import React, { useRef, useState } from 'react';
+import React, { lazy, Suspense, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Player } from '@remotion/player';
-import { CaptureMotion, LightComparison, motionFormat } from './motion.jsx';
-import { groups, highlights, releaseLinks } from './content.js';
+import { CaptureMotion, RecordedMotion, motionFormat } from './motion.jsx';
+import { ShaderGraphMotion, shaderGraphFormat } from './shader-graph-motion.jsx';
+import { AgentModeMotion, agentMotionFormat } from './agent-mode-motion.jsx';
+import { groups, highlights, releaseLinks, releaseDownload } from './content.js';
+import { AdaScriptTilePreview } from './adascript-code.jsx';
+import { isLocalDraft, mediaPath, releaseBase } from './site-paths.js';
 import './style.css';
 
-const media = name => '/media/' + name + '.webp';
+const ReleaseHeroArt = lazy(() => import('./release-hero-art.jsx').catch(() => ({ default: () => null })));
+
+const media = name => mediaPath(name + '.webp');
+
+const animations = {
+  'agent-mode': { component: AgentModeMotion, format: agentMotionFormat },
+  'shader-ir': { component: ShaderGraphMotion, format: shaderGraphFormat },
+};
+const defaultAnimation = { component: CaptureMotion, format: motionFormat };
 
 function MotionTile({ item }) {
   const player = useRef(null);
   const [playing, setPlaying] = useState(false);
-  const component = item.motion === 'light' ? LightComparison : CaptureMotion;
+  const { component, format } = item.recording
+    ? { component: RecordedMotion, format: { ...motionFormat, ...item.recording } }
+    : animations[item.motion] ?? defaultAnimation;
   const action = playing ? 'Pause' : 'Play preview';
 
   function toggle() {
@@ -20,9 +34,9 @@ function MotionTile({ item }) {
   }
 
   return <div className="card-media motion" role="group" aria-label={item.alt}>
-    <Player ref={player} component={component} inputProps={{ image: item.image, secondImage: item.secondImage }}
-      compositionWidth={motionFormat.width} compositionHeight={motionFormat.height}
-      fps={motionFormat.fps} durationInFrames={motionFormat.durationInFrames}
+    <Player ref={player} component={component} inputProps={{ image: item.image, secondImage: item.secondImage, recording: item.recording?.name, releaseBase }}
+      compositionWidth={format.width} compositionHeight={format.height}
+      fps={format.fps} durationInFrames={format.durationInFrames}
       loop controls={false} clickToPlay={false} doubleClickToFullscreen={false}
       style={{ width: '100%', height: '100%' }} />
     <button className="play" type="button" onClick={toggle} data-playing={playing} aria-label={action + ' · ' + item.title}>
@@ -32,17 +46,30 @@ function MotionTile({ item }) {
   </div>;
 }
 
-function ShaderDiagram() {
-  return <div className="shader-diagram" aria-label="WESL is compiled to shader IR, then translated for Metal, Vulkan, or WebGPU" role="img">
-    <span>WESL</span><i aria-hidden="true" /><strong>Shader IR</strong><i aria-hidden="true" />
-    <div><span>Metal</span><span>Vulkan</span><span>WebGPU</span></div>
+function ComparisonTile({ comparison, label }) {
+  const [split, setSplit] = useState(50);
+  const { before, after, beforeLabel, afterLabel } = comparison;
+
+  return <div className="card-media comparison-media">
+    <div className="comparison-frame" style={{ '--split': split + '%' }}>
+      <img src={media(after)} alt="" />
+      <img className="comparison-before" src={media(before)} alt="" />
+      <span className="comparison-label comparison-label-before" aria-hidden="true">{beforeLabel}</span>
+      <span className="comparison-label comparison-label-after" aria-hidden="true">{afterLabel}</span>
+      <span className="comparison-divider" aria-hidden="true" />
+      <span className="comparison-handle" aria-hidden="true">‹ ›</span>
+      <input className="comparison-range" type="range" min="0" max="100" value={split}
+        aria-label={label} aria-valuetext={split + '% ' + beforeLabel + ', ' + (100 - split) + '% ' + afterLabel}
+        onChange={event => setSplit(event.currentTarget.valueAsNumber)} />
+    </div>
   </div>;
 }
 
 function Tile({ item }) {
   return <article id={item.id} className="tile" style={{ '--span': item.span || 4 }}>
-    {item.motion ? <MotionTile item={item} /> : item.image && <TileImage item={item} />}
-    {item.diagram && <ShaderDiagram />}
+    {item.comparison && <ComparisonTile comparison={item.comparison} label={item.alt} />}
+    {item.motion || item.recording ? <MotionTile item={item} /> : item.image && <TileImage item={item} />}
+    {item.id === 'adascript' && <AdaScriptTilePreview />}
     <div className="tile-copy">
       {item.label && <p className="tile-label">{item.label}</p>}
       <h3>{item.title}</h3>
@@ -67,22 +94,29 @@ function ReleasePage() {
   return <>
     <header className="top">
       <div className="top-wrap">
-        <a className="brand" href="#start"><img width="28" height="22" src="/media/ada.svg" alt="" /> AdaEngine</a>
-        <span className="draft">Local release draft</span>
+        <a className="brand" href={isLocalDraft ? '#start' : '/'}><img width="28" height="22" src={mediaPath('ada.svg')} alt="" /> AdaEngine</a>
+        {isLocalDraft && <span className="draft">Local release draft</span>}
       </div>
     </header>
     <main id="start">
       <section className="hero">
-        <div className="hero-image" />
-        <div className="hero-copy">
-          <p className="eyebrow">ADAENGINE + ADA STUDIO</p>
-          <h1>AdaEngine <span>1.1.0</span></h1>
-          <p className="hero-text">Build 3D worlds, animate characters, and run projects in the browser.</p>
-          <a className="primary" href="#highlights">Explore the release <span aria-hidden="true">↓</span></a>
+        <div className="hero-layout page-width">
+          <div className="hero-copy">
+            <p className="eyebrow">ADAENGINE + ADA STUDIO</p>
+            <h1>AdaEngine <span>1.1.0</span></h1>
+            <p className="hero-text">Build 3D worlds, animate characters, and run projects in the browser.</p>
+            <div className="hero-actions">
+              <a className="primary hero-download" href={releaseDownload.installer ?? '#download'}>Download 1.1.0 <span aria-hidden="true">↓</span></a>
+              <a className="hero-explore" href="#highlights">Explore the release <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div className="hero-visual">
+            <Suspense fallback={null}><ReleaseHeroArt /></Suspense>
+          </div>
         </div>
       </section>
       <nav className="jump page-width" aria-label="Release sections">
-        <a href="#highlights">Highlights</a><a href="#rendering">Rendering</a><a href="#studio">Studio</a><a href="#ecosystem">Platforms and services</a>
+        <a href="#highlights">Highlights</a><a href="#rendering">Rendering</a><a href="#studio">Studio</a><a href="#gameplay">Gameplay and 2D</a><a href="#ecosystem">Platforms and services</a>
       </nav>
       <div className="page-width">
         <section id="highlights" aria-labelledby="highlights-title">
@@ -93,6 +127,17 @@ function ReleasePage() {
           <h2 id={group.id + '-title'}>{group.title}</h2>
           <div className="tiles">{group.items.map(item => <Tile key={item.title} item={item} />)}</div>
         </section>)}
+        <section id="download" className="release-download" aria-labelledby="download-title">
+          <div>
+            <h2 id="download-title">Download AdaEngine 1.1.0</h2>
+            <p>{releaseDownload.installer ? 'Choose the build for your platform.' : 'The 1.1.0 installers are pending. You can try the release preview by building from source.'}</p>
+          </div>
+          <div className="hero-actions">
+            {releaseDownload.installer && <a className="primary hero-download" href={releaseDownload.installer}>Release downloads <span aria-hidden="true">↗</span></a>}
+            <a className="primary" href={releaseDownload.source}>Download source ZIP <span aria-hidden="true">↓</span></a>
+            <a className="hero-explore" href={releaseDownload.buildGuide}>Build guide <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
         <footer className="release-footer">
           <h2>Upgrading an existing project</h2>
           <p>Port custom shaders from the legacy Metal or GLSL pipeline to WESL. Check the pinned toolchain for your platform before building from source.</p>

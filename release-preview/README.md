@@ -6,9 +6,16 @@ From this directory, install dependencies with `npm ci`. Start the page with
 `npm run dev -- --host 127.0.0.1 --port 4326` and open
 `http://127.0.0.1:4326/`. Run `npm run build` for the static build.
 
-To edit the animations, open `src/studio.jsx` in Remotion Studio with
-`npm run studio`. The site uses the same compositions through Remotion Player.
-Animations play on demand. The terrain and animation tiles include fresh
+The release hero loads `public/media/release-mascots.glb` in Three.js. The
+animation in `src/release-hero-scene.js` uses the named transforms in the GLB.
+To regenerate the meshes and poster, see the Blender command in
+`art/release_mascots.py`.
+The site pauses the loop when the hero leaves the viewport and respects the
+visitor's reduced-motion preference.
+
+To edit the animated tiles, open `src/studio.jsx` in Remotion Studio with
+`npm run studio`. Those compositions play on demand through Remotion Player.
+The terrain and animation tiles include fresh
 Windows Ada Studio captures from the installed development build at
 `88f2b8f9`. The Dynamic GI comparison shows the same engine test scene with GI
 off and on. The preview imports the public website's shared theme from
