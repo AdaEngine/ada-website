@@ -5,12 +5,6 @@ const source = engine + '/blob/2c8b930e/';
 const docsBase = '/reference';
 const guide = section => docsBase + '/documentation/adaengine/release110guides/#' + section;
 
-export const releaseDownload = {
-  installer: import.meta.env.VITE_ADAENGINE_110_DOWNLOAD_URL,
-  source: engine + '/archive/2c8b930e3844145b4b89f6facdb3a022cac39c2e.zip',
-  buildGuide: source + 'Documentation/Tooling.md',
-};
-
 export const adaScriptGuide = guide('AdaScript');
 
 export const highlights = [

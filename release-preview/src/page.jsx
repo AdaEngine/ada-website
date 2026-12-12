@@ -4,7 +4,7 @@ import { Player } from '@remotion/player';
 import { CaptureMotion, RecordedMotion, motionFormat } from './motion.jsx';
 import { ShaderGraphMotion, shaderGraphFormat } from './shader-graph-motion.jsx';
 import { AgentModeMotion, agentMotionFormat } from './agent-mode-motion.jsx';
-import { groups, highlights, releaseLinks, releaseDownload } from './content.js';
+import { groups, highlights, releaseLinks } from './content.js';
 import { AdaScriptTilePreview } from './adascript-code.jsx';
 import { isLocalDraft, mediaPath, releaseBase } from './site-paths.js';
 import './style.css';
@@ -106,7 +106,7 @@ function ReleasePage() {
             <h1>AdaEngine <span>1.1.0</span></h1>
             <p className="hero-text">Build 3D worlds, animate characters, and run projects in the browser.</p>
             <div className="hero-actions">
-              <a className="primary hero-download" href={releaseDownload.installer ?? '#download'}>Download 1.1.0 <span aria-hidden="true">↓</span></a>
+              <a className="primary hero-download" href={isLocalDraft ? 'https://adaengine.org/download/' : '/download/'}>Download <span aria-hidden="true">↓</span></a>
               <a className="hero-explore" href="#highlights">Explore the release <span aria-hidden="true">↓</span></a>
             </div>
           </div>
@@ -127,17 +127,6 @@ function ReleasePage() {
           <h2 id={group.id + '-title'}>{group.title}</h2>
           <div className="tiles">{group.items.map(item => <Tile key={item.title} item={item} />)}</div>
         </section>)}
-        <section id="download" className="release-download" aria-labelledby="download-title">
-          <div>
-            <h2 id="download-title">Download AdaEngine 1.1.0</h2>
-            <p>{releaseDownload.installer ? 'Choose the build for your platform.' : 'The 1.1.0 installers are pending. You can try the release preview by building from source.'}</p>
-          </div>
-          <div className="hero-actions">
-            {releaseDownload.installer && <a className="primary hero-download" href={releaseDownload.installer}>Release downloads <span aria-hidden="true">↗</span></a>}
-            <a className="primary" href={releaseDownload.source}>Download source ZIP <span aria-hidden="true">↓</span></a>
-            <a className="hero-explore" href={releaseDownload.buildGuide}>Build guide <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
         <footer className="release-footer">
           <h2>Upgrading an existing project</h2>
           <p>Port custom shaders from the legacy Metal or GLSL pipeline to WESL. Check the pinned toolchain for your platform before building from source.</p>

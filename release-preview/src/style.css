@@ -146,14 +146,10 @@ a.card-media:focus-visible { outline-offset: -3px; z-index: 1; }
 .hero-visual:has(.hero-canvas[data-ready="true"]) { background-image: none; }
 .hero-art, .hero-canvas { position: absolute; inset: 0; }
 .hero-canvas { display: block; width: 100%; height: 100%; }
-.release-download { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 30px; border: 1px solid var(--border); background: var(--surface); }
-.release-download h2 { font-size: clamp(25px, 3.5vw, 38px); margin-bottom: 10px; }
-.release-download p { color: var(--muted); margin: 0; max-width: 48ch; line-height: 1.55; }
 
 @media (max-width: 760px) {
   .hero-layout { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy { padding: 44px 0 0; }
   .hero-text { margin-block: 15px 20px; }
   .hero-visual { width: min(100%, 520px); margin-inline: auto; }
-  .release-download { align-items: flex-start; flex-direction: column; padding: 22px; }
 }
