@@ -18,6 +18,11 @@ const animations = {
   'shader-ir': { component: ShaderGraphMotion, format: shaderGraphFormat },
 };
 const defaultAnimation = { component: CaptureMotion, format: motionFormat };
+const hordeMotion = {
+  title: 'Horde Survival',
+  alt: 'Horde Survival gameplay switches from the player camera to the full arena with 60,000 enemies visible.',
+  recording: { name: 'horde-survival', width: 1280, height: 720, fps: 30, durationInFrames: 240 },
+};
 
 function MotionTile({ item }) {
   const player = useRef(null);
@@ -135,6 +140,7 @@ function ReleasePage() {
                   <a href={isLocalDraft ? 'https://adaengine.org/demos/horde-survival/' : '/demos/horde-survival/'}>Play Horde Survival <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
+              <MotionTile item={hordeMotion} />
             </aside>}
             {group.items.map(item => <Tile key={item.title} item={item} />)}
           </div>
