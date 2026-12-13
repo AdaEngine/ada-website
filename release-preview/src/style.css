@@ -36,6 +36,8 @@ h2 { margin: 0 0 23px; font-size: clamp(30px, 4vw, 49px); line-height: 1.06; let
 .tile-links a { color: var(--accent-hover); font: 400 .72rem/1.5 var(--font-mono); text-transform: uppercase; text-decoration: none; }
 .tile-links a:hover { color: white; text-decoration: underline; }
 .tile-links a span { padding-left: 3px; }
+.tile.performance-callout { grid-column: 1 / -1; border-inline-start: 3px solid var(--accent); }
+.performance-callout .tile-copy > p + p { margin-top: 10px; }
 
 .card-media { position: relative; aspect-ratio: 1200 / 680; background: var(--code-bg); border-bottom: 1px solid var(--border); overflow: hidden; }
 .card-media > img { display: block; width: 100%; height: 100%; object-fit: cover; }

@@ -31,7 +31,9 @@ Edit skeletal animation curves on a timeline and combine animation logic in a gr
 
 For 2D projects, Studio can edit sprite clips, preview Spine skeletons, and adjust particle emitters and lifetime curves with a live preview. The engine supports atlas and Aseprite sprite animation, plus a pixel-perfect camera preset with integer scaling and full-resolution UI.
 
-[Play Horde Survival](https://adaengine.org/demos/horde-survival), a WebGPU demo of the sprite batching used in the native stress test.
+> **Faster sprite batching.** AdaEngine groups compatible sprites into ordered runs, reducing the CPU work needed to prepare each sprite while preserving draw order.
+>
+> Horde Survival averaged **60 FPS with all 60,000 enemies visible** in an eight-second overview run at 1280 × 720 using Chromium and WebGPU on an Apple silicon Mac. [Play Horde Survival](https://adaengine.org/demos/horde-survival/).
 
 [Animation authoring](https://github.com/AdaEngine/Ada/pull/209) · [Full Body IK](https://github.com/AdaEngine/Ada/pull/246) · [3D character locomotion](https://github.com/AdaEngine/Ada/pull/226) · [Particle FX](https://github.com/AdaEngine/Ada/blob/2c8b930e/Documentation/ParticleFX.md)
 

@@ -125,8 +125,19 @@ function ReleasePage() {
         </section>
         {groups.map(group => <section key={group.id} id={group.id} aria-labelledby={group.id + '-title'}>
           <h2 id={group.id + '-title'}>{group.title}</h2>
-          <div className="tiles">{group.items.map(item => <Tile key={item.title} item={item} />)}</div>
-          {group.id === 'gameplay' && <div className="tile-links"><a href={isLocalDraft ? 'https://adaengine.org/demos/horde-survival' : '/demos/horde-survival'}>Play Horde Survival <span aria-hidden="true">↗</span></a></div>}
+          <div className="tiles">
+            {group.id === 'gameplay' && <aside className="tile performance-callout" aria-labelledby="sprite-performance-title">
+              <div className="tile-copy">
+                <h3 id="sprite-performance-title">Faster sprite batching</h3>
+                <p>AdaEngine groups compatible sprites into ordered runs, reducing the CPU work needed to prepare each sprite while preserving draw order.</p>
+                <p>Horde Survival averaged <strong>60 FPS with all 60,000 enemies visible</strong> in an eight-second overview run at 1280 × 720 using Chromium and WebGPU on an Apple silicon Mac.</p>
+                <div className="tile-links">
+                  <a href={isLocalDraft ? 'https://adaengine.org/demos/horde-survival/' : '/demos/horde-survival/'}>Play Horde Survival <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </aside>}
+            {group.items.map(item => <Tile key={item.title} item={item} />)}
+          </div>
         </section>)}
         <footer className="release-footer">
           <h2>Upgrading an existing project</h2>
