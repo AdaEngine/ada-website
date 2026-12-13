@@ -21,7 +21,7 @@ const defaultAnimation = { component: CaptureMotion, format: motionFormat };
 const hordeMotion = {
   title: 'Horde Survival',
   alt: 'Horde Survival gameplay switches from the player camera to the full arena with 60,000 enemies visible.',
-  recording: { name: 'horde-survival', width: 1280, height: 720, fps: 30, durationInFrames: 240 },
+  recording: { name: 'horde-survival-60000-v1', width: 1280, height: 720, fps: 30, durationInFrames: 240 },
 };
 
 function MotionTile({ item }) {
