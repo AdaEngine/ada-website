@@ -58,7 +58,7 @@ async function fetchArrayBufferWithProgress(url, start, end, status) {
     if (done) break;
     chunks.push(value);
     received += value.byteLength;
-    updateLoader(start + ((end - start) * received / contentLength), status);
+    updateLoader(start + ((end - start) * Math.min(1, received / contentLength)), status);
   }
 
   const bytes = new Uint8Array(received);
@@ -142,30 +142,37 @@ async function run() {
     const root = new Map();
 
     let loadedResources = 0;
-    for (const entry of manifest) {
-      const parts = entry.path.split("/").filter(Boolean);
-      let directory = root;
-      for (const part of parts.slice(0, -1)) {
-        let child = directory.get(part);
-        if (!(child instanceof Map)) {
-          child = new Map();
-          directory.set(part, child);
+    const resourceBatchSize = 12;
+    for (let offset = 0; offset < manifest.length; offset += resourceBatchSize) {
+      const entries = manifest.slice(offset, offset + resourceBatchSize);
+      const resources = await Promise.all(entries.map(async (entry) => {
+        const resourceResponse = await fetch(new URL(entry.url, import.meta.url));
+        if (!resourceResponse.ok) throw new Error(`Missing resource ${entry.url}: HTTP ${resourceResponse.status}`);
+        const bytes = new Uint8Array(await resourceResponse.arrayBuffer());
+        if (entry.path.startsWith("game/") && entry.path.endsWith(".wgsl")) {
+          const shader = device.createShaderModule({label: entry.path, code: new TextDecoder().decode(bytes)});
+          const info = await shader.getCompilationInfo();
+          const errors = info.messages.filter(message => message.type === "error");
+          if (errors.length) throw new Error(errors.map(message => `${entry.path}:${message.lineNum}:${message.linePos}: ${message.message}`).join("\n"));
         }
-        directory = child;
-      }
+        loadedResources += 1;
+        updateLoader(68 + 10 * loadedResources / manifest.length, "Loading resources…");
+        return {entry, bytes};
+      }));
 
-      const resourceResponse = await fetch(new URL(entry.url, import.meta.url));
-      if (!resourceResponse.ok) throw new Error(`Missing resource ${entry.url}: HTTP ${resourceResponse.status}`);
-      const bytes = new Uint8Array(await resourceResponse.arrayBuffer());
-      if (entry.path.startsWith("game/") && entry.path.endsWith(".wgsl")) {
-        const shader = device.createShaderModule({label: entry.path, code: new TextDecoder().decode(bytes)});
-        const info = await shader.getCompilationInfo();
-        const errors = info.messages.filter(message => message.type === "error");
-        if (errors.length) throw new Error(errors.map(message => `${entry.path}:${message.lineNum}:${message.linePos}: ${message.message}`).join("\n"));
+      for (const {entry, bytes} of resources) {
+        const parts = entry.path.split("/").filter(Boolean);
+        let directory = root;
+        for (const part of parts.slice(0, -1)) {
+          let child = directory.get(part);
+          if (!(child instanceof Map)) {
+            child = new Map();
+            directory.set(part, child);
+          }
+          directory = child;
+        }
+        directory.set(parts[parts.length - 1], new File(bytes, { readonly: true }));
       }
-      directory.set(parts[parts.length - 1], new File(bytes, { readonly: true }));
-      loadedResources += 1;
-      updateLoader(68 + (manifest.length > 0 ? (10 * loadedResources / manifest.length) : 10), "Loading resources…");
     }
 
     // SwiftPM incremental resource accessors can retain macOS's /tmp or /var
