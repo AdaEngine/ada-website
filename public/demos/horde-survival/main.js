@@ -73,7 +73,7 @@ async function fetchArrayBufferWithProgress(url, start, end, status) {
 
 async function run() {
   updateLoader(2, "Loading WebAssembly…", { indeterminate: true });
-  const wasmURL = new URL("./HordeSurvival.wasm", import.meta.url);
+  const wasmURL = new URL("./HordeSurvival.wasm?v=60000", import.meta.url);
   const wasmBytes = await fetchArrayBufferWithProgress(wasmURL, 5, 48, "Loading WebAssembly…");
   updateLoader(52, "Preparing Swift runtime…");
   const swift = new SwiftRuntime();

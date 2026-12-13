@@ -5,7 +5,7 @@
   "title": "Horde Survival",
   "tag": "Games",
   "tagTitle": "Games",
-  "description": "Defend a beacon against 12,000 enemies in this WebGPU demo. Click the game, then use WASD or the arrow keys to move.",
+  "description": "Defend a beacon against 60,000 enemies in this WebGPU demo. Click the game, then use WASD or the arrow keys to move.",
   "keywords": [
     "AdaEngine",
     "WebGPU",
@@ -14,7 +14,7 @@
   ],
   "sourcePath": "Examples/Technical/HordeSurvival/Sources/HordeSurvival/Game.swift",
   "sourceRepository": "AdaEngine/AdaExamples",
-  "sourceRef": "8117571604baa3e68c418a5f04d4366b0cbba411",
+  "sourceRef": "f79985977df6d5e3e07a3c72eb9f88b69ac06090",
   "source": "source.swift",
   "embed": "embed.html",
   "preview": "preview.png",
