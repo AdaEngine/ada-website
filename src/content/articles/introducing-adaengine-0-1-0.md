@@ -81,7 +81,7 @@ That is enough to create a window and install the default engine plugins.
 
 The core philosophy is customization through plugins. Rendering, audio, input, events, UI, physics, scenes, sprites, and other features are added to an application through plugin composition. You can start with sensible defaults or build a smaller runtime by selecting only the parts you need.
 
-For more control, use [`EmptyWindow`](https://docs.adaengine.org/documentation/adaapp/emptywindow) and add plugins manually:
+For more control, use [`EmptyWindow`](https://docs.adaengine.org/adaapp/emptywindow) and add plugins manually:
 
 ```swift
 import AdaEngine
@@ -97,7 +97,7 @@ struct AdaApp: App {
 }
 ```
 
-[`DefaultPlugins`](https://docs.adaengine.org/documentation/adaengine/defaultplugins/) is the bundle most users should start with. When you need a lighter runtime, you can disable parts of the bundle with [`disable(_:)`](https://docs.adaengine.org/documentation/adaengine/defaultplugins/disable(_:)).
+[`DefaultPlugins`](https://docs.adaengine.org/adaengine/defaultplugins/) is the bundle most users should start with. When you need a lighter runtime, you can disable parts of the bundle with [`disable(_:)`](https://docs.adaengine.org/adaengine/defaultplugins/disable(_:)).
 
 ## Entity Component System
 
@@ -243,7 +243,7 @@ func Movement(
 
 ### Commands
 
-When a system needs to spawn or delete entities, or insert components, it can use [`Commands`](https://docs.adaengine.org/documentation/adaecs/commands). Commands are collected and then applied after the system finishes, which keeps system execution safe.
+When a system needs to spawn or delete entities, or insert components, it can use [`Commands`](https://docs.adaengine.org/adaecs/commands). Commands are collected and then applied after the system finishes, which keeps system execution safe.
 
 ```swift
 @System
@@ -257,7 +257,7 @@ func GameStartup(_ commands: Commands) {
 
 ### Local values
 
-Systems can keep local state with [`Local`](https://docs.adaengine.org/documentation/adaecs/local):
+Systems can keep local state with [`Local`](https://docs.adaengine.org/adaecs/local):
 
 ```swift
 @System
@@ -271,7 +271,7 @@ func UpdateData(isUpdated: Local<Bool> = false) {
 
 ### Struct systems
 
-For more control, AdaECS also supports struct-based systems with [`@PlainSystem`](https://docs.adaengine.org/documentation/adaecs/plainsystem(dependencies:)):
+For more control, AdaECS also supports struct-based systems with [`@PlainSystem`](https://docs.adaengine.org/adaecs/plainsystem(dependencies:)):
 
 ```swift
 @PlainSystem(dependencies: [
@@ -333,7 +333,7 @@ world.spawn(
 
 ### Scriptable objects
 
-If you prefer a Unity-like workflow for some gameplay code, Ada provides [`ScriptableObject`](https://docs.adaengine.org/documentation/adascene/scriptableobject) and [`ScriptableComponents`](https://docs.adaengine.org/documentation/adascene/scriptablecomponents):
+If you prefer a Unity-like workflow for some gameplay code, Ada provides [`ScriptableObject`](https://docs.adaengine.org/adascene/scriptableobject) and [`ScriptableComponents`](https://docs.adaengine.org/adascene/scriptablecomponents):
 
 ```swift
 final class Player: ScriptableObject {
@@ -367,7 +367,7 @@ SwiftUI proved how productive declarative UI can be. AdaUI brings a similar styl
 
 ### Views
 
-A view implements the [`View`](https://docs.adaengine.org/documentation/adaui/view) protocol:
+A view implements the [`View`](https://docs.adaengine.org/adaui/view) protocol:
 
 ```swift
 struct GameOverView: View {
@@ -476,7 +476,7 @@ struct SubView: View {
 
 ### Attaching UI to an entity
 
-To show a view in the world, attach it with [`UIComponent`](https://docs.adaengine.org/documentation/adaui/uicomponent):
+To show a view in the world, attach it with [`UIComponent`](https://docs.adaengine.org/adaui/uicomponent):
 
 ```swift
 let gameOverView = GameOverView()
@@ -525,7 +525,7 @@ Ada 0.1.0 is focused on building a strong 2D foundation.
 
 ### Sprites
 
-Sprites are a core building block for many 2D games. Ada can render sprites from [`Texture2D`](https://docs.adaengine.org/documentation/adarender/texture2d) and other texture resources:
+Sprites are a core building block for many 2D games. Ada can render sprites from [`Texture2D`](https://docs.adaengine.org/adarender/texture2d) and other texture resources:
 
 ```swift
 let texture = try await AssetsManager.load(Texture2D.self, at: "@res://sprite.png")
@@ -728,7 +728,7 @@ let texture: AssetHandle<Texture2D> = try await AssetsManager.load(
 
 ### Adding a new asset type
 
-You can add support for custom assets by implementing the [`Asset`](https://docs.adaengine.org/documentation/adaassets/asset) protocol:
+You can add support for custom assets by implementing the [`Asset`](https://docs.adaengine.org/adaassets/asset) protocol:
 
 ```swift
 struct MyAsset: Asset {

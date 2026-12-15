@@ -656,7 +656,7 @@ The current runtime implements `editor.documents.read` and `editor.documents.wri
 
 This layer is available **on macOS**. iPadOS support, command, menu, and formatter registration, async callbacks, and marketplace distribution remain future steps. Panels use `.ui`.
 
-The [Studio Tools documentation](https://github.com/AdaEngine/Ada/blob/main/Editor/Documentation/StudioTools.md) covers lifecycle, bindings, scene access, and reload. You can copy the [complete Level Helper example](https://github.com/AdaEngine/Ada/tree/main/Editor/Documentation/Examples/StudioTools/LevelHelper) into your project's `Tools/LevelHelper/` directory.
+The [Studio Tools documentation](https://docs.adaengine.org/adaengine/studiotools/) covers lifecycle, bindings, scene access, and reload. You can copy the [complete Level Helper example](https://github.com/AdaEngine/Ada/tree/main/Editor/Documentation/Examples/StudioTools/LevelHelper) into your project's `Tools/LevelHelper/` directory.
 
 ### AdaScript addons: reusable libraries
 
@@ -840,8 +840,8 @@ The example assumes the multiplayer runtime is enabled, `MoveRight` / `MoveLeft`
 
 Read more in the documentation:
 
-- [AdaScript: multiplayer schemas and RPCs](https://github.com/AdaEngine/Ada/blob/main/Sources/AdaScripting/AdaScripting.docc/AdaScriptLanguage.md#multiplayer-schemas) — declarations, command transmission, and receiver-side method execution.
-- [AdaMultiplayer: runtime setup and transports](https://github.com/AdaEngine/Ada/blob/main/Sources/AdaMultiplayer/AdaMultiplayer.docc/AdaMultiplayer.md) — plugin configuration, entity replication, and network sessions in Swift.
+- [AdaScript: multiplayer schemas and RPCs](https://docs.adaengine.org/adascripting/adascriptlanguage/#Multiplayer-schemas) — declarations, command transmission, and receiver-side method execution.
+- [AdaMultiplayer: runtime setup and transports](https://docs.adaengine.org/adamultiplayer/) — plugin configuration, entity replication, and network sessions in Swift.
 
 ![Medieval Arena](showcases/adaengine-1-0-0/medieval-arena.png "Medieval Arena: a 2D AdaScript game with network gameplay logic.")
 
@@ -929,7 +929,7 @@ A local Release benchmark operating on **4,000 entities** produced these median 
 - **Component insertion and removal:** 592.45 ms → 20.23 ms.
 - **InsertCoW workload:** 299.37 ms → 10.13 ms.
 
-These are before-and-after measurements of a specific ECS storage optimization. They were taken on Apple arm64 with Swift 6.2.4 in Release, using three warmups and 30 measured samples. They describe those workloads, rather than an overall FPS improvement or a comparison of every feature across releases. [Methodology and full results](https://github.com/AdaEngine/Ada/blob/main/Documentation/Performance/ECSStorageInPlace.md).
+These are before-and-after measurements of a specific ECS storage optimization. They were taken on Apple arm64 with Swift 6.2.4 in Release, using three warmups and 30 measured samples. They describe those workloads, rather than an overall FPS improvement or a comparison of every feature across releases. [Methodology and full results](https://docs.adaengine.org/adaengine/ecsstoragebenchmark/).
 
 Studio also gained a **Performance panel and Timeline**: CPU update time, entity count, process memory, ECS system durations, and an event history with Chrome Trace export. This helps locate causes of delays while developing a game.
 
@@ -988,7 +988,7 @@ unity build ./MyUnityGame --target StandaloneOSX \
 
 Unity CLI launches the required editor in batch mode; builds can use the built-in path, a Build Profile, or a custom C# method. In Ada Studio, validation and export commands are bundled with the standalone app and use its project pipeline without starting the windowed runtime. In both cases, agents benefit from explicit commands, structured results, and repeatable operations. [Unity CLI documentation](https://github.com/Unity-Technologies/skills/blob/main/skills/unity-cli/references/build-run-test.md), [Unity batch mode](https://docs.unity.com/en-us/engine/6000.3/manual/building-and-publishing/build-command-line).
 
-Commands and current capabilities are described in the [Ada Studio CLI documentation](https://github.com/AdaEngine/Ada/blob/main/Editor/Documentation/CLI.md). Builds require the relevant platform tools; Web export additionally uses a compatible Swift WebAssembly SDK.
+Commands and current capabilities are described in the [Ada Studio CLI documentation](https://docs.adaengine.org/adaengine/studiocli/). Builds require the relevant platform tools; Web export additionally uses a compatible Swift WebAssembly SDK.
 
 ## Let's make games
 

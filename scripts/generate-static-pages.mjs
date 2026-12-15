@@ -44,7 +44,7 @@ try {
   }
 
   for (const locale of locales) {
-    for (const path of ['/', '/download', '/studio', '/learn', '/community', '/donate', '/blog', '/demos', '/pricing', ...legalPages.map(page => `/legal/${page}`)]) {
+    for (const path of ['/', '/build', '/download', '/studio', '/learn', '/community', '/donate', '/blog', '/demos', '/pricing', ...legalPages.map(page => `/legal/${page}`)]) {
       const route = resolveRoute(path, '/')
       const href = path => `${basePath}${localizedPath(path, locale)}`
       const body = route.name === 'pricing' ? renderPricingContent(href, locale) : route.name === 'legal' ? renderPublicLegalContent(route.page, href, locale) : ''

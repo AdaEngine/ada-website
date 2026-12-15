@@ -60,7 +60,7 @@ const demoLastmod = manifest.generatedAt ? manifest.generatedAt.slice(0, 10) : u
 const articles = readArticles()
 
 const paths = [
-  ...['/', '/download', '/studio', '/learn', '/blog', '/demos', '/community', '/donate'].map(path => ({ path })),
+  ...['/', '/build', '/download', '/studio', '/learn', '/blog', '/demos', '/community', '/donate'].map(path => ({ path })),
   ...articles.map(article => ({ path: `/articles/${article.slug}`, lastmod: article.date })),
   ...(manifest.demos ?? []).map(demo => ({ path: `/demos/${demo.slug}`, lastmod: demoLastmod })),
 ]

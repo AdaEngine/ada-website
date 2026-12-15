@@ -6,6 +6,7 @@ export const legalPages: LegalPageName[] = ['offer', 'details', 'terms', 'privac
 
 export type Route =
   | { name: 'home' }
+  | { name: 'build' }
   | { name: 'download' }
   | { name: 'studio' }
   | { name: 'pricing' }
@@ -63,6 +64,8 @@ export function resolveRoute(pathname: string, baseUrl: string): Route {
   if (path === '/') {
     return { name: 'home' }
   }
+
+  if (path === '/build') return { name: 'build' }
 
   if (path === '/download') {
     return { name: 'download' }

@@ -77,6 +77,16 @@ export function createRouteSeo(route: Route): SeoMetadata {
     }
   }
 
+  if (route.name === 'build') {
+    return {
+      title: 'Build with Ada',
+      description: 'Start a game in Playground, use the Ada Studio CLI, or download Ada Studio for your computer.',
+      path: '/build',
+      image: defaultSeoImage,
+      type: 'website',
+    }
+  }
+
   if (route.name === 'download') {
     return { title: 'Download Ada — Mac, Windows, Linux and iOS', description: 'Download Ada for your platform. Find desktop releases, source code and the iOS app on the App Store.', path: '/download', image: defaultSeoImage, type: 'website' }
   }

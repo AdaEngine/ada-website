@@ -4,6 +4,7 @@ import './style.css'
 import './home.css'
 import { renderStudioContent } from './studio'
 import './theme.css'
+import './build.css'
 import './commercial.css'
 import { renderPricingContent, renderPublicLegalContent } from './commercial'
 import { appStoreURL, assetsFor, assetLabel, fallbackDownloadCatalog, fallbackRelease, loadDownloadCatalog, type DownloadCatalog, type DesktopPlatform } from './downloads'
@@ -57,7 +58,7 @@ const showcaseItems: ShowcaseItem[] = [
     eyebrow: t('Editor'),
     description: t('A native scene editor and Swift-first workspace for building Ada projects.'),
     action: t('Open Ada Editor'),
-    href: 'https://github.com/AdaEngine/AdaEngine/tree/main/Editor',
+    href: 'https://docs.adaengine.org/adaengine/studioguide/',
     image: 'images/main/ada-editor.png',
   },
   {
@@ -175,13 +176,13 @@ const learnSections: Array<{ title: string; cards: LearnCard[] }> = [
       {
         title: 'ECS',
         body: t('Understand the Entity-Component-System architecture that powers Ada.'),
-        href: 'https://docs.adaengine.org/documentation/adaecs/',
+        href: 'https://docs.adaengine.org/adaecs/',
         icon: 'play',
       },
       {
         title: t('2D Physics Tutorial'),
         body: t('Add rigid bodies, collision shapes, and handle physics callbacks.'),
-        href: 'https://docs.adaengine.org/documentation/adaphysics/',
+        href: 'https://docs.adaengine.org/adaphysics/',
         icon: 'layout',
       },
     ],
@@ -192,17 +193,17 @@ const learnSections: Array<{ title: string; cards: LearnCard[] }> = [
       {
         title: t('Core Framework'),
         body: t('Math, Collections, and basic Engine systems.'),
-        href: 'https://docs.adaengine.org/documentation/adaengine/',
+        href: 'https://docs.adaengine.org/adaengine/',
       },
       {
         title: t('Rendering Pipeline'),
         body: t('Materials, Shaders, Render Graphs, and Metal integration.'),
-        href: 'https://docs.adaengine.org/documentation/adarender/',
+        href: 'https://docs.adaengine.org/adarender/',
       },
       {
         title: t('Audio System'),
         body: t('Spatial audio, sound effects, and music streaming.'),
-        href: 'https://docs.adaengine.org/documentation/adaaudio/',
+        href: 'https://docs.adaengine.org/adaaudio/',
       },
     ],
   },
@@ -494,6 +495,10 @@ async function setupGitHubStars() {
   }
 }
 
+function playgroundHref(): string {
+  return import.meta.env.DEV ? hrefFor('/games') : localizedProductURL(playgroundURL(window.location.hostname, import.meta.env.VITE_PLAYGROUND_ORIGIN as string | undefined))
+}
+
 function renderHeader(): string {
   const currentRoute = resolveRoute(window.location.pathname, import.meta.env.BASE_URL)
   const isStoreView = /^\/store(\/|$)/.test(withoutLocale(entryPath)) || (/^store(?:-test)?\./.test(window.location.hostname) && withoutLocale(entryPath) === '/')
@@ -508,7 +513,7 @@ function renderHeader(): string {
     { label: t('Learn'), href: hrefFor('/learn'), active: activePage === 'learn' },
     { label: t('Socials'), href: hrefFor('/community'), active: activePage === 'community', secondary: true },
     { label: t('Store'), href: isStoreView ? hrefFor('/store') : `https://${/^(cloud-test|store-test)\./.test(window.location.hostname) ? 'store-test' : 'store'}.adaengine.org${getLocale() === 'ru' ? '/ru/store' : '/store?lang=en'}`, active: isStoreView, secondary: true },
-    { label: 'Playground', href: import.meta.env.DEV ? hrefFor('/games') : localizedProductURL(playgroundURL(window.location.hostname, import.meta.env.VITE_PLAYGROUND_ORIGIN as string | undefined)), active: isCloudView, secondary: true },
+    { label: 'Playground', href: playgroundHref(), active: isCloudView, secondary: true },
     { label: t('Donate'), href: hrefFor('/donate'), active: activePage === 'donate', secondary: true },
   ]
   const isLearnPage = activePage === 'learn'
@@ -528,7 +533,7 @@ function renderHeader(): string {
         <nav aria-label="${t("Main navigation")}">
           <ul class="navigation">
             ${navItems.map((item) => `<li class="navigation-item${'secondary' in item && item.secondary ? ' navigation-item-secondary' : ''}"><a class="navigation-item-link${item.active ? ' is-active' : ''}"${item.active ? ' aria-current="page"' : ''} href="${item.href}">${item.label}</a></li>`).join('')}
-            <li class="navigation-item download-button"><a class="navigation-item-link" href="${hrefFor('/download')}">${t("Download")}</a></li>
+            <li class="navigation-item download-button"><a class="navigation-item-link" href="${hrefFor('/build')}"${activePage === 'build' ? ' aria-current="page"' : ''}>${t('Build with Ada')}</a></li>
           </ul>
         </nav>
       </section>
@@ -546,7 +551,7 @@ function renderHero(): string {
         <h1 class="ae-header-title" id="home-title">${t("Your ideas.")}<br />${t("Built in")} <span>Swift.</span></h1>
         <p class="hero-subtitle">${t("An open-source engine for the worlds you want to create. Build 2D and 3D games with modern Swift and tools that feel right at home.")}</p>
         <div class="hero-actions">
-          <a class="header-buttons" href="${hrefFor('/download')}">${t("Download")}</a>
+          <a class="header-buttons" href="${hrefFor('/build')}">${t('Build with Ada')}</a>
           <a class="header-buttons-github" href="https://github.com/${githubRepository}" aria-label="${t("Ada on GitHub")}">
             <span class="github-button-label">
               <svg class="github-button-icon" viewBox="0 0 438.549 438.549" aria-hidden="true" focusable="false"><path d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8C295.736 15.166 259.057 5.365 219.27 5.365c-39.78 0-76.47 9.804-110.062 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.853 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.42-1.996 2.474-2.282 3.71-5.14 3.71-8.562 0-.57-.05-5.708-.144-15.417-.098-9.71-.144-18.18-.144-25.406l-6.567 1.136c-4.187.767-9.47 1.092-15.846 1-6.375-.09-12.992-.757-19.843-2-6.854-1.23-13.23-4.085-19.13-8.558-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.9-9.233-8.992-14.56-4.093-5.33-8.232-8.944-12.42-10.847l-1.998-1.43c-1.332-.952-2.568-2.1-3.71-3.43-1.143-1.33-1.998-2.663-2.57-3.997-.57-1.335-.097-2.43 1.428-3.29 1.525-.858 4.28-1.275 8.28-1.275l5.708.853c3.807.763 8.516 3.042 14.133 6.85 5.615 3.807 10.23 8.755 13.847 14.843 4.38 7.807 9.657 13.755 15.846 17.848 6.184 4.093 12.42 6.136 18.7 6.136 6.28 0 11.703-.476 16.273-1.423 4.565-.95 8.848-2.382 12.847-4.284 1.713-12.758 6.377-22.56 13.988-29.41-10.847-1.14-20.6-2.857-29.263-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.98-3.9-12.373-5.852-26.647-5.852-42.825 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.38-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.284 18.794 7.953 23.84 10.995 5.046 3.04 9.09 5.618 12.135 7.708 17.706-4.947 35.977-7.42 54.82-7.42s37.116 2.473 54.822 7.42l10.85-6.85c7.418-4.57 16.18-8.757 26.26-12.564 10.09-3.806 17.803-4.854 23.135-3.14 8.562 21.51 9.325 40.923 2.28 58.24 15.035 16.18 22.558 35.788 22.558 58.818 0 16.178-1.958 30.497-5.853 42.966-3.9 12.47-8.94 22.457-15.125 29.98-6.19 7.52-13.9 13.85-23.13 18.985-9.233 5.14-18.183 8.85-26.84 11.135-8.663 2.286-18.416 4.004-29.264 5.146 9.894 8.563 14.842 22.078 14.842 40.54v60.237c0 3.422 1.19 6.28 3.572 8.562 2.38 2.278 6.136 2.95 11.276 1.994 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.16 41.826-81.126 41.826-128.906-.01-39.77-9.818-76.454-29.414-110.05z"/></svg>
@@ -1526,6 +1531,118 @@ function renderDownloadCards(catalog: DownloadCatalog): string {
   </article>`
 }
 
+function renderAgentPrompt(): string {
+  const prompt = [
+    t('Help me set up Ada Studio for this AI client. Check my OS and look for adastudio, including inside the installed editor. Check adastudio --help before using commands.'),
+    t('If Studio is missing, ask before installing anything. On Windows x64, use the official adastudio.exe from https://github.com/AdaEngine/Ada/releases and run adastudio.exe install latest --format json. Use the launcher in installedPath. On other platforms, guide me through https://adaengine.org/download.'),
+    t('Find this client with adastudio mcp configure --list. Replace <client> with its ID and preview adastudio setup <client> --dry-run. Show me the MCP and skill changes. Ask before applying them and tell me if I should restart the client.'),
+    t('Create a new AdaScript project in a separate folder. Make a 2D game where the arrow keys move a robot who collects five stars. Show the score and a win screen. Run adastudio validate --project . from the project folder, fix any errors and explain how to play.'),
+  ].join('\n\n')
+
+  return `
+    <ul class="build-agents">
+      <li>Claude Code</li><li>Codex</li><li>Grok Build</li><li>Antigravity</li>
+    </ul>
+    <details class="build-prompt">
+      <summary id="prompt-label">${t('Preview prompt')}</summary>
+      <textarea readonly rows="7" aria-labelledby="prompt-label">${escapeHtml(prompt)}</textarea>
+    </details>`
+}
+
+function setupAgentPrompt() {
+  const card = app.querySelector('.build-cli')
+  const details = card?.querySelector('details')
+  const text = card?.querySelector('textarea')
+  const button = card?.querySelector('button')
+  const status = card?.querySelector('[role="status"]')
+  if (!details || !text || !button || !status) return
+
+  let reset: number | undefined
+  button.addEventListener('click', async () => {
+    window.clearTimeout(reset)
+    try {
+      await navigator.clipboard.writeText(text.value)
+      status.textContent = t('Copied')
+      reset = window.setTimeout(() => { status.textContent = '' }, 2500)
+    } catch {
+      details.open = true
+      text.focus()
+      text.select()
+      status.textContent = t('Copy the selected prompt manually.')
+    }
+  })
+}
+
+function renderBuildPage() {
+  const options = [
+    {
+      id: 'playground',
+      context: t('In your browser'),
+      name: 'Playground',
+      description: t('Try a game idea in your browser. Build a scene and play it right away, without installing anything.'),
+      artwork: `<img src="${assetFor('images/build/mascots.webp')}" alt="" />`,
+      action: t('Open Playground'),
+      href: playgroundHref(),
+      icon: 'M5 12h14m-6-6 6 6-6 6',
+    },
+    {
+      id: 'cli',
+      context: t('With an AI agent'),
+      name: 'Ada Studio CLI',
+      description: t('Paste the prompt into your agent to connect Ada Studio and build a game where you collect stars.'),
+      artwork: `<code class="build-terminal"><span>$ <b>adastudio</b> setup codex</span><span>$ <i></i></span></code>`,
+      action: t('CLI guide'),
+      href: 'https://docs.adaengine.org/adaengine/studiocli/',
+      icon: 'M6 18 18 6M6 6h12v12',
+    },
+    {
+      id: 'studio',
+      context: t('On your desktop'),
+      name: 'Ada Studio',
+      description: t('Design levels, animate characters and write scripts in one editor. Test your game as you work.'),
+      artwork: `<img src="${assetFor('images/build/studio-animation.webp')}" alt="" />`,
+      action: t('Download Ada Studio'),
+      href: hrefFor('/download'),
+      icon: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+    },
+  ]
+
+  app.innerHTML = `${renderHeader()}
+    <main class="page-shell build-page">
+      <div class="container build-content">
+        <header class="build-hero">
+          <img src="${assetFor('images/ae_logo_white.svg')}" width="48" height="34" alt="" />
+          <h1>${t('Build with Ada')}</h1>
+          <p>${t('Where do you want to start?')}</p>
+        </header>
+        <div class="build-grid">
+          ${options.map(option => `
+            <article class="build-card build-${option.id}">
+              <div class="build-art" aria-hidden="true">${option.artwork}</div>
+              <div class="build-copy">
+                <span>${option.context}</span>
+                <h2>${option.name}</h2>
+                <p>${option.description}</p>
+                ${option.id === 'cli' ? renderAgentPrompt() : ''}
+                <div class="build-actions">
+                  ${option.id === 'cli' ? `
+                    <button class="build-action" type="button">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+                      ${t('Copy prompt')}
+                    </button>` : ''}
+                  <a class="build-action" href="${escapeHtml(option.href)}">${option.action}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${option.icon}"/></svg>
+                  </a>
+                </div>
+                ${option.id === 'cli' ? '<div role="status"></div>' : ''}
+              </div>
+            </article>`).join('')}
+        </div>
+      </div>
+    </main>${renderFooter()}`
+  setupAgentPrompt()
+}
+
 function renderDownloadPage() {
   app.innerHTML = `${renderHeader()}
     <main class="page-shell download-page-shell"><section class="container content-restriction download-page">
@@ -1576,6 +1693,11 @@ async function renderRoute() {
 
   if (route.name === 'studio') {
     app.innerHTML = `${renderHeader()}${renderStudioContent(hrefFor, assetFor)}${renderFooter()}`
+    return
+  }
+
+  if (route.name === 'build') {
+    renderBuildPage()
     return
   }
 

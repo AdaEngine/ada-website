@@ -65,7 +65,7 @@ test('locale priority is URL, saved choice, browser languages, then English', ()
 })
 
 test('prefix handling respects route boundaries, trailing slashes and preview base paths', () => {
-  for (const path of ['/', '/download', '/studio', '/pricing', '/legal/offer', '/legal/details', '/legal/privacy', '/legal/terms', '/legal/gdpr', '/blog', '/learn', '/demos/sprite-example', '/articles/introducing-adaengine-1-0-0', '/community', '/donate']) {
+  for (const path of ['/', '/build', '/download', '/studio', '/pricing', '/legal/offer', '/legal/details', '/legal/privacy', '/legal/terms', '/legal/gdpr', '/blog', '/learn', '/demos/sprite-example', '/articles/introducing-adaengine-1-0-0', '/community', '/donate']) {
     const ru = localizedPath(path, 'ru')
     assert.deepEqual(resolveRoute(ru, '/'), resolveRoute(path, '/'))
     assert.deepEqual(resolveRoute(hrefFor(ru, '/preview/'), '/preview/'), resolveRoute(path, '/'))
@@ -77,6 +77,52 @@ test('prefix handling respects route boundaries, trailing slashes and preview ba
   assert.equal(normalizeRoutePath('/preview/ru/download/', '/preview/'), '/ru/download')
   assert.deepEqual(resolveRoute('/ru/missing', '/'), { name: 'not-found', path: '/missing' })
 })
+
+for (const [prefix, label, playground] of [
+  ['', 'Build with Ada', 'https://cloud.adaengine.org/games?lang=en'],
+  ['/ru', 'Создавайте с Ada', 'https://cloud.adaengine.org/ru/games'],
+]) {
+  test(`Header and home lead to the build page at ${prefix}/build`, () => page(prefix || '/', doc => {
+    for (const selector of ['.header nav li:last-child a', '.hero-actions .header-buttons']) {
+      const link = doc.querySelector(selector)
+      assert.equal(link.textContent.trim(), label)
+      assert.equal(link.getAttribute('href'), prefix + '/build')
+    }
+  }))
+
+  test(`Build options at ${prefix}/build link to Playground, the CLI guide and Studio downloads`, () => page(prefix + '/build', doc => {
+    assert.equal(doc.querySelector('h1').textContent.trim(), label)
+    assert.equal(doc.querySelector('link[rel=canonical]').href, 'https://adaengine.org' + prefix + '/build')
+    assert.equal(doc.querySelector('nav [aria-current="page"]').getAttribute('href'), prefix + '/build')
+    assert.deepEqual(Array.from(doc.querySelectorAll('main a'), link => link.getAttribute('href')), [
+      playground, 'https://docs.adaengine.org/adaengine/studiocli/', prefix + '/download',
+    ])
+  }))
+
+  test(`Agent setup at ${prefix}/build copies the localized prompt shown in the preview`, () => page(prefix + '/build', async (doc, w) => {
+    const card = doc.querySelector('.build-cli')
+    for (const agent of ['Codex', 'Claude Code', 'Grok Build', 'Antigravity']) assert.ok(card.textContent.includes(agent))
+    let copied
+    w.navigator.clipboard.writeText = async value => { copied = value }
+    card.querySelector('button').click()
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(copied, card.querySelector('textarea').value)
+    assert.match(copied, /adastudio setup <client> --dry-run/)
+    assert.match(copied, /adastudio validate/)
+    assert.match(copied, prefix ? /Создай/ : /Create/)
+    assert.equal(card.querySelector('[role="status"]').textContent, prefix ? 'Скопировано' : 'Copied')
+  }))
+}
+
+test('A blocked clipboard opens the prompt for manual copying', () => page('/build', async (doc, w) => {
+  w.navigator.clipboard.writeText = async () => { throw new Error('Denied') }
+  const card = doc.querySelector('.build-cli')
+  card.querySelector('button').click()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.ok(card.querySelector('details').open)
+  assert.equal(doc.activeElement, card.querySelector('textarea'))
+  assert.match(card.querySelector('[role="status"]').textContent, /manually/)
+}))
 
 test('Russian download page localizes dynamic cards and keeps page, query and hash when switching', () => page('/ru/download?from=home#mac', (doc, w, _redirects, navigations) => {
   assert.equal(doc.documentElement.lang, 'ru')

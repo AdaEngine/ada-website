@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://adaengine.org/" />
   </url>
   <url>
+    <loc>https://adaengine.org/build</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adaengine.org/build" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://adaengine.org/ru/build" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adaengine.org/build" />
+  </url>
+  <url>
+    <loc>https://adaengine.org/ru/build</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://adaengine.org/build" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://adaengine.org/ru/build" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adaengine.org/build" />
+  </url>
+  <url>
     <loc>https://adaengine.org/download</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://adaengine.org/download" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://adaengine.org/ru/download" />
