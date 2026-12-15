@@ -107,6 +107,13 @@ for (const [prefix, label, playground] of [
     card.querySelector('button').click()
     await new Promise(resolve => setImmediate(resolve))
     assert.equal(copied, card.querySelector('textarea').value)
+    for (const asset of ['adastudio.exe', 'adastudio-macos-universal', 'adastudio-linux-x86_64', 'adastudio-linux-aarch64']) {
+      assert.ok(copied.includes(asset), `Missing release asset ${asset}`)
+    }
+    assert.match(copied, /\.\/adastudio\.exe install latest --format json/)
+    assert.match(copied, /shasum -a 256/)
+    assert.match(copied, /sha256sum/)
+    assert.match(copied, /https:\/\/docs\.adaengine\.org\/adaengine\/studiocli\//)
     assert.match(copied, /adastudio setup <client> --dry-run/)
     assert.match(copied, /adastudio validate/)
     assert.match(copied, prefix ? /Создай/ : /Create/)

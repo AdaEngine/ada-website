@@ -1534,7 +1534,11 @@ function renderDownloadCards(catalog: DownloadCatalog): string {
 function renderAgentPrompt(): string {
   const prompt = [
     t('Help me set up Ada Studio for this AI client. Check my OS and look for adastudio, including inside the installed editor. Check adastudio --help before using commands.'),
-    t('If Studio is missing, ask before installing anything. On Windows x64, use the official adastudio.exe from https://github.com/AdaEngine/Ada/releases and run adastudio.exe install latest --format json. Use the launcher in installedPath. On other platforms, guide me through https://adaengine.org/download.'),
+    t('If Studio is missing, ask before installing anything. Find the official installer for my OS and CPU under Assets at https://github.com/AdaEngine/Ada/releases.'),
+    t('Windows x64: download adastudio.exe and run ./adastudio.exe install latest --format json in PowerShell. The installed CLI is adastudio.exe inside installedPath.'),
+    t('macOS on Apple silicon or Intel: download adastudio-macos-universal and its .sha256 from the same release. Verify it with shasum -a 256 -c adastudio-macos-universal.sha256, then run chmod +x adastudio-macos-universal and ./adastudio-macos-universal install latest --format json. The installed CLI is Contents/MacOS/adastudio inside the app at installedPath.'),
+    t('Linux: download adastudio-linux-x86_64 or adastudio-linux-aarch64 for my CPU and its .sha256 from the same release. With <asset> replaced by that file name, run sha256sum -c <asset>.sha256. After verification, run chmod +x <asset> and ./<asset> install latest --format json. The installed CLI is adastudio inside installedPath.'),
+    t('If I request a specific release, use its exact tag in place of latest. If a checksum fails, stop. If there is no compatible installer or Studio archive, explain what is missing and use the CLI guide at https://docs.adaengine.org/adaengine/studiocli/ or the download page at https://adaengine.org/download.'),
     t('Find this client with adastudio mcp configure --list. Replace <client> with its ID and preview adastudio setup <client> --dry-run. Show me the MCP and skill changes. Ask before applying them and tell me if I should restart the client.'),
     t('Create a new AdaScript project in a separate folder. Make a 2D game where the arrow keys move a robot who collects five stars. Show the score and a win screen. Run adastudio validate --project . from the project folder, fix any errors and explain how to play.'),
   ].join('\n\n')
