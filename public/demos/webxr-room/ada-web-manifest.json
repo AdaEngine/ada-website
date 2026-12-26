@@ -1,0 +1,6 @@
+{
+  "product": "WebXRRoom",
+  "wasm": "WebXRRoom.wasm.gz",
+  "canvasRoot": "ada-canvas-root",
+  "assets": "Assets"
+}

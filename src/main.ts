@@ -807,7 +807,7 @@ async function renderDemoPage(slug: string) {
                     <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                 </button>
-                <iframe title="${escapeHtml(demo.title)}" src="${assetFor(demo.embed)}" allow="fullscreen; gamepad; keyboard-map; clipboard-read; clipboard-write; webgpu" allowfullscreen webkitallowfullscreen></iframe>
+                <iframe title="${escapeHtml(demo.title)}" src="${assetFor(demo.embed)}" allow="fullscreen; gamepad; keyboard-map; clipboard-read; clipboard-write; webgpu${demo.product === "WebXRRoom" ? "; xr-spatial-tracking" : ""}" allowfullscreen webkitallowfullscreen></iframe>
               </section>`
             : `<section class="demo-player demo-player-empty">
                 <h2>${t("Build artifact is not available")}</h2>

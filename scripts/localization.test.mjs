@@ -178,7 +178,16 @@ for (const [route, heading] of [['studio', 'Ваша следующая игра
 test('Russian demo pages localize catalog entries and retain original source and embed URLs', () => page('/ru/demos/sprite-example', doc => {
   assert.equal(doc.querySelector('h1').textContent, 'Спрайт')
   assert.equal(doc.querySelector('iframe').getAttribute('src'), '/demos/sprite-example/embed.html')
+  assert.doesNotMatch(doc.querySelector('iframe').getAttribute('allow'), /xr-spatial-tracking/)
   assert.match(doc.querySelector('code').textContent, /let demo = 1/)
+}))
+
+test('the localized WebXR room grants headset access and links to the published source', () => page('/ru/demos/webxr-room', doc => {
+  const player = doc.querySelector('iframe')
+  assert.equal(doc.querySelector('h1').textContent, 'Комната WebXR')
+  assert.equal(player.getAttribute('src'), '/demos/webxr-room/embed.html')
+  assert.match(player.getAttribute('allow'), /xr-spatial-tracking/)
+  assert.match(doc.querySelector('a[href*="github.com/AdaEngine/AdaExamples/blob/"]').href, /\/WebXRRoom\/OpenXRRoom\.swift$/)
 }))
 
 test('original articles are marked as English inside the Russian site', () => page('/ru/articles/introducing-adaengine-1-0-0', doc => {

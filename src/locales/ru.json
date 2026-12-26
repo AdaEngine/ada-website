@@ -324,6 +324,8 @@
   "Transform Ent Children Example": "Трансформации дочерних сущностей",
   "Transparency Example": "Прозрачность",
   "WGSL Example": "Шейдеры WGSL",
+  "WebXR Room": "Комната WebXR",
+  "Throw cubes at the target and reset them with a trigger or pinch. Play in a headset with WebXR and WebGPU projection layers, or preview the room on desktop.": "Бросайте кубики в мишень и возвращайте их на стол курком или щипком. Для игры нужен шлем с WebXR и поддержкой слоёв проекции WebGPU. На компьютере доступен просмотр комнаты.",
   "Simple Cube Example": "Простой куб",
   "Simple Collide Event Example": "События столкновений",
   "short hand of sending event or use `sender.send(OnCollide...)`": "Сокращённая отправка события или вызов `sender.send(OnCollide...)`",

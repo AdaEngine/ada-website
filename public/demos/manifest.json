@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T23:47:01.946Z",
+  "generatedAt": "2026-12-26T14:25:40.037Z",
   "repository": "AdaEngine/AdaEngine",
   "commit": "3ec2af2e8d448a9b8ff394d66844d08396aa6ea8",
   "demos": [
@@ -315,6 +315,30 @@
       "previewAlt": "Horde Survival running in a WebGPU browser",
       "previewKind": "custom",
       "hasBuild": true
+    },
+    {
+      "product": "WebXRRoom",
+      "slug": "webxr-room",
+      "title": "WebXR Room",
+      "tag": "3d",
+      "tagTitle": "3D",
+      "description": "Throw cubes at the target and reset them with a trigger or pinch. Play in a headset with WebXR and WebGPU projection layers, or preview the room on desktop.",
+      "keywords": [
+        "WebXR",
+        "WebGPU",
+        "Spatial AdaUI",
+        "OpenXR"
+      ],
+      "sourcePath": "Examples/Technical/WebXRRoom/OpenXRRoom.swift",
+      "sourceRepository": "AdaEngine/AdaExamples",
+      "sourceRef": "6d342a7c1e361b4aa2f88dde59542e7a111bfefa",
+      "source": "demos/webxr-room/source.swift",
+      "embed": "demos/webxr-room/embed.html",
+      "preview": "demos/webxr-room/preview.png",
+      "previewAlt": "Turquoise, amber and violet cubes in the sunlit WebXR room",
+      "previewKind": "custom",
+      "hasBuild": true,
+      "metadata": "demos/webxr-room/metadata.json"
     }
   ]
 }
