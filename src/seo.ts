@@ -114,9 +114,9 @@ export function createRouteSeo(route: Route): SeoMetadata {
 
   if (route.name === 'demos') {
     return {
-      title: 'Ada Demos - Swift WebAssembly Game Examples',
+      title: 'Ada Demos - Games and Swift Examples',
       description:
-        'Explore Ada WebAssembly demos built from Swift source files, including 2D rendering, UI, physics, and scene examples.',
+        'Play Ada demos in your browser, download games for Windows and explore the Swift source code.',
       path: '/demos',
       image: defaultSeoImage,
       type: 'website',
@@ -170,6 +170,15 @@ export function createArticleSeo(article: Article, locale: Locale = 'en'): SeoMe
 }
 
 export function createDemoSeo(demo: DemoEntry, locale: Locale = 'en'): SeoMetadata {
+  if (demo.download) {
+    return {
+      title: `${t(demo.title, locale)} - ${t('Ada Demos', locale)} · ${demo.download.platform}`,
+      description: t(demo.description, locale),
+      path: localizedPath(`/demos/${demo.slug}`, locale),
+      image: absoluteSiteUrl(demo.download.screenshots[0].src),
+      type: 'website',
+    }
+  }
   return {
     title: `${t(demo.title, locale)} - ${t('Ada WebAssembly Demo', locale)}`,
     description: `${t(demo.description, locale)} ${t('View the Swift source and run the WebAssembly build for this Ada demo.', locale)}`,

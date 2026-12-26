@@ -55,7 +55,20 @@ function writeIfChanged(path, content) {
   writeFileSync(absolutePath, content)
 }
 
-const manifest = readJson('public/demos/manifest.json', { generatedAt: '', demos: [] })
+// Browser exports can replace public/demos. Keep native releases outside that
+// directory and merge them before generating both language routes and the index.
+const manifestPath = 'public/demos/manifest.json'
+const manifest = JSON.parse(readFileSync(join(root, manifestPath), 'utf8'))
+const browserDemos = manifest.demos.filter(demo => !demo.download)
+const nativeDemos = readdirSync(join(root, 'public/native-demos'), { withFileTypes: true })
+  .filter(entry => entry.isDirectory())
+  .map(entry => JSON.parse(readFileSync(join(root, 'public/native-demos', entry.name, 'metadata.json'), 'utf8')))
+  .sort((a, b) => a.slug.localeCompare(b.slug))
+manifest.demos = [...browserDemos, ...nativeDemos]
+if (new Set(manifest.demos.map(demo => demo.slug)).size !== manifest.demos.length) {
+  throw new Error('Demo slugs must be unique')
+}
+writeIfChanged(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
 const demoLastmod = manifest.generatedAt ? manifest.generatedAt.slice(0, 10) : undefined
 const articles = readArticles()
 

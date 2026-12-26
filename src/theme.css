@@ -217,6 +217,38 @@ body .demo-player-fullscreen svg { filter: none; }
 body .demo-source-github-link { font-size: 11px; }
 body .demo-source-code { margin-top: 22px; }
 
+/* The game stays at its original aspect ratio, including the edge of the HUD. */
+.demo-release {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.demo-gallery { margin: 0; min-width: 0; }
+.demo-gallery a, .demo-gallery img { display: block; width: 100%; }
+.demo-gallery img { height: auto; aspect-ratio: 16/9; object-fit: contain; background: #111215; }
+.demo-gallery figcaption { display: flex; flex-wrap: wrap; gap: 0 22px; border-bottom: 1px solid var(--border); }
+.demo-gallery button {
+  min-height: 46px; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent;
+  color: var(--muted); font: 500 14px/1.4 var(--font-display); cursor: pointer;
+}
+.demo-gallery button:is(:hover, [aria-pressed="true"]) { color: var(--fg); border-color: var(--fg); }
+.demo-install h2 { font-size: 19px; line-height: 1.25; margin: 24px 0 0; }
+.demo-install p { color: var(--muted); margin: 10px 0 0; font-size: 15px; line-height: 1.6; }
+.demo-install .demo-file-size { font: 400 12px/1.5 var(--font-mono); }
+.demo-install .demo-download-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 18px; min-height: 48px; color: var(--bg); background: var(--fg);
+  font: 600 15px/1.35 var(--font-display); text-decoration: none;
+}
+.demo-download-link svg { flex: none; }
+.demo-install .demo-download-link:hover { background: var(--accent-hover); color: #101013; }
+.demo-release :is(a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 860px) {
+  .demo-release { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .demo-install .demo-download-link { width: 100%; }
+}
+
 /* The feature dialog sits outside the homepage wrapper. */
 body .feature-modal-panel, body .feature-modal-visual { border-radius: 0; background: var(--bg); box-shadow: none; }
 body .feature-modal-visual { border-color: var(--border); }
