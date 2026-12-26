@@ -7,7 +7,8 @@ import { playgroundURL, hrefFor, normalizeBasePath, normalizeRoutePath, resolveR
 import { absoluteSiteUrl, createRouteSeo, siteOrigin } from './seo.ts'
 import { activePublicationForProject, publicationAvailable } from './cloudProjects.ts'
 
-const analyticsScript = '<script defer src="https://metrics.adaengine.org/script.js" data-website-id="560e03b9-085c-4df4-b9e8-2beb7e76b575"></script>'
+const analyticsScript = (mode: 'async' | 'defer') =>
+  `<script ${mode} src="https://metrics.adaengine.org/script.js" data-website-id="560e03b9-085c-4df4-b9e8-2beb7e76b575"></script>`
 
 assert.equal(normalizeBasePath('/adawebsite/'), '/adawebsite')
 assert.equal(normalizeBasePath('/'), '')
@@ -242,14 +243,14 @@ assert.match(mobileReaderProgress, /background: transparent/)
 assert.match(mobileReaderProgressFill, /border-radius: inherit/)
 assert.match(mobileTocSheet, /transition: opacity 0?\.16s ease var\(--reader-content-delay\)/)
 
-assert.match(readFileSync('index.html', 'utf8'), new RegExp(analyticsScript.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+assert.ok(readFileSync('index.html', 'utf8').includes(analyticsScript('async')), 'Analytics must not delay the site module')
 
 for (const demo of readdirSync('public/demos', { withFileTypes: true })) {
   if (!demo.isDirectory()) continue
 
   const embedPath = join('public/demos', demo.name, 'embed.html')
   try {
-    assert.match(readFileSync(embedPath, 'utf8'), new RegExp(analyticsScript.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), embedPath)
+    assert.ok(readFileSync(embedPath, 'utf8').includes(analyticsScript('defer')), embedPath)
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') continue
     throw error
