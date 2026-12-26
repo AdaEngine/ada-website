@@ -10,6 +10,8 @@ node_modules/
 dist/
 !public/demos/**/browser-wasi-shim/dist/
 !public/demos/**/browser-wasi-shim/dist/**
+!public/native-demos/**/browser-wasi-shim/dist/
+!public/native-demos/**/browser-wasi-shim/dist/**
 .vite/
 AdaEngine/
 

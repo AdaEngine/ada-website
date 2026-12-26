@@ -12,6 +12,11 @@ export type DemoEntry = {
   sourceRef?: string
   source: string
   embed?: string
+  browser?: {
+    description: string
+    requirements: string
+    controls: Array<{ key: string; action: string }>
+  }
   download?: {
     platform: string
     url: string
