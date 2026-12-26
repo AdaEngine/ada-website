@@ -1,0 +1,46 @@
+{
+  "product": "ZergRush",
+  "slug": "zerg-rush",
+  "title": "Zerg Rush",
+  "tag": "Games",
+  "tagTitle": "Games",
+  "description": "Fire on the beat, dodge the Hounds and take down the Conductor in a blazing foundry. Fight four waves or see how long you can last in Survival.",
+  "keywords": [
+    "AdaEngine",
+    "Core3D",
+    "Vulkan",
+    "Rhythm shooter",
+    "Swift"
+  ],
+  "sourcePath": "Samples/ZergRush/Sources/ZergRush/Encounter.swift",
+  "sourceRepository": "AdaEngine/AdaExamples",
+  "sourceRef": "cd8221609ebb9bca86402346aeb787982eb947e1",
+  "source": "native-demos/zerg-rush/source.swift",
+  "hasBuild": false,
+  "download": {
+    "platform": "Windows x64",
+    "url": "https://github.com/AdaEngine/AdaExamples/releases/download/zerg-rush-windows-cd82216/ZergRush-Windows-x64.zip",
+    "bytes": 157284438,
+    "projectPath": "Samples/ZergRush",
+    "requirements": "Vulkan graphics, keyboard and mouse. Russian menus.",
+    "install": "Extract the ZIP, leave the Play folder beside Zerg Rush.exe and open the executable. Press Enter on «В бой» to start.",
+    "controls": "Move with WASD. Start a burst with the left mouse button when the yellow marks meet. Press Space twice to double jump, Shift to dash and Q to switch weapons.",
+    "screenshots": [
+      {
+        "src": "native-demos/zerg-rush/hunt.png",
+        "label": "Combat",
+        "alt": "A horned Hound rushing the player in front of the foundry wheel"
+      },
+      {
+        "src": "native-demos/zerg-rush/foundry.png",
+        "label": "Foundry",
+        "alt": "First wave in the foundry seen from behind the machine gun"
+      },
+      {
+        "src": "native-demos/zerg-rush/conductor.png",
+        "label": "The Conductor",
+        "alt": "The Conductor beside the main menu of Zerg Rush"
+      }
+    ]
+  }
+}

@@ -715,9 +715,9 @@ function renderDemosPage(manifest: DemosManifest) {
     <main class="page-shell demos-page-shell">
       <section class="container content-restriction demos-page">
         <header class="demos-hero">
-          <p class="eyebrow">${t("Live WebAssembly examples")}</p>
+          <p class="eyebrow">${t("Games and Swift examples")}</p>
           <h1>${t("Ada Demos")}</h1>
-          <p>${t("Explore browser builds generated from the Swift files in the Ada repository. Each demo page includes the embedded build and the source that produced it.")}</p>
+          <p>${t("Play Ada demos in your browser, download games for Windows and explore the Swift source code.")}</p>
         </header>
         ${
           groups.length
@@ -757,16 +757,63 @@ function renderDemosPage(manifest: DemosManifest) {
   `
 }
 
+function downloadSize(bytes: number): string {
+  return `${Math.ceil(bytes / 1048576)} ${getLocale() === 'ru' ? 'МБ' : 'MB'}`
+}
+
 function renderDemoCard(demo: DemoEntry): string {
+  const download = demo.download
+  const meta = download ? `${download.platform} · ZIP · ${downloadSize(download.bytes)}` : demo.sourcePath
   return `
     <a class="demo-card" href="${hrefFor(`/demos/${demo.slug}`)}">
       <span class="demo-card-tag">${escapeHtml(demo.tagTitle)}</span>
       <h3>${escapeHtml(demo.title)}</h3>
       <p>${escapeHtml(demo.description)}</p>
-      <span class="demo-card-meta">${escapeHtml(demo.sourcePath)}</span>
-      ${demo.hasBuild ? `<span class="demo-card-action">${t("Open demo")}</span>` : `<span class="demo-card-action demo-card-action-muted">${t("Source only")}</span>`}
+      <span class="demo-card-meta">${escapeHtml(meta)}</span>
+      ${download || demo.hasBuild ? `<span class="demo-card-action">${download ? t('View game') : t('Open demo')}</span>` : `<span class="demo-card-action demo-card-action-muted">${t("Source only")}</span>`}
     </a>
   `
+}
+
+function renderGameDownload(download: NonNullable<DemoEntry['download']>, repositoryUrl: string) {
+  const first = download.screenshots[0]
+  return `
+    <section class="demo-release" aria-label="${t('Game download')}">
+      <figure class="demo-gallery">
+        <a href="${assetFor(first.src)}" target="_blank" rel="noreferrer" data-demo-image>
+          <img width="1728" height="972" src="${assetFor(first.src)}" alt="${escapeHtml(t(first.alt))}" fetchpriority="high" />
+        </a>
+        <figcaption>${download.screenshots.map((shot, index) => `
+          <button type="button" aria-pressed="${index === 0}" data-demo-shot="${index}">${escapeHtml(t(shot.label))}</button>
+        `).join('')}</figcaption>
+      </figure>
+      <div class="demo-install">
+        <a class="demo-download-link" href="${escapeHtml(download.url)}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+          ${t('Download for')} ${escapeHtml(download.platform)}
+        </a>
+        <p class="demo-file-size">ZIP · ${downloadSize(download.bytes)}</p>
+        <p>${escapeHtml(t(download.requirements))}</p>
+        <p>${escapeHtml(t(download.install))}</p>
+        <h2>${t('Controls')}</h2>
+        <p>${escapeHtml(t(download.controls))}</p>
+        <a class="demo-source-link" target="_blank" rel="noreferrer" href="${escapeHtml(repositoryUrl)}/${escapeHtml(download.projectPath)}">${t('Full project on GitHub')} ↗</a>
+      </div>
+    </section>
+  `
+}
+
+function setupGameScreenshots(download: NonNullable<DemoEntry['download']>) {
+  const link = document.querySelector<HTMLAnchorElement>('[data-demo-image]')
+  const image = link?.querySelector('img')
+  if (!link || !image) return
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-demo-shot]')
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    const shot = download.screenshots[index]
+    link.href = image.src = assetFor(shot.src)
+    image.alt = t(shot.alt)
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)))
+  }))
 }
 
 async function renderDemoPage(slug: string) {
@@ -794,10 +841,12 @@ async function renderDemoPage(slug: string) {
           <span class="demo-card-tag">${escapeHtml(demo.tagTitle)}</span>
           <h1>${escapeHtml(demo.title)}</h1>
           <p>${escapeHtml(demo.description)}</p>
-          <a class="demo-source-link" href="${sourceUrl}" target="_blank" rel="noreferrer">${escapeHtml(demo.sourcePath)}</a>
+          ${demo.download ? '' : `<a class="demo-source-link" href="${sourceUrl}" target="_blank" rel="noreferrer">${escapeHtml(demo.sourcePath)}</a>`}
         </header>
         ${
-          demo.hasBuild
+          demo.download
+            ? renderGameDownload(demo.download, `https://github.com/${repository}/tree/${repositoryRef}`)
+            : demo.hasBuild && demo.embed
             ? `<section class="demo-player" aria-label="${escapeHtml(demo.title)} — ${t("Embedded demo")}">
                 <button class="demo-player-fullscreen" type="button" aria-label="${t("Open demo fullscreen")}" title="${t("Open fullscreen")}" data-demo-fullscreen>
                   <svg class="demo-player-fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -835,6 +884,7 @@ async function renderDemoPage(slug: string) {
     </main>
     ${renderFooter()}
   `
+  if (demo.download) setupGameScreenshots(demo.download)
 }
 
 function renderFeatures(): string {

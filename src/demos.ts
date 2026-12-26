@@ -11,7 +11,17 @@ export type DemoEntry = {
   sourceRepository?: string
   sourceRef?: string
   source: string
-  embed: string
+  embed?: string
+  download?: {
+    platform: string
+    url: string
+    bytes: number
+    projectPath: string
+    requirements: string
+    install: string
+    controls: string
+    screenshots: Array<{ src: string; label: string; alt: string }>
+  }
   hasBuild: boolean
 }
 
