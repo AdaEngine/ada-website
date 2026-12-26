@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zerg Rush</title>
+  <link rel="license" href="./Notices.txt">
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family: Oswald; src: url(./Oswald.ttf); font-weight: 200 700; font-display: swap }
+    * { box-sizing: border-box }
+    html, body, #ada-canvas-root, canvas { margin: 0; width: 100%; height: 100%; overflow: hidden }
+    body { background: #07070a; font: 500 16px Oswald, Impact, sans-serif; color: #f7f3e9 }
+    canvas { display: block; outline: none; touch-action: none }
+    #ada-loader { position: fixed; inset: 0; display: flex; align-items: center; padding-left: 6.4vw;
+      background: #08080b; isolation: isolate; transition: opacity .16s ease }
+    #ada-loader::before { content: ""; position: absolute; inset: 0; z-index: -1;
+      background: url(../conductor.png) right center / auto 100% no-repeat;
+      mask-image: linear-gradient(to left, #000 0, #000 57vh, transparent 85vh) }
+    #ada-loader[data-state="hidden"] { opacity: 0; pointer-events: none }
+    main { width: 53vw; text-shadow: 0 1px 5px #000 }
+    h1 { position: relative; margin: 2vh 0 2.7vh; font-size: min(11.9vw, 23vh); font-weight: 700;
+      letter-spacing: -.045em; line-height: 1.07; transform: skewX(-8deg); transform-origin: left bottom;
+      white-space: nowrap; overflow: hidden; padding-left: .02em }
+    h1::after { content: ""; position: absolute; inset: auto 5% .21em 0; height: .031em; background: #08080b }
+    header, #beat, button, #windows { font-weight: 600; text-transform: uppercase }
+    header { color: #ffc333; letter-spacing: .19em; font-size: clamp(13px, 1.72vw, 4vh) }
+    header::after { content: ""; display: inline-block; height: .8em; width: 1.85em;
+      margin-left: .9em; transform: skewX(-12deg);
+      background: repeating-linear-gradient(90deg, currentColor 0 .26em, transparent .26em .52em) }
+    #beat { margin: 0 0 6vh; color: #c8cbd0; font-size: clamp(13px, 1.69vw, 4vh); letter-spacing: .036em }
+    #beat::before { content: ""; display: inline-block; vertical-align: middle; height: .15em;
+      background: #ffc333; margin-right: .83em; width: 3em; transform: skewX(-16deg) }
+    button, #windows { display: inline-flex; gap: .65em; align-items: center; justify-content: center;
+      min-width: 24vw; padding: .38em 1.15em .42em; border: 0; color: #090807; background: #ffc333;
+      font: 700 clamp(16px, 2.2vw, 5vh)/1.2 Oswald, Impact, sans-serif; letter-spacing: .02em;
+      text-decoration: none; text-shadow: none; transform: skewX(-10deg); cursor: pointer }
+    button span, button svg { transform: skewX(10deg) }
+    button:is(:hover, :focus-visible), #windows:is(:hover, :focus-visible) { background: #fff1d2 }
+    button:focus-visible, #windows:focus-visible { outline: 3px solid white; outline-offset: 4px }
+    #size, #ada-loader-status, #ada-loader-percent { font: 500 clamp(12px, 1.4vw, 3.2vh)/1.5 system-ui, sans-serif }
+    #size { color: #c7c4c0; margin: 1.2em 0 0 }
+    #loading { width: min(39vw, 70vh) }
+    #track { height: max(4px, .7vh); background: #3e3834; transform: skewX(-12deg); margin: 1em 0 }
+    #ada-loader-progress { height: 100%; background: #ffc333; width: 0 }
+    #ada-loader-percent { float: right; color: #ffc333; font-variant-numeric: tabular-nums }
+    #ada-loader-status { overflow-wrap: anywhere }
+    #ada-loader[data-state=error] :is(#track, #ada-loader-percent) { display: none }
+    #ada-loader[data-state=error] #windows { margin-top: 1em; font-size: clamp(14px, 1.7vw, 3vh) }
+    [hidden] { display: none !important }
+    @media (max-width: 460px) {
+      button { padding: .58em 1em; font-size: clamp(12px, 3.65vw, 16px); white-space: nowrap }
+      #size { margin-top: .75em }
+    }
+    @media (max-height: 340px) {
+      #ada-loader[data-state=error] :is(header, #beat) { display: none }
+      #ada-loader[data-state=error] h1 { font-size: min(10vw, 19vh); margin: 0 0 .28em }
+      #ada-loader[data-state=error] #loading { width: 54vw }
+      #ada-loader[data-state=error] #ada-loader-status { display: block; font-size: 12px; line-height: 1.28 }
+      #ada-loader[data-state=error] #windows { display: flex; width: fit-content; margin-top: .6em }
+    }
+    @media (max-aspect-ratio: 4/3) {
+      #ada-loader::before { background-size: 138vw auto; mask-image: linear-gradient(to left,#000 12%,transparent 55%) }
+      main { width: 72vw }
+      #loading { width: 55vw }
+    }
+    @media (prefers-reduced-motion) { #ada-loader { transition: none } }
+  </style>
+</head>
+<body>
+  <div id="ada-canvas-root"></div>
+  <div id="ada-loader">
+    <main>
+      <header id="map">The Foundry</header>
+      <h1>ZERG RUSH</h1>
+      <p id="beat">150 BPM &nbsp; / &nbsp; 4 waves</p>
+      <div id="start">
+        <button id="play" type="button" disabled>
+          <svg width=".8em" height=".9em" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 0 16 9 1 18Z"/></svg>
+          <span id="label">Play in browser</span>
+        </button>
+        <p id="size">WebGPU &nbsp; / &nbsp; 72 MB</p>
+      </div>
+      <div id="loading" hidden>
+        <span id="ada-loader-percent"></span>
+        <span id="ada-loader-status" role="status"></span>
+        <div id="track"><div id="ada-loader-progress"></div></div>
+        <a id="windows" hidden href="https://github.com/AdaEngine/AdaExamples/releases/download/zerg-rush-windows-cd82216/ZergRush-Windows-x64.zip">Windows x64</a>
+      </div>
+      <noscript>Enable JavaScript to play Zerg Rush.</noscript>
+    </main>
+  </div>
+  <script type="module" src="./main.js?v=5ba78f76c23565"></script>
+</body>
+</html>

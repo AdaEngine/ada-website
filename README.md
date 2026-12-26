@@ -8,6 +8,18 @@ The workflow runs on pushes to `main` or `master`, installs dependencies with `n
 
 The production site is published at `https://adaengine.org/`, so the Vite base path defaults to `/`. The `AdaEngine/adaengine.github.io` repository owns the custom domain, and this repository only builds and pushes the generated site there. Use `VITE_BASE_PATH` only for explicit non-root preview deployments.
 
+## Game downloads and browser builds
+
+The Zerg Rush release lives under `public/native-demos/zerg-rush`. The catalog generator merges its `metadata.json` into `public/demos/manifest.json` during `npm run geo`. This keeps the Windows download, screenshots and game player together when the examples exporter replaces `public/demos`.
+
+To update the browser game, check out the AdaExamples revision in `sourceRef` and follow the [browser build notes](https://github.com/AdaEngine/AdaExamples/blob/b91af61231568ecee87c1c176575805c83c26dd9/Samples/ZergRush/Design/Validation.md#browser-build). Run the following in `Samples/ZergRush` on Linux or WSL.
+
+```sh
+bash Web/build.sh .local/web/play --poster ../conductor.png
+```
+
+Replace `public/native-demos/zerg-rush/play` with that output. Include the WASI shim's `dist` directory and the notices. The compressed WebAssembly, data and audio filenames include content hashes. Publish the loader with these files in the same commit. Keep `sourceRef` and `source.swift` in sync with the sample. The Windows ZIP has a separate release URL and size.
+
 ## Link preview image
 
 The default link preview is `public/images/social/ada-preview-v2.png` (1200 × 630).

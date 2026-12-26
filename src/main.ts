@@ -763,25 +763,65 @@ function downloadSize(bytes: number): string {
 
 function renderDemoCard(demo: DemoEntry): string {
   const download = demo.download
-  const meta = download ? `${download.platform} · ZIP · ${downloadSize(download.bytes)}` : demo.sourcePath
+  const canPlay = demo.hasBuild && demo.embed
+  const meta = download
+    ? `${canPlay ? 'WebGPU · ' : ''}${download.platform} · ZIP · ${downloadSize(download.bytes)}`
+    : demo.sourcePath
+  const action = download ? (canPlay ? t('Play in browser') : t('View game')) : t('Open demo')
   return `
     <a class="demo-card" href="${hrefFor(`/demos/${demo.slug}`)}">
       <span class="demo-card-tag">${escapeHtml(demo.tagTitle)}</span>
       <h3>${escapeHtml(demo.title)}</h3>
       <p>${escapeHtml(demo.description)}</p>
       <span class="demo-card-meta">${escapeHtml(meta)}</span>
-      ${download || demo.hasBuild ? `<span class="demo-card-action">${download ? t('View game') : t('Open demo')}</span>` : `<span class="demo-card-action demo-card-action-muted">${t("Source only")}</span>`}
+      ${download || canPlay ? `<span class="demo-card-action">${action}</span>` : `<span class="demo-card-action demo-card-action-muted">${t("Source only")}</span>`}
     </a>
   `
 }
 
-function renderGameDownload(download: NonNullable<DemoEntry['download']>, repositoryUrl: string) {
+function renderDemoPlayer(demo: DemoEntry): string {
+  if (!demo.hasBuild || !demo.embed) {
+    if (demo.download) return ''
+    return `<section class="demo-player demo-player-empty">
+      <h2>${t('Build artifact is not available')}</h2>
+      <p>${t('This demo is listed in the manifest, but the WebAssembly export was not published.')}</p>
+    </section>`
+  }
+
+  const { browser } = demo
+  const src = assetFor(demo.embed) + (browser ? `?lang=${getLocale()}` : '')
+  const permissions = browser
+    ? 'autoplay; fullscreen'
+    : 'fullscreen; gamepad; keyboard-map; clipboard-read; clipboard-write; webgpu' + (demo.product === 'WebXRRoom' ? '; xr-spatial-tracking' : '')
+
+  return `
+    <section class="demo-player" aria-label="${escapeHtml(demo.title)} (${t('Embedded demo')})">
+      ${browser ? `<div class="demo-game-guide" id="demo-game-guide">
+        <p>${escapeHtml(t(browser.requirements))}</p>
+        <ul aria-label="${t('Controls')}">
+          ${browser.controls.map(({ key, action }) => `<li><kbd>${escapeHtml(key)}</kbd> ${escapeHtml(t(action))}</li>`).join('')}
+        </ul>
+      </div>` : ''}
+      <button class="demo-player-fullscreen" type="button" aria-label="${t('Open demo fullscreen')}" title="${t('Open fullscreen')}" data-demo-fullscreen>
+        <svg class="demo-player-fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg class="demo-player-fullscreen-exit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <iframe title="${escapeHtml(demo.title)}" src="${escapeHtml(src)}" allow="${permissions}"${browser ? ' aria-describedby="demo-game-guide"' : ' allowfullscreen webkitallowfullscreen'}></iframe>
+    </section>
+  `
+}
+
+function renderGameDownload(download: NonNullable<DemoEntry['download']>, repositoryUrl: string, hasPlayer: boolean) {
   const first = download.screenshots[0]
   return `
     <section class="demo-release" aria-label="${t('Game download')}">
       <figure class="demo-gallery">
         <a href="${assetFor(first.src)}" target="_blank" rel="noreferrer" data-demo-image>
-          <img width="1728" height="972" src="${assetFor(first.src)}" alt="${escapeHtml(t(first.alt))}" fetchpriority="high" />
+          <img width="1728" height="972" src="${assetFor(first.src)}" alt="${escapeHtml(t(first.alt))}" ${hasPlayer ? 'loading="lazy"' : 'fetchpriority="high"'} />
         </a>
         <figcaption>${download.screenshots.map((shot, index) => `
           <button type="button" aria-pressed="${index === 0}" data-demo-shot="${index}">${escapeHtml(t(shot.label))}</button>
@@ -831,11 +871,12 @@ async function renderDemoPage(slug: string) {
   const repository = demo.sourceRepository ?? manifest.repository
   const repositoryRef = demo.sourceRef ?? manifest.commit ?? 'main'
   const sourceUrl = `https://github.com/${repository}/blob/${repositoryRef}/${demo.sourcePath}`
+  const hasPlayer = demo.hasBuild && Boolean(demo.embed)
 
   app.innerHTML = `
     ${renderHeader()}
     <main class="page-shell demo-detail-shell">
-      <article class="container content-restriction demo-detail-page">
+      <article class="container content-restriction demo-detail-page${hasPlayer && demo.browser ? ' demo-browser-game' : ''}">
         <header class="demo-detail-hero">
           <a class="article-back-link" href="${hrefFor('/demos')}">${t("Back to Demos")}</a>
           <span class="demo-card-tag">${escapeHtml(demo.tagTitle)}</span>
@@ -843,26 +884,8 @@ async function renderDemoPage(slug: string) {
           <p>${escapeHtml(demo.description)}</p>
           ${demo.download ? '' : `<a class="demo-source-link" href="${sourceUrl}" target="_blank" rel="noreferrer">${escapeHtml(demo.sourcePath)}</a>`}
         </header>
-        ${
-          demo.download
-            ? renderGameDownload(demo.download, `https://github.com/${repository}/tree/${repositoryRef}`)
-            : demo.hasBuild && demo.embed
-            ? `<section class="demo-player" aria-label="${escapeHtml(demo.title)} — ${t("Embedded demo")}">
-                <button class="demo-player-fullscreen" type="button" aria-label="${t("Open demo fullscreen")}" title="${t("Open fullscreen")}" data-demo-fullscreen>
-                  <svg class="demo-player-fullscreen-enter-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <svg class="demo-player-fullscreen-exit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <iframe title="${escapeHtml(demo.title)}" src="${assetFor(demo.embed)}" allow="fullscreen; gamepad; keyboard-map; clipboard-read; clipboard-write; webgpu${demo.product === "WebXRRoom" ? "; xr-spatial-tracking" : ""}" allowfullscreen webkitallowfullscreen></iframe>
-              </section>`
-            : `<section class="demo-player demo-player-empty">
-                <h2>${t("Build artifact is not available")}</h2>
-                <p>${t("This demo is listed in the manifest, but the WebAssembly export was not published.")}</p>
-              </section>`
-        }
+        ${renderDemoPlayer(demo)}
+        ${demo.download ? renderGameDownload(demo.download, `https://github.com/${repository}/tree/${repositoryRef}`, hasPlayer) : ''}
         <section class="demo-source-section" aria-labelledby="demo-source-title">
           <div class="demo-source-heading">
             <h2 id="demo-source-title">${t("Source")}</h2>
@@ -2024,6 +2047,7 @@ function setupDemoFullscreen() {
   const player = document.querySelector<HTMLElement>('.demo-player:not(.demo-player-empty)')
   const button = player?.querySelector<HTMLButtonElement>('[data-demo-fullscreen]')
   if (!player || !button) return
+  const gameFrame = player.closest('.demo-browser-game') ? player.querySelector('iframe') : null
 
   const fullscreenDocument = document as Document & {
     webkitFullscreenElement?: Element | null
@@ -2117,6 +2141,7 @@ function setupDemoFullscreen() {
       }
 
       await requestPlayerFullscreen()
+      gameFrame?.focus({ preventScroll: true })
     } catch (error) {
       console.error('Failed to toggle demo fullscreen', error)
     }
@@ -2124,10 +2149,14 @@ function setupDemoFullscreen() {
 
   document.addEventListener('fullscreenchange', updateFullscreenState)
   document.addEventListener('webkitfullscreenchange', updateFullscreenState)
-  document.addEventListener('keydown', (event) => {
+  const handleEscape = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && isViewportFullscreen) {
       exitViewportFullscreen()
     }
+  }
+  document.addEventListener('keydown', handleEscape)
+  gameFrame?.addEventListener('load', () => {
+    gameFrame.contentDocument?.addEventListener('keydown', handleEscape)
   })
   updateFullscreenState()
 }
@@ -2135,7 +2164,7 @@ function setupDemoFullscreen() {
 function setupDemoAmbientLight() {
   const player = document.querySelector<HTMLElement>('.demo-player:not(.demo-player-empty)')
   const iframe = player?.querySelector<HTMLIFrameElement>('iframe')
-  if (!player || !iframe) return
+  if (!player || !iframe || player.closest('.demo-browser-game')) return
 
   const sampler = document.createElement('canvas')
   sampler.width = 1

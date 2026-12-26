@@ -171,9 +171,10 @@ export function createArticleSeo(article: Article, locale: Locale = 'en'): SeoMe
 
 export function createDemoSeo(demo: DemoEntry, locale: Locale = 'en'): SeoMetadata {
   if (demo.download) {
+    const browser = demo.hasBuild && demo.embed ? demo.browser : undefined
     return {
-      title: `${t(demo.title, locale)} - ${t('Ada Demos', locale)} · ${demo.download.platform}`,
-      description: t(demo.description, locale),
+      title: `${t(demo.title, locale)} - ${t('Ada Demos', locale)} · ${browser ? 'WebGPU · ' : ''}${demo.download.platform}`,
+      description: t(browser?.description ?? demo.description, locale),
       path: localizedPath(`/demos/${demo.slug}`, locale),
       image: absoluteSiteUrl(demo.download.screenshots[0].src),
       type: 'website',

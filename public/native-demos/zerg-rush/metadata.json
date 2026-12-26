@@ -9,14 +9,26 @@
     "AdaEngine",
     "Core3D",
     "Vulkan",
+    "WebGPU",
+    "WebAssembly",
     "Rhythm shooter",
     "Swift"
   ],
   "sourcePath": "Samples/ZergRush/Sources/ZergRush/Encounter.swift",
   "sourceRepository": "AdaEngine/AdaExamples",
-  "sourceRef": "cd8221609ebb9bca86402346aeb787982eb947e1",
+  "sourceRef": "b91af61231568ecee87c1c176575805c83c26dd9",
   "source": "native-demos/zerg-rush/source.swift",
-  "hasBuild": false,
+  "hasBuild": true,
+  "embed": "native-demos/zerg-rush/play/embed.html",
+  "browser": {
+    "description": "Play Zerg Rush in a WebGPU browser or download it for Windows. Fire on the beat, dodge the Hounds and face the Conductor in this rhythm shooter built with AdaEngine.",
+    "requirements": "Use a desktop browser with WebGPU, a mouse and a keyboard.",
+    "controls": [
+      { "key": "Enter", "action": "Start or resume" },
+      { "key": "F", "action": "Toggle fullscreen" },
+      { "key": "Esc", "action": "Pause or exit fullscreen" }
+    ]
+  },
   "download": {
     "platform": "Windows x64",
     "url": "https://github.com/AdaEngine/AdaExamples/releases/download/zerg-rush-windows-cd82216/ZergRush-Windows-x64.zip",
