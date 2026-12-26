@@ -39,6 +39,7 @@ function failLoader(error) {
 async function run() {
   updateLoader(2, "Loading WebAssembly…", { indeterminate: true });
   const wasmURL = new URL("./WebXRRoom.wasm.gz", import.meta.url);
+  wasmURL.search = new URL(import.meta.url).search;
   if (!isSecureContext) throw new Error("Use trusted HTTPS on your headset or localhost for the preview.");
 if (!navigator.gpu) throw new Error("Open WebXRRoom in a browser with hardware WebGPU enabled.");
   if (!navigator.gpu) {
