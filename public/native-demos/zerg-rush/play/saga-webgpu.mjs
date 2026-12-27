@@ -322,10 +322,12 @@ async function probeSnorm1010102VertexFormat(device) {
     }
 }
 
-export async function openWebGPU(canvas, { deferCanvas = false } = {}) {
+export async function openWebGPU(canvas, { deferCanvas = false, presentation } = {}) {
     let context = canvas?.getContext("webgpu");
     if (canvas && !context) throw new Error("Canvas cannot supply a WebGPU surface");
-    const adapter = await navigator.gpu?.requestAdapter();
+    const immersive = presentation?.xrCompatible === true;
+    const compatible = immersive && await navigator.gpu?.requestAdapter({ xrCompatible: true }).catch(() => null);
+    const adapter = compatible || await navigator.gpu?.requestAdapter();
     if (!adapter || adapter.info.isFallbackAdapter) throw new Error("No hardware WebGPU adapter available");
     const requiredFeatures = ["shader-f16", "indirect-first-instance", "clip-distances", "primitive-index", "depth-clip-control",
         "timestamp-query", "subgroups", "subgroup-size-control", "dual-source-blending", "texture-compression-bc", "texture-compression-etc2", "texture-compression-astc",
@@ -1717,6 +1719,12 @@ export async function openWebGPU(canvas, { deferCanvas = false } = {}) {
     }
 
     async function present(id, source) {
+        if (presentation) {
+            if (textures.get(id) !== source) throw new Error("Presentation texture was released");
+            await presentation.present(source);
+            presentedFrames += 1;
+            return;
+        }
         if (!context) throw new Error("Browser host does not have a presentation surface");
         const { width, height, format } = source;
         const capture = nextCapture;
@@ -1778,6 +1786,11 @@ export async function openWebGPU(canvas, { deferCanvas = false } = {}) {
         }
     }
 
+    // A custom surface must share this device. The owner copies borrowed textures before returning.
+    if (presentation) {
+        try { presentation.connect(device, Boolean(compatible)); }
+        catch (error) { device.destroy(); throw error; }
+    }
     return {
         maxSampledTexturesPerShaderStage: sampledTextureLimit,
         maxBufferSize: device.limits.maxBufferSize,
@@ -1801,7 +1814,7 @@ export async function openWebGPU(canvas, { deferCanvas = false } = {}) {
             ? device.limits.maxImmediateSize ?? 0 : 0,
         maxTextureDimension2D: device.limits.maxTextureDimension2D,
         supportsReadableStorage: navigator.gpu.wgslLanguageFeatures?.has("readonly_and_readwrite_storage_textures") ?? false,
-        supportsPresentation: context != null || deferCanvas,
+        supportsPresentation: context != null || deferCanvas || Boolean(presentation),
         supportsShaderF16: device.features.has("shader-f16"),
         supportsIndirectFirstInstance: indirectFirstInstance,
         supportsClipDistances: device.features.has("clip-distances"),
