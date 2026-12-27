@@ -1,5 +1,5 @@
 import { inflate, launch, stageLabel } from "./launcher.mjs";
-const build = {"wasm":{"url":"./ZergRush.wasm.53931dc7e80c37.gz","size":95444166},"pack":{"url":"./Foundry.bin.9d2df98d358492.gz","size":42838701},"tracks":[{"id":0,"url":"./Choir.b5107478b8757f.mp3","frames":4608000},{"id":23,"url":"./Furnace.3b2d5691a2b2db.mp3","frames":3686400}]};
+const build = {"wasm":{"url":"./ZergRush.wasm.7c959fa199cbc7.gz","size":95459407},"pack":{"url":"./Foundry.bin.03cf2cbae237cc.gz","size":42841475},"tracks":[{"id":0,"url":"./Choir.b5107478b8757f.mp3","frames":4608000},{"id":23,"url":"./Furnace.3b2d5691a2b2db.mp3","frames":3686400}]};
 let wasmInstance;
 import { compileEngine } from "./startup.mjs";
 import './engine-audio.js';
