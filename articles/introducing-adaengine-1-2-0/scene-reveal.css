@@ -1,0 +1,137 @@
+/* The static article remains the fallback. Only two illustrations get a scroll range. */
+.feature.reveal {
+  display: block;
+  scroll-margin-top: var(--pin-top);
+  height: calc(var(--stage-height) + var(--travel));
+}
+/* Leave the Studio heading intact when entering the article from the film link. */
+#movie-maker.reveal { scroll-margin-top: max(var(--pin-top), min(16svh, 118px)); }
+.reveal-stage {
+  display: grid;
+  position: sticky;
+  top: var(--pin-top);
+  min-height: var(--stage-height);
+  align-items: center;
+  grid-template-columns: minmax(0,1.56fr) minmax(320px,1fr);
+  gap: clamp(24px, 3.4vw, 52px);
+  overflow: clip;
+  isolation: isolate;
+}
+.reverse .reveal-stage { grid-template-columns: minmax(320px,1fr) minmax(0,1.56fr); }
+.reverse .reveal-media { order: 1; }
+.reveal-media {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1600 / 870;
+  width: 100%;
+  z-index: 1;
+}
+.reveal-sheet {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  background: #17191f;
+  user-select: none;
+}
+a.reveal-sheet { cursor: zoom-in; }
+.reveal-sheet img { object-fit: cover; }
+.reveal-stage video {
+  display: block;
+  position: absolute;
+  object-fit: cover;
+  object-position: 64% center;
+  aspect-ratio: auto;
+  background: #182b36;
+}
+.reveal-stage :is(video, a.reveal-sheet):focus-visible {
+  outline: 3px solid var(--accent-hover);
+  outline-offset: -4px;
+}
+.reveal-jump {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: absolute;
+  z-index: 2;
+  left: clamp(12px, 2.4vw, 30px);
+  top: clamp(12px, 2.4vw, 30px);
+  background: #11151ce8;
+  border-color: #ffffff66;
+  color: white;
+  min-height: 46px;
+  padding-inline: 16px;
+  font: 600 15px var(--font-body);
+}
+.reveal-jump::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .24s;
+}
+.reveal-jump:is(:hover, :focus-visible) { background: var(--accent-muted); border-color: #e4ecff; }
+.reveal-jump:is(:hover, :focus-visible)::after { transform: translateY(1px) rotate(45deg); }
+.reveal-jump[inert] { pointer-events: none; }
+.reveal-stage .copy { padding-block: 10px; padding-inline: 4px; }
+.reveal-stage .copy h3:focus { outline: none; }
+.reveal-stage .copy h3:focus-visible { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+.reveal-stage .copy a:focus-visible { outline-offset: 1px; }
+.reveal-media .expand-still {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: auto 10px 10px auto;
+  height: 36px;
+  width: 36px;
+  background: #11151ce6;
+  color: white;
+  font-size: 22px;
+  line-height: 1;
+  border: 1px solid #ffffff50;
+  pointer-events: none;
+}
+.reveal-media:hover .expand-still { background: var(--accent-muted); border-color: var(--accent-hover); }
+@media (max-width: 950px) {
+  .reveal-stage, .reverse .reveal-stage { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+@media (max-width: 990px), (min-aspect-ratio: 3/2) {
+  #spatial-adaui .reveal-jump { inset: auto 16px 16px auto; }
+}
+@media (max-width: 760px) {
+  .reveal-stage, .reverse .reveal-stage { grid-template-columns: 1fr; gap: 16px; }
+  .reverse .reveal-media { order: 0; }
+  .reveal-media { overflow: clip; }
+  .reveal-stage .copy { padding: 2px 4px 8px; }
+  .reveal-jump { padding: 8px 12px; font-size: 14px; min-height: 44px; }
+  #spatial-adaui .reveal-jump {
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    inset: auto 8px 8px auto;
+  }
+}
+@media print {
+  .feature.reveal { height: auto; }
+  .reveal-stage { position: static; min-height: 0; }
+  .reveal-jump { display: none; }
+  .reveal-stage .copy, .reveal-sheet { opacity: 1 !important; transform: none !important; }
+  .reveal-stage video { inset: 9% 13% 29% 24% !important; width: 63% !important; height: 62% !important; }
+}
+
+/* Pair deep links with the original frame on the home page when supported. */
+@media (prefers-reduced-motion: no-preference) {
+  #movie-maker:target .reveal-stage { view-transition-name: storm-pass; }
+  #spatial-adaui:target .reveal-stage { view-transition-name: spatial-robots; }
+  body:not(:has(:target)) .hero { view-transition-name: winter-cover; }
+  ::view-transition-group(storm-pass), ::view-transition-group(spatial-robots), ::view-transition-group(winter-cover) {
+    animation-duration: .58s;
+    animation-timing-function: cubic-bezier(.22,.72,.18,1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}

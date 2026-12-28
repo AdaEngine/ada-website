@@ -18,6 +18,15 @@ const base = process.env.VITE_BASE_PATH ?? '/'
 
 export default defineConfig({
   base,
+  build: {
+    rollupOptions: {
+      input: [
+        'index.html',
+        'articles/introducing-adaengine-1-2-0/index.html',
+        'articles/introducing-adaengine-1-2-0/media/winter-lens.html',
+      ],
+    },
+  },
   server: process.env.ADA_CLOUD_LOCAL_TESTS === '1' ? {
     proxy: {
       '/v1/auth': cloudProxy(18081),

@@ -619,6 +619,15 @@ function assertFrontmatter(frontmatter: Record<string, unknown>, filePath: strin
   }
 }
 
+// Undated previews have dedicated HTML pages and stay out of dated feeds.
+export const releasePreview = {
+  path: 'articles/introducing-adaengine-1-2-0/',
+  image: 'articles/introducing-adaengine-1-2-0/media/winter.jpg',
+  label: 'Release preview',
+  title: 'What’s new in AdaEngine 1.2.0',
+  description: 'Explore OpenXR, WebXR, spatial AdaUI and the Storm Pass timeline in Ada Studio.',
+}
+
 export const articles: Article[] = Object.entries(markdownModules)
   .map(([filePath, raw]) => {
     const { frontmatter, body } = parseFrontmatter(raw)

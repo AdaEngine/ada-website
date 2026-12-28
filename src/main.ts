@@ -1,7 +1,6 @@
 import { renderLanguageSwitcher, setupLanguageSwitcher } from './languagePicker'
 import { getLocale, initialLocale, localizedPath, localeFromPath, locales, readSavedLocale, setLocale, t, withoutLocale } from './localization'
 import './style.css'
-import './home.css'
 import { renderStudioContent } from './studio'
 import './theme.css'
 import './build.css'
@@ -9,7 +8,7 @@ import './commercial.css'
 import { renderPricingContent, renderPublicLegalContent } from './commercial'
 import { appStoreURL, assetsFor, assetLabel, fallbackDownloadCatalog, fallbackRelease, loadDownloadCatalog, type DownloadCatalog, type DesktopPlatform } from './downloads'
 import { languageClass, renderHighlightedCodeLines } from './codeHighlight'
-import { articles, getArticleBySlug, type ArticleAuthor, type ArticleHeading } from './content'
+import { articles, releasePreview, getArticleBySlug, type ArticleAuthor, type ArticleHeading } from './content'
 import { findDemoBySlug, groupDemosByTag, loadDemoSource, loadDemosManifest, type DemoEntry, type DemosManifest } from './demos'
 import { playgroundURL, hrefFor as createHref, normalizeRoutePath, resolveRoute, type StaticPageName } from './routing'
 import { absoluteSiteUrl, createArticleSeo, createDemoSeo, createRouteSeo, createStructuredData, localizeSeo, siteName, type SeoMetadata } from './seo'
@@ -30,46 +29,8 @@ function failMissingApp(): never {
   throw new Error('Root app container #app was not found')
 }
 
-type FeatureItem = {
-  title: string
-  description: string
-  details: string
-  code?: string
-  image?: string
-  gif?: string
-}
-
-type ShowcaseItem = {
-  title: string
-  eyebrow: string
-  description: string
-  action: string
-  href: string
-  image: string
-}
-
 const fallbackArticleImage = 'images/main/tilemap.png'
 const blogArticleImages = ['images/main/tilemap.png', 'images/main/space_invaders.jpeg', 'images/main/duck_hunt.png']
-const githubRepository = 'AdaEngine/AdaEngine'
-
-const showcaseItems: ShowcaseItem[] = [
-  {
-    title: 'Ada Editor',
-    eyebrow: t('Editor'),
-    description: t('A native scene editor and Swift-first workspace for building Ada projects.'),
-    action: t('Open Ada Editor'),
-    href: 'https://docs.adaengine.org/adaengine/studioguide/',
-    image: 'images/main/ada-editor.png',
-  },
-  {
-    title: 'Sloppy Client',
-    eyebrow: t('Client'),
-    description: t('A focused desktop client for project-oriented AI agent sessions and day-to-day work.'),
-    action: t('Open Sloppy Client'),
-    href: 'https://github.com/TeamSloppy/Sloppy/tree/main/Apps/Client',
-    image: 'images/main/sloppy-client.png',
-  },
-]
 
 type StaticPageContent = {
   title: string
@@ -267,79 +228,6 @@ const donationOptions: DonationOption[] = [
   },
 ]
 
-const features: FeatureItem[] = [
-  {
-    title: t('Data Driven'),
-    description: t('Ada build around custom Entity Component System. Simple to use, fast and cache-friendly for your game architecture.'),
-    details:
-      t('Ada is built around a custom, data-oriented Entity Component System inspired by modern Swift APIs. Components keep game state small and explicit, while systems operate through typed queries, resources, schedules and macros such as @Component and @System. This makes gameplay code modular, cache-friendly and easier to scale from a tiny prototype to a full scene with input, animation, physics and rendering working together.'),
-    code: `@Component\nstruct Player: Entity { }\n\nstruct PlayerSystem: System {\n    func update(context: UpdateSceneContext) { }\n}`,
-    gif: 'images/features/data-driven.gif',
-  },
-  {
-    title: t('2D Renderer'),
-    description:
-      t('Supports real-time 2D rendering for your games and apps. Write custom shaders, materials and render pipelines.'),
-    details:
-      t('Ada ships with a high-level 2D rendering stack for sprites, text, tilemaps, cameras and custom materials. The demos cover sprite animation, transparency, lighting, text rendering, WGSL experiments and stress scenes, while the renderer still leaves room for lower-level control when you need custom shaders or pipeline work. It is designed for Swift-first game code where drawing a scene should feel direct, but not boxed in.'),
-    image: 'images/icons/ic_duck.png',
-    gif: 'images/features/2d-renderer.gif',
-  },
-  {
-    title: t('2D Physics'),
-    description: t('Ada supports Box2D v3 physics with parallel calculations, lightweight memory usage and fast simulation.'),
-    details:
-      t('The Physics2D plugin integrates Box2D with Ada entities through components such as PhysicsBody2DComponent and Collision2DComponent. Simulation runs on the fixed-update schedule, then syncs transforms back into the scene so gameplay systems can react through the same ECS flow as the rest of the engine. It includes collision events, debug drawing support and world resources for direct access when a game needs deeper physics control.'),
-    image: 'images/icons/ic_box2d.svg',
-    gif: 'images/features/2d-physics.gif',
-  },
-  {
-    title: t('Render Graphs'),
-    description: t('Construct your own render pipeline using powerful render graphs.'),
-    details:
-      t('Rendering is organized around RenderGraph resources, nodes, slots, subgraphs and an executor that runs the graph each frame. Core 2D and 3D pipelines are assembled as graphs, and cameras can point at specific render subgraphs for flexible composition. Diagnostics can snapshot nodes, edges, subgraphs and frame records, which makes custom pipelines easier to reason about when you add post-processing, offscreen passes or specialized rendering stages.'),
-    image: 'images/icons/ic_render_graph.svg',
-    gif: 'images/features/render-graphs.gif',
-  },
-  {
-    title: t('Custom UI Engine'),
-    description: t('Create your own UI using a SwiftUI-like approach that fits naturally into Ada scenes.'),
-    details:
-      t('AdaUI brings a SwiftUI-like declarative layer into Ada with views, result builders, environment values, layout containers, gestures, animation, text fields, scroll views and navigation primitives. UI can live naturally beside game scenes, and the engine includes tooling such as a 3D AdaUI debug view for inspecting live UI trees. The goal is to make editor panels, HUDs and in-game interfaces feel native to the same Swift codebase as your gameplay.'),
-    code: `struct MainView: View {\n    @Environment(\\.scene) var scene\n\n    var body: some View {\n        Text("Hello, World!")\n    }\n}`,
-    gif: 'images/features/custom-ui.gif',
-  },
-  {
-    title: t('Free and Open Source'),
-    description: t('Ada is 100% free for you. Licensed by MIT. Learn, modify or use without royalties or runtime fees.'),
-    details:
-      t('Ada is MIT licensed and developed in the open, with source, tutorials, generated API documentation, demos and build guides available from the repository. You can study the engine internals, modify them for your project, ship without royalties or runtime fees, and contribute fixes, examples or documentation back to the community. The project is still evolving, so the roadmap is visible where the code actually lives.'),
-    image: 'images/icons/ic_opensource.svg',
-    gif: 'images/features/open-source.gif',
-  },
-  {
-    title: 'AdaScript',
-    description: t('Write gameplay scripts with AdaScript, powered by the Gravity language runtime and integrated with Ada ECS.'),
-    details:
-      t('AdaScript brings the Gravity scripting runtime into Ada for fast gameplay iteration. Scripts declare their component queries and use capability-scoped access to read or update reflected ECS fields, so scripted systems participate in the same scheduling and access rules as native Swift systems. Keep performance-critical code in Swift and move tuning, behaviours and gameplay logic into reloadable scripts.'),
-    gif: 'images/features/adascript.gif',
-  },
-  {
-    title: t('3D Rendering'),
-    description: t('Build 3D scenes with cameras, materials, lighting, skyboxes and extensible render pipelines.'),
-    details:
-      t('Ada’s 3D stack is built around the same render-graph architecture as its core renderer. Compose camera views, materials, meshes, lights, environment settings and skyboxes into a Swift-first scene, then extend the pipeline with your own passes and subgraphs when a project needs custom post-processing or rendering techniques.'),
-    gif: 'images/features/3d-rendering.gif',
-  },
-  {
-    title: t('3D Physics'),
-    description: t('Simulate rigid bodies, collisions and constraints in 3D with the integrated Box3D physics engine.'),
-    details:
-      t('Ada includes a Box3D-backed 3D physics path for rigid body simulation, collision queries and joint constraints. It is designed to work alongside Ada entities and transforms, with a dedicated example target for validating 3D physics scenes. Box3D brings a C17 rigid-body simulation core while Ada keeps the scene-facing API in Swift.'),
-    gif: 'images/features/3d-physics.gif',
-  },
-]
-
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -353,8 +241,9 @@ function isSafeAuthorUrl(value: string): boolean {
   return /^https?:\/\//.test(value)
 }
 
-function featureDetails(item: FeatureItem): string {
-  return item.details
+// News dates are calendar days. Keep them stable west of UTC and handle legacy timestamps.
+function articleDay(date: string): string {
+  return date.split(/[T ]/, 1)[0].replace(/-(\d)$/, '-0$1')
 }
 
 function formatDate(date: string): string {
@@ -362,7 +251,8 @@ function formatDate(date: string): string {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-  }).format(new Date(date))
+    timeZone: 'UTC',
+  }).format(new Date(articleDay(date)))
 }
 
 function hrefFor(path: string): string {
@@ -469,32 +359,6 @@ function applySeo(meta: SeoMetadata) {
   }
 }
 
-function formatStarCount(count: number): string {
-  if (count < 1000) return String(count)
-  if (count < 1_000_000) return `${(count / 1000).toFixed(count < 10_000 ? 1 : 0)}k`
-  return `${(count / 1_000_000).toFixed(1)}m`
-}
-
-async function setupGitHubStars() {
-  const starBadge = document.querySelector<HTMLElement>('[data-github-stars]')
-  const starCount = document.querySelector<HTMLElement>('[data-github-stars-value]')
-  if (!starCount) return
-
-  try {
-    const response = await fetch(`https://api.github.com/repos/${githubRepository}`, {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-    if (!response.ok) return
-    const repository = (await response.json()) as { stargazers_count?: number }
-    if (typeof repository.stargazers_count !== 'number') return
-    const formattedCount = formatStarCount(repository.stargazers_count)
-    starCount.textContent = formattedCount
-    starBadge?.setAttribute('aria-label', `${formattedCount} ${t("GitHub stars")}`)
-  } catch {
-    // Keep the GitHub link usable even if the public API is unavailable.
-  }
-}
-
 function playgroundHref(): string {
   return import.meta.env.DEV ? hrefFor('/games') : localizedProductURL(playgroundURL(window.location.hostname, import.meta.env.VITE_PLAYGROUND_ORIGIN as string | undefined))
 }
@@ -541,101 +405,26 @@ function renderHeader(): string {
   `
 }
 
-function renderHero(): string {
-  return `
-    <section class="home-introduction" aria-labelledby="home-title">
-      <div class="home-section-rail"><span>${t("01 / Introduction")}</span><span>${t("Open source. Endless possibilities.")}</span></div>
-      <div class="hero-section">
-      <div class="hero-copy">
-        <p class="hero-eyebrow"><span class="home-status-dot" aria-hidden="true"></span> ${t("A game engine for Swift developers")}</p>
-        <h1 class="ae-header-title" id="home-title">${t("Your ideas.")}<br />${t("Built in")} <span>Swift.</span></h1>
-        <p class="hero-subtitle">${t("An open-source engine for the worlds you want to create. Build 2D and 3D games with modern Swift and tools that feel right at home.")}</p>
-        <div class="hero-actions">
-          <a class="header-buttons" href="${hrefFor('/build')}">${t('Build with Ada')}</a>
-          <a class="header-buttons-github" href="https://github.com/${githubRepository}" aria-label="${t("Ada on GitHub")}">
-            <span class="github-button-label">
-              <svg class="github-button-icon" viewBox="0 0 438.549 438.549" aria-hidden="true" focusable="false"><path d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8C295.736 15.166 259.057 5.365 219.27 5.365c-39.78 0-76.47 9.804-110.062 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.853 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.42-1.996 2.474-2.282 3.71-5.14 3.71-8.562 0-.57-.05-5.708-.144-15.417-.098-9.71-.144-18.18-.144-25.406l-6.567 1.136c-4.187.767-9.47 1.092-15.846 1-6.375-.09-12.992-.757-19.843-2-6.854-1.23-13.23-4.085-19.13-8.558-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.9-9.233-8.992-14.56-4.093-5.33-8.232-8.944-12.42-10.847l-1.998-1.43c-1.332-.952-2.568-2.1-3.71-3.43-1.143-1.33-1.998-2.663-2.57-3.997-.57-1.335-.097-2.43 1.428-3.29 1.525-.858 4.28-1.275 8.28-1.275l5.708.853c3.807.763 8.516 3.042 14.133 6.85 5.615 3.807 10.23 8.755 13.847 14.843 4.38 7.807 9.657 13.755 15.846 17.848 6.184 4.093 12.42 6.136 18.7 6.136 6.28 0 11.703-.476 16.273-1.423 4.565-.95 8.848-2.382 12.847-4.284 1.713-12.758 6.377-22.56 13.988-29.41-10.847-1.14-20.6-2.857-29.263-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.98-3.9-12.373-5.852-26.647-5.852-42.825 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.38-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.284 18.794 7.953 23.84 10.995 5.046 3.04 9.09 5.618 12.135 7.708 17.706-4.947 35.977-7.42 54.82-7.42s37.116 2.473 54.822 7.42l10.85-6.85c7.418-4.57 16.18-8.757 26.26-12.564 10.09-3.806 17.803-4.854 23.135-3.14 8.562 21.51 9.325 40.923 2.28 58.24 15.035 16.18 22.558 35.788 22.558 58.818 0 16.178-1.958 30.497-5.853 42.966-3.9 12.47-8.94 22.457-15.125 29.98-6.19 7.52-13.9 13.85-23.13 18.985-9.233 5.14-18.183 8.85-26.84 11.135-8.663 2.286-18.416 4.004-29.264 5.146 9.894 8.563 14.842 22.078 14.842 40.54v60.237c0 3.422 1.19 6.28 3.572 8.562 2.38 2.278 6.136 2.95 11.276 1.994 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.16 41.826-81.126 41.826-128.906-.01-39.77-9.818-76.454-29.414-110.05z"/></svg>
-              GitHub
-            </span>
-            <span class="github-stars" data-github-stars aria-label="${t("Loading GitHub stars")}">
-              <svg class="github-star-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.6 2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.5l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.6z"/></svg>
-              <span data-github-stars-value>...</span>
-            </span>
-          </a>
-          <a class="home-docs-action" href="https://docs.adaengine.org/">${t("Read the docs")} <span aria-hidden="true">↗</span></a>
+function renderNewsItems(): string {
+  const summaries: Record<string, [string, string]> = {
+    'introducing-adaengine-1-1-0': [t('Terrain and lighting in AdaEngine 1.1.0'), t('Sculpt the ground, light a scene and pose a character in the editor.')],
+    'introducing-adaengine-1-0-0': [t('AdaEngine 1.0.0 and the new Ada Studio'), t('AI agents come to Studio, and the engine adds Android support and multiplayer.')],
+    'introducing-adaengine-0-1-0': [t('Introducing Ada 0.1.0'), t('A look back at the first public release of our Swift engine, from scenes and sprites to tilemaps.')],
+  }
+
+  return articles.slice(0, 3).map((article, index) => {
+    const [title, summary] = summaries[article.slug] ?? [article.title, article.description]
+    return `
+      <a class="news-item" href="${hrefFor(`/articles/${article.slug}`)}">
+        <span class="thumbnail"><img src="${assetFor(blogArticleImageFor(article, index))}" alt="" loading="lazy" decoding="async" /></span>
+        <div>
+          <h3>${escapeHtml(title)}</h3>
+          <p>${escapeHtml(summary)}</p>
+          <time datetime="${articleDay(article.date)}">${formatDate(article.date)}</time>
         </div>
-        <div class="home-platforms" aria-label="${t("Available platforms")}"><span>macOS</span><span>iOS</span><span>Windows</span><span>Linux</span><span>Web</span></div>
-      </div>
-      <figure class="home-editor-preview">
-        <div class="home-preview-bar"><span>Ada Editor</span><span>${t("Built to make things")} <span aria-hidden="true">↗</span></span></div>
-        <div class="home-editor-image"><img src="${assetFor('images/studio/desktop.png')}" alt="${t("Ada Editor showing a Swift project and source code")}" fetchpriority="high" /></div>
-        <figcaption><span>${t("Native tools. Your creative space.")}</span><span>Swift / 2D / 3D</span></figcaption>
-      </figure>
-      </div>
-    </section>
-  `
-}
-
-function renderShowcaseGallery(): string {
-  return `
-    <section class="showcase-gallery safe-area-insets" aria-labelledby="showcase-gallery-title">
-      <h2 class="showcase-gallery-title" id="showcase-gallery-title">${t("Showcase")}</h2>
-      <div class="showcase-carousel" aria-roledescription="carousel" aria-label="${t("Project screenshots")}">
-        ${showcaseItems
-          .map(
-            (item, index) => `
-              <article class="showcase-slide${index === 0 ? ' is-active' : ''}" aria-label="${escapeHtml(item.title)}" aria-hidden="${index === 0 ? 'false' : 'true'}">
-                <div class="showcase-slide-copy">
-                  <div class="showcase-carousel-dots" aria-label="${t("Choose project")}">
-                    ${showcaseItems.map((dotItem, dotIndex) => `<button class="showcase-carousel-dot${dotIndex === index ? ' is-active' : ''}" type="button" data-showcase-index="${dotIndex}" aria-label="Show ${escapeHtml(dotItem.title)}" aria-current="${dotIndex === index ? 'true' : 'false'}"></button>`).join('')}
-                  </div>
-                  <span class="showcase-slide-kicker">${escapeHtml(item.eyebrow)}</span>
-                  <h3>${escapeHtml(item.title)}</h3>
-                  <p>${escapeHtml(item.description)}</p>
-                  <a class="showcase-slide-action" href="${item.href}" target="_blank" rel="noreferrer" tabindex="${index === 0 ? '0' : '-1'}">${escapeHtml(item.action)}</a>
-                </div>
-                <div class="showcase-slide-media">
-                  <img src="${assetFor(item.image)}" alt="${escapeHtml(item.title)} screenshot" loading="lazy" />
-                </div>
-              </article>
-            `,
-          )
-          .join('')}
-      </div>
-    </section>
-  `
-}
-
-function renderTagList(tags: string[] = []): string {
-  if (!tags.length) return ''
-
-  return `<ul class="tags">${tags.map((tag) => `<li>${t(tag)}</li>`).join('')}</ul>`
-}
-
-function renderLatestNews(): string {
-  if (!articles.length) return ''
-
-  return `
-    <section id="latest-news" class="latest-news home-section" aria-labelledby="home-news-title">
-      <div class="home-section-rail"><span>${t("03 / From the team")}</span><a href="${hrefFor('/blog')}">${t("All news")} <span aria-hidden="true">↗</span></a></div>
-      <div class="home-section-intro"><h2 id="home-news-title">${t("The latest from Ada.")}</h2><p>${t("Updates, ideas and things we’re building.")}</p></div>
-      <div class="home-articles-grid">
-        ${articles.slice(0, 4).map((article) => `
-          <article class="home-article-preview">
-            <a href="${hrefFor(`/articles/${article.slug}`)}">
-              <div class="home-news-image"><img src="${assetFor(article.image ?? fallbackArticleImage)}" alt="${escapeHtml(article.title)}" loading="lazy" decoding="async" /></div>
-              <div class="home-news-copy">
-                <div class="home-news-meta"><span>${formatDate(article.date)}</span><span>${escapeHtml(article.author.name)}</span></div>
-                <h3>${escapeHtml(article.title)} <span aria-hidden="true">↗</span></h3>
-                <p>${escapeHtml(article.description)}</p>
-                ${renderTagList(article.tags)}
-              </div>
-            </a>
-          </article>
-        `).join('')}
-      </div>
-    </section>
-  `
+      </a>
+    `
+  }).join('')
 }
 
 function renderBlogTag(tags: string[] = []): string {
@@ -652,6 +441,10 @@ function blogArticleImageFor(article: { image?: string }, index: number): string
 }
 
 function renderBlogPage() {
+  const entries = [
+    { ...releasePreview, date: null, tags: ['release'], title: t(releasePreview.title), description: t(releasePreview.description) },
+    ...articles,
+  ]
   app.innerHTML = `
     ${renderHeader()}
     <main class="page-shell blog-page-shell">
@@ -662,17 +455,17 @@ function renderBlogPage() {
           <p>${t("Updates, release notes, and engineering deep dives from the Ada team.")}</p>
         </header>
         ${
-          articles.length
+          entries.length
             ? `<div class="blog-timeline">
-                ${articles
+                ${entries
                   .map(
                     (article, index) => `
                       <article class="blog-entry">
                         <aside class="blog-entry-meta" aria-label="${t("Article metadata")}">
-                          <time datetime="${article.date}">${formatDate(article.date)}</time>
+                          ${article.date === null ? `<span>${t(article.label)}</span>` : `<time datetime="${articleDay(article.date)}">${formatDate(article.date)}</time>`}
                           ${renderBlogTag(article.tags)}
                         </aside>
-                        <a class="blog-entry-card" href="${hrefFor(`/articles/${article.slug}`)}">
+                        <a class="blog-entry-card" href="${article.date === null ? assetFor(article.path) : hrefFor(`/articles/${article.slug}`)}"${article.date === null ? ' hreflang="en"' : ''}>
                           <img class="blog-entry-cover" src="${assetFor(blogArticleImageFor(article, index))}" alt="" loading="lazy" />
                           <span class="blog-entry-cover-overlay" aria-hidden="true"></span>
                           <span class="blog-entry-content">
@@ -910,72 +703,6 @@ async function renderDemoPage(slug: string) {
   if (demo.download) setupGameScreenshots(demo.download)
 }
 
-function renderFeatures(): string {
-  const orderedFeatures = [...features.slice(-3), ...features.slice(0, -3)]
-
-  return `
-    <section id="features" class="features-container home-section" aria-labelledby="home-features-title">
-      <div class="home-section-rail"><span>${t("02 / Capabilities")}</span><span>${t("A complete creative toolkit")}</span></div>
-      <div class="home-section-intro"><h2 id="home-features-title">${t("Small details.")}<br />${t("Big possibilities.")}</h2><p>${t("Everything you need to bring a world to life, built around the way you write Swift.")}</p></div>
-      <div class="features-grid">
-        ${orderedFeatures
-          .map(
-            (item, index) => `
-              <button class="engine-info-item-container feature-card feature-card-${index + 1}" type="button" data-feature-index="${features.indexOf(item)}" data-feature-position="${index + 1}" aria-haspopup="dialog">
-                ${renderFeatureContent(item)}
-                <div class="engine-info-item-text">
-                  <span class="feature-number">${String(index + 1).padStart(2, '0')} / ${t("Engine")}</span>
-                  <h3>${item.title}</h3>
-                  <p>${item.description}</p>
-                </div>
-                <span class="feature-card-action">${t("Explore feature")} <span aria-hidden="true">↗</span></span>
-              </button>
-            `,
-          )
-          .join('')}
-      </div>
-    </section>
-  `
-}
-
-function renderFeatureContent(item: FeatureItem): string {
-  const gifPath = item.gif ? assetFor(item.gif) : ''
-
-  return `
-    <div class="engine-info-item-content feature-media-slot" data-feature-preview>
-      ${gifPath ? `<img class="feature-media-gif" src="${gifPath}" alt="" loading="lazy" decoding="async" />` : ''}
-      <span class="feature-media-loader" aria-label="${t("Loading animated feature preview")}">
-        <span class="feature-media-spinner" aria-hidden="true"></span>
-        <span>${t("Loading preview")}</span>
-      </span>
-    </div>
-  `
-}
-
-function renderFeatureModal(): string {
-  return `
-    <div class="feature-modal" role="dialog" aria-modal="true" aria-labelledby="feature-modal-title" hidden>
-      <div class="feature-modal-backdrop" data-modal-close></div>
-      <section class="feature-modal-panel">
-        <button class="feature-modal-close" type="button" aria-label="${t("Close feature details")}" title="${t("Close")}" data-modal-close>
-          <span class="feature-modal-close-label">${t("Close")}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </button>
-        <div class="feature-modal-layout">
-          <div class="feature-modal-visual" id="feature-modal-visual"></div>
-          <div class="feature-modal-copy">
-            <p class="eyebrow" id="feature-modal-kicker">${t("Feature")}</p>
-            <h2 id="feature-modal-title"></h2>
-            <p id="feature-modal-description"></p>
-          </div>
-        </div>
-      </section>
-    </div>
-  `
-}
-
 function renderFooterSocialLinks(): string {
   const githubIcon =
     '<svg viewBox="0 0 438.549 438.549" aria-hidden="true" focusable="false"><path d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8C295.736 15.166 259.057 5.365 219.27 5.365c-39.78 0-76.47 9.804-110.062 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.853 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.42-1.996 2.474-2.282 3.71-5.14 3.71-8.562 0-.57-.05-5.708-.144-15.417-.098-9.71-.144-18.18-.144-25.406l-6.567 1.136c-4.187.767-9.47 1.092-15.846 1-6.375-.09-12.992-.757-19.843-2-6.854-1.23-13.23-4.085-19.13-8.558-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.9-9.233-8.992-14.56-4.093-5.33-8.232-8.944-12.42-10.847l-1.998-1.43c-1.332-.952-2.568-2.1-3.71-3.43-1.143-1.33-1.998-2.663-2.57-3.997-.57-1.335-.097-2.43 1.428-3.29 1.525-.858 4.28-1.275 8.28-1.275l5.708.853c3.807.763 8.516 3.042 14.133 6.85 5.615 3.807 10.23 8.755 13.847 14.843 4.38 7.807 9.657 13.755 15.846 17.848 6.184 4.093 12.42 6.136 18.7 6.136 6.28 0 11.703-.476 16.273-1.423 4.565-.95 8.848-2.382 12.847-4.284 1.713-12.758 6.377-22.56 13.988-29.41-10.847-1.14-20.6-2.857-29.263-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.98-3.9-12.373-5.852-26.647-5.852-42.825 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.38-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.284 18.794 7.953 23.84 10.995 5.046 3.04 9.09 5.618 12.135 7.708 17.706-4.947 35.977-7.42 54.82-7.42s37.116 2.473 54.822 7.42l10.85-6.85c7.418-4.57 16.18-8.757 26.26-12.564 10.09-3.806 17.803-4.854 23.135-3.14 8.562 21.51 9.325 40.923 2.28 58.24 15.035 16.18 22.558 35.788 22.558 58.818 0 16.178-1.958 30.497-5.853 42.966-3.9 12.47-8.94 22.457-15.125 29.98-6.19 7.52-13.9 13.85-23.13 18.985-9.233 5.14-18.183 8.85-26.84 11.135-8.663 2.286-18.416 4.004-29.264 5.146 9.894 8.563 14.842 22.078 14.842 40.54v60.237c0 3.422 1.19 6.28 3.572 8.562 2.38 2.278 6.136 2.95 11.276 1.994 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.16 41.826-81.126 41.826-128.906-.01-39.77-9.818-76.454-29.414-110.05z"/></svg>'
@@ -1189,30 +916,16 @@ function renderCommunityPage() {
   `
 }
 
-function renderHomePage() {
-  // Keep the showcase implementation ready for a later re-enable.
-  const showShowcase = false
-  const discord = communityLinks.find((link) => link.title === 'Discord')!
-
+async function renderHomePage() {
+  const { renderHomeContent, setupHome } = await import('./home')
   app.innerHTML = `
     <div class="home-page">
       ${renderHeader()}
-      <main class="page-shell home-main">
-        <div class="container content-restriction">
-          ${renderHero()}
-          ${showShowcase ? renderShowcaseGallery() : ''}
-          ${renderFeatures()}
-          ${renderLatestNews()}
-          <section class="home-community" aria-labelledby="home-community-title">
-            <div class="home-section-rail"><span>${t("04 / Made together")}</span><span>${t("Independent. Open. Community-built.")}</span></div>
-            <div class="home-community-content"><div><h2 id="home-community-title">${t("Make something")}<br />${t("of your own.")}</h2><p>${t("Share your work, ask a question, or help shape what comes next.")}</p></div><a class="home-community-action" href="${discord.href}">${t("Join the community")} <span aria-hidden="true">↗</span></a></div>
-          </section>
-        </div>
-      </main>
+      ${renderHomeContent(hrefFor, assetFor, renderNewsItems())}
       ${renderFooter()}
     </div>
-    ${renderFeatureModal()}
   `
+  return () => setupHome(assetFor)
 }
 
 function renderArticlePage(slug: string) {
@@ -1237,7 +950,7 @@ function renderArticlePage(slug: string) {
             <div class="article_info">
               ${renderArticleAuthor(article.author)}
               <span aria-hidden="true">•</span>
-              <time datetime="${article.date}">${formatDate(article.date)}</time>
+              <time datetime="${articleDay(article.date)}">${formatDate(article.date)}</time>
               <span aria-hidden="true">•</span>
               <span>${article.readingTime} ${getLocale() === 'ru' ? 'мин чтения' : 'min read'}</span>
             </div>
@@ -1783,10 +1496,7 @@ async function renderRoute() {
     return
   }
 
-  if (route.name === 'home') {
-    renderHomePage()
-    return
-  }
+  if (route.name === 'home') return renderHomePage()
 
   if (route.name === 'blog') {
     renderBlogPage()
@@ -1855,130 +1565,32 @@ function setupHeaderNavigation() {
     setMenuOpen(!header?.classList.contains('menu-opened'))
   })
 
-  document.querySelectorAll('.navigation-item-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      setMenuOpen(false)
-    })
+  header.querySelectorAll('.navigation-item-link').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false))
   })
-
+  header.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !header.classList.contains('menu-opened')) return
+    setMenuOpen(false)
+    burger?.focus({ preventScroll: true })
+  })
+  header.addEventListener('focusout', (event) => {
+    if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget) && header.classList.contains('menu-opened')) {
+      setMenuOpen(false)
+    }
+  })
+  window.matchMedia('(max-width: 803px)').addEventListener('change', () => {
+    if (header.classList.contains('menu-opened')) setMenuOpen(false)
+  })
 }
 
 function setupInteractions() {
   setupHeaderNavigation()
-  setupFeatureGifPreviews()
-
-  const modal = document.querySelector<HTMLElement>('.feature-modal')
-  const modalTitle = document.querySelector<HTMLElement>('#feature-modal-title')
-  const modalDescription = document.querySelector<HTMLElement>('#feature-modal-description')
-  const modalKicker = document.querySelector<HTMLElement>('#feature-modal-kicker')
-  const modalVisual = document.querySelector<HTMLElement>('#feature-modal-visual')
-
-  const closeModal = () => {
-    if (!modal) return
-    modal.hidden = true
-    document.body.classList.remove('modal-opened')
-  }
-
-  document.querySelectorAll<HTMLElement>('[data-feature-index]').forEach((card) => {
-    card.addEventListener('click', () => {
-      const index = Number(card.dataset.featureIndex)
-      const feature = features[index]
-      if (!feature || !modal || !modalTitle || !modalDescription || !modalKicker || !modalVisual) return
-      modalTitle.textContent = feature.title
-      modalDescription.textContent = featureDetails(feature)
-      modalKicker.textContent = `${t("Feature")} ${String(Number(card.dataset.featurePosition) || index + 1).padStart(2, '0')}`
-      modal.hidden = false
-      document.body.classList.add('modal-opened')
-      modalVisual.innerHTML = renderFeatureModalMedia(feature)
-      setupFeatureGifPreviews()
-    })
-  })
-
-  document.querySelectorAll('[data-modal-close]').forEach((button) => button.addEventListener('click', closeModal))
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeModal()
-  })
-
-  setupShowcaseCarousel()
-  setupHeroGifAmbientLight()
   setupDemoFullscreen()
   setupDemoAmbientLight()
   setupDemoCategoryNavigation()
   setupArticleReadingNavigation()
   setupArticleImageLightbox()
   setupArticleComparisons()
-}
-
-function setupFeatureGifPreviews() {
-  document.querySelectorAll<HTMLElement>('[data-feature-preview]:not([data-preview-listeners-ready])').forEach((slot) => {
-    const preview = slot.querySelector<HTMLImageElement>('.feature-media-gif')
-    if (!preview) return
-
-    slot.dataset.previewListenersReady = 'true'
-    const markLoaded = () => slot.classList.add('is-loaded')
-    preview.addEventListener('load', markLoaded, { once: true })
-    preview.addEventListener('error', () => slot.classList.add('has-load-error'), { once: true })
-
-    if (preview.complete && preview.naturalWidth > 0) markLoaded()
-  })
-}
-
-function setupHeroGifAmbientLight() {
-  const visual = document.querySelector<HTMLElement>('[data-hero-gif-src]')
-  const source = visual?.dataset.heroGifSrc
-  if (!visual || !source) return
-
-  const preview = new Image()
-  preview.onload = () => {
-    preview.className = 'hero-gif'
-    preview.alt = ''
-    preview.decoding = 'async'
-    visual.querySelector('.ae-logo-header')?.replaceWith(preview)
-
-    const sampler = document.createElement('canvas')
-    sampler.width = 1
-    sampler.height = 1
-    const context = sampler.getContext('2d', { willReadFrequently: true })
-    if (!context) return
-
-    let ambient = { red: 34, green: 148, blue: 255 }
-    const sampleAmbient = () => {
-      try {
-        context.clearRect(0, 0, 1, 1)
-        context.drawImage(preview, 0, 0, 1, 1)
-        const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data
-        if (alpha > 0 && red + green + blue > 8) {
-          ambient = {
-            red: Math.round(ambient.red * 0.7 + red * 0.3),
-            green: Math.round(ambient.green * 0.7 + green * 0.3),
-            blue: Math.round(ambient.blue * 0.7 + blue * 0.3),
-          }
-          visual.style.setProperty('--hero-ambient', `${ambient.red} ${ambient.green} ${ambient.blue}`)
-          visual.classList.add('has-ambient-light')
-        }
-      } catch {
-        // Keep the GIF usable even if the browser cannot sample its pixels.
-      }
-      window.setTimeout(sampleAmbient, 600)
-    }
-
-    sampleAmbient()
-  }
-  preview.src = source
-}
-
-function renderFeatureModalMedia(item: FeatureItem): string {
-  const gifPath = item.gif ? assetFor(item.gif) : ''
-
-  return `
-    <div class="feature-modal-media feature-media-slot" data-feature-preview>
-      ${gifPath ? `<img class="feature-media-gif" src="${gifPath}" alt="" decoding="async" />` : ''}
-      <span class="feature-media-loader" aria-label="${t("Loading animated feature preview")}">
-        <span class="feature-media-spinner" aria-hidden="true"></span>
-        <span>${t("Loading preview")}</span>
-      </span>
-    </div>
-  `
 }
 
 function setupArticleComparisons() {
@@ -2234,66 +1846,18 @@ function setupDemoAmbientLight() {
   frameHandle = window.setTimeout(sampleAmbient, 500)
 }
 
-function setupShowcaseCarousel() {
-  const carousel = document.querySelector<HTMLElement>('.showcase-carousel')
-  const slides = Array.from(document.querySelectorAll<HTMLElement>('.showcase-slide'))
-  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.showcase-carousel-dot'))
-  if (!carousel || slides.length < 2) return
-
-  let activeIndex = 0
-  let timer: number | undefined
-
-  const setActiveSlide = (nextIndex: number) => {
-    activeIndex = (nextIndex + slides.length) % slides.length
-    slides.forEach((slide, index) => {
-      const isActive = index === activeIndex
-      slide.classList.toggle('is-active', isActive)
-      slide.setAttribute('aria-hidden', String(!isActive))
-      slide.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
-        link.tabIndex = isActive ? 0 : -1
-      })
-    })
-    dots.forEach((dot, index) => {
-      dot.classList.toggle('is-active', index === activeIndex)
-      dot.setAttribute('aria-current', index === activeIndex ? 'true' : 'false')
-    })
-  }
-
-  const start = () => {
-    window.clearInterval(timer)
-    timer = window.setInterval(() => {
-      setActiveSlide(activeIndex + 1)
-    }, 5000)
-  }
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      setActiveSlide(index)
-      start()
-    })
-  })
-
-  carousel.addEventListener('mouseenter', () => window.clearInterval(timer))
-  carousel.addEventListener('mouseleave', start)
-  carousel.addEventListener('focusin', () => window.clearInterval(timer))
-  carousel.addEventListener('focusout', start)
-
-  setActiveSlide(0)
-  start()
-}
-
 void renderRoute()
   .catch((error) => {
     console.error(error)
     renderNotFound(t('Page failed to load'), t('Refresh the page or try again in a moment.'))
   })
-  .then(() => {
+  .then((setupPage) => {
     try {
       setupInteractions()
+      setupPage?.()
     } catch (error) {
       console.error('Failed to initialize page interactions', error)
     }
 
-    void setupGitHubStars()
     void refreshDownloads()
   })

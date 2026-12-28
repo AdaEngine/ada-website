@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="36" viewBox="0 0 720 36" preserveAspectRatio="none">
+  <linearGradient id="powder" x2="0" y2="1">
+    <stop stop-color="#fff"/>
+    <stop offset=".46" stop-color="#f3faff"/>
+    <stop offset=".75" stop-color="#d5eaff"/>
+    <stop offset="1" stop-color="#96bce2"/>
+  </linearGradient>
+  <g fill="url(#powder)">
+    <path d="M1 23 Q3 13 22 13 Q40 4 66 8 Q98 -2 130 9 C153 9 153 15 176 14 S204 10 227 17 Q237 20 257 18 T303 23 Q313 25 297 26 L234 26 Q211 31 189 27 T154 26 Q144 30 134 27 C114 24 96 30 80 27 Q76 26 75 31 C74 36 68 36 67 31 Q66 27 61 28 Q35 24 20 29 C13 31 -2 32 1 23Z"/>
+    <path d="M337 25 Q345 20 359 22 Q373 16 391 21 Q411 21 418 25 Q376 28 337 25Z"/>
+    <path d="M484 25 Q494 20 519 21 C552 21 557 10 589 15 Q606 10 627 13 Q656 3 675 12 C700 10 722 16 719 27 Q717 32 709 30 Q705 27 696 28 Q692 28 691 32 C690 36 685 35 684 31 Q683 28 677 28 Q654 29 629 26 Q617 25 593 29 C576 32 560 25 545 27 Q523 29 484 25Z"/>
+  </g>
+  <path fill="#fff" d="M6 19 Q13 12 23 14 Q40 5 66 9 Q101 -3 131 10 Q101 4 87 10 Q68 16 57 13 Q35 10 6 19 M174 16 Q201 9 227 19 Q202 15 174 16 M599 15 Q617 10 626 14 Q653 3 675 13 Q660 10 649 13 Q627 18 623 16Z"/>
+</svg>
