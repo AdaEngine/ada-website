@@ -1,5 +1,9 @@
 /* Site header shared by the main site and standalone release pages. */
 
+.release-navigation { min-height: 56px; position: sticky; top: 0; z-index: 9999; }
+.release-navigation a { text-decoration: none; }
+@media (max-width: 803px) { .release-navigation { min-height: 60px; } }
+
 .header {
     width: min(1180px, calc(100% - 32px));
     min-height: 58px;

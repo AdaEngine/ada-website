@@ -42,8 +42,8 @@ mkdirSync(localizedDirectory, { recursive: true })
 writeFileSync(join(localizedDirectory, 'index.html'), `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><title>AdaEngine 1.1.0</title>
 <link rel="canonical" href="${canonical}">
-<meta http-equiv="refresh" content="0;url=${route}">
-</head><body><a href="${route}">AdaEngine 1.1.0 — статья на английском</a></body></html>\n`)
+<meta http-equiv="refresh" content="0;url=${route}?lang=ru">
+</head><body><a href="${route}?lang=ru">AdaEngine 1.1.0 — статья на английском</a></body></html>\n`)
 
 const reference = join(output, 'reference')
 mkdirSync(reference, { recursive: true })

@@ -8,6 +8,7 @@ import { groups, highlights, releaseLinks } from './content.js';
 import { AdaScriptTilePreview } from './adascript-code.jsx';
 import { isLocalDraft, mediaPath, releaseBase } from './site-paths.js';
 import './style.css';
+import { releaseArticleHref } from './article-header.js';
 
 const ReleaseHeroArt = lazy(() => import('./release-hero-art.jsx').catch(() => ({ default: () => null })));
 
@@ -82,7 +83,7 @@ function Tile({ item }) {
       <div className="tile-links">
         <a href={item.link} aria-label={'Read more · ' + item.title}>Read more <span aria-hidden="true">↗</span></a>
         {item.capture && <a href={media(item.secondImage)} target="_blank" rel="noreferrer" aria-label={'View Studio screenshot · ' + item.title}>View Studio screenshot <span aria-hidden="true">↗</span></a>}
-        {item.secondary && <a href={item.secondary.url}>{item.secondary.label} <span aria-hidden="true">↗</span></a>}
+        {item.secondary && <a href={item.id === 'adascript' ? releaseArticleHref(item.secondary.url) : item.secondary.url}>{item.secondary.label} <span aria-hidden="true">↗</span></a>}
       </div>
     </div>
   </article>;
@@ -97,12 +98,6 @@ function TileImage({ item }) {
 
 function ReleasePage() {
   return <>
-    <header className="top">
-      <div className="top-wrap">
-        <a className="brand" href={isLocalDraft ? '#start' : '/'}><img width="28" height="22" src={mediaPath('ada.svg')} alt="" /> AdaEngine</a>
-        {isLocalDraft && <span className="draft">Local release draft</span>}
-      </div>
-    </header>
     <main id="start">
       <section className="hero">
         <div className="hero-layout page-width">

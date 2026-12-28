@@ -33,9 +33,7 @@ button:active, a:active, summary:active { opacity: .8; }
 #weather[aria-pressed=true] { color: #bddcff; background: #19263a; border-color: #445a78; }
 #weather[aria-pressed=true]:hover { background: #223550; border-color: #8eb6e6; }
 
-#release-navigation { min-height: 56px; position: sticky; top: 0; z-index: 9999; }
 #weather { margin-left: auto; }
-@media (max-width: 803px) { #release-navigation { min-height: 60px; } }
 
 /* Two depths of snow, behind the page and clear of the opaque media. */
 .snowing .snowfall {
@@ -139,7 +137,7 @@ article, .benchmark { scroll-margin-top: 20px; }
 .reverse { grid-template-columns: minmax(340px,1fr) minmax(0,1.5fr); }
 .reverse > :first-child { order: 1; }
 .feature h3, .workbench h3, .input h3, .benchmark h3 { font-size: clamp(31px, 3vw, 43px); }
-.feature + .feature, .tiles + .feature { margin-top: clamp(36px, 5vw, 72px); }
+.feature + .feature, .tiles + .feature, .credit + .feature { margin-top: clamp(36px, 5vw, 72px); }
 #openxr { background: linear-gradient(115deg,#182032,#101a2b 68%,#233447); gap: 0; }
 #openxr .copy, .tiles .copy, .input, .benchmark { padding: clamp(22px, 3vw, 42px); }
 .demo-link { display: flex; justify-content: center; padding: 16px; }

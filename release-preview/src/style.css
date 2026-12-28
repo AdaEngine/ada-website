@@ -1,18 +1,13 @@
 @import "../../src/theme.css";
 
-:root { color: var(--fg); font-family: var(--font-body); }
+:root { color: var(--fg); font-family: var(--font-body); scroll-padding-top: 60px; }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; }
 button { font: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.top { background: var(--bg); border-bottom: 1px solid var(--border); }
-.top-wrap, .page-width { width: min(1190px, calc(100% - 64px)); margin-inline: auto; }
-.top-wrap { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 700; font-size: 19px; }
-.brand img { object-fit: contain; }
-.draft { color: var(--muted); font: 400 .72rem/1.5 var(--font-mono); text-transform: uppercase; }
+.page-width { width: min(1190px, calc(100% - 64px)); margin-inline: auto; }
 
 .eyebrow, .tile-label { margin: 0; color: var(--accent-hover); font: 400 .73rem/1.5 var(--font-mono); letter-spacing: .08em; }
 .hero h1 { margin: 10px 0 12px; font-size: clamp(54px, 8vw, 112px); line-height: .96; letter-spacing: -.055em; font-weight: 700; }
@@ -54,16 +49,14 @@ a.card-media:focus-visible { outline-offset: -3px; z-index: 1; }
 .release-footer p { max-width: 680px; }
 
 @media (max-width: 850px) {
-  .top-wrap, .page-width { width: calc(100% - 40px); }
+  .page-width { width: calc(100% - 40px); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile { grid-column: auto; }
   .tile-copy { padding: 18px 20px 20px; }
   .tile.performance-callout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 570px) {
-  .top-wrap, .page-width { width: calc(100% - 32px); }
-  .top-wrap { min-height: 59px; }
-  .draft { max-width: 135px; text-align: right; line-height: 1.25; }
+  .page-width { width: calc(100% - 32px); }
   .hero-text { margin: 17px 0 20px; }
   .jump { gap: 0 16px; }
   .jump a { font-size: .7rem; }
