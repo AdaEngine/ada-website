@@ -1,3 +1,5 @@
+@import './siteHeader.css';
+
 /* Shared editorial language. Layout and state remain with each page family. */
 :root {
   color-scheme: dark;
@@ -43,29 +45,6 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; }
 :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 a, button { -webkit-tap-highlight-color: transparent; }
 
-/* Match the approved home chrome. #app also beats late-loaded application CSS. */
-#app .header {
-  position: sticky; top: 0; width: 100%; min-height: 56px; margin: 0;
-  border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
-  background: var(--bg); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
-}
-#app .header-container { max-width: 1440px; min-height: 56px; padding: 0 32px; }
-#app .header-logo { gap: 10px; padding-right: 24px; }
-#app .header-logo h2 { color: var(--fg); font-size: 22px; font-weight: 600; }
-#app .header-logo-picture { width: 24px; height: 24px; }
-#app .header-logo-picture img { filter: brightness(0) invert(1); }
-#app .header .navigation { margin: 0; padding: 0; gap: 0; }
-#app .header .navigation-item { border-left: 1px solid var(--border); }
-#app .header .navigation-item-link {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 56px;
-  padding: 0 13px; border-radius: 0; color: #b7b8bc;
-  font: 400 10px var(--font-mono); letter-spacing: .025em; text-transform: uppercase;
-}
-#app .header .navigation-item-link:is(:hover, .is-active) { color: var(--fg); background: #1c1d21; box-shadow: none; }
-#app .header .download-button { margin-left: 0; }
-#app .header .download-button .navigation-item-link { min-width: 0; color: #141518; background: var(--fg); box-shadow: none; gap: 6px; }
-#app .header .download-button .navigation-item-link:hover { background: #d8dce7; transform: none; }
-#app .header .download-version { font-size: 10px; }
 #app .footer { padding: 0 48px; border-top: 1px solid #ffffff38; color: #fff; background: linear-gradient(125deg, #0a4bd8, #1646c6 52%, #075ce1); font-family: var(--font-body); }
 #app .footer::before, #app .footer::after { display: none; }
 #app .footer-dot-field { display: block; opacity: .75; animation: none; }
@@ -305,12 +284,6 @@ body .feature-modal-visual { border-color: var(--border); }
 body .feature-modal-close { border-radius: 0; }
 body .feature-modal-copy .eyebrow { color: var(--muted); font: 400 10px/1.5 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }
 body .feature-modal-copy h2 { letter-spacing: -.04em; }
-
-@media (min-width: 804px) and (max-width: 1100px) {
-  #app .header-container { padding-inline: 20px; }
-  #app .header-logo { padding-right: 16px; }
-  #app .header .navigation-item-link { padding-inline: 8px; font-size: 9px; }
-}
 @media (max-width: 900px) {
   body .article-mobile-reader-nav {
     --reader-capsule-radius: 0px; --reader-open-radius: 0px;
@@ -326,20 +299,6 @@ body .feature-modal-copy h2 { letter-spacing: -.04em; }
   body .article-mobile-progress span { background: var(--reader-progress-fill); }
 }
 @media (max-width: 803px) {
-  #app .header { position: fixed; height: 100dvh; min-height: 100dvh; border: 0; background: transparent; }
-  #app .header::before { top: 0; right: 0; left: 0; height: 60px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: var(--bg); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; }
-  #app .header-container { min-height: 100dvh; padding: 0 24px; grid-template-rows: 60px auto; }
-  #app .header.menu-opened::before { top: 0; right: 0; left: 0; height: 100dvh; border-radius: 0; background: var(--bg); }
-  #app .header:is(.menu-opening, .menu-closing)::before { animation: none; }
-  #app .header ul.navigation { gap: 0; padding-top: 16px; }
-  #app .header .navigation-item { border: 0; }
-  #app .header ul.navigation li.navigation-item .navigation-item-link { min-height: 50px; padding: 10px 8px; border-radius: 0; font-family: var(--font-body); font-size: 23px; font-weight: 400; letter-spacing: -.025em; text-transform: none; }
-  #app .header ul.navigation li.navigation-item .navigation-item-link.is-active { color: var(--fg); background: #23252b; box-shadow: none; }
-  #app .header .navigation-item.navigation-item-secondary { margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border); }
-  #app .header ul.navigation li.navigation-item-secondary .navigation-item-link { font-family: var(--font-mono); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
-  #app .header ul.navigation li.download-button .navigation-item-link { min-height: 46px; color: #111215; background: var(--fg); font-size: 14px; }
-  #app .header ul.navigation li.download-button .download-version { border-radius: 0; font-size: 10px; }
-  #app .header.menu-opened ul.navigation { max-height: calc(100dvh - 60px); }
   #app .footer { padding-inline: 24px; }
   #app .footer-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #app .footer-bottom { flex-direction: row; align-items: center; }

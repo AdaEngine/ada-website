@@ -19,10 +19,33 @@
 </head>
 <body id="top">
   <div class="snowfall" aria-hidden="true"></div>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="../../"><img width="28" height="22" src="/images/ae_logo_white.svg" alt="">AdaEngine</a>
-      <a class="preview" href="../../blog/">News · Release preview</a>
+  <div id="app">
+  <div id="release-navigation"></div>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap opening">
+        <div class="intro">
+          <p class="label">AdaEngine + Ada Studio <span>New Year edition</span></p>
+          <h1 id="title">AdaEngine <span>1.2.0</span></h1>
+          <p class="lead">Edit scenes on your phone, test gameplay with Ada AI and build for OpenXR, WebXR and visionOS.</p>
+          <div class="actions">
+            <a class="primary download-cta" href="../../download/?version=1.2.0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
+              </svg>
+              <span>Download 1.2.0</span>
+            </a>
+            <a href="#changelog">Full changelog <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <iframe id="winter-lens" src="media/winter-lens.html?cover"
+        title="Winter Lens, an interactive snow globe. Move the pointer, swipe or use the arrow keys."
+        width="1440" height="574" allow="xr-spatial-tracking"></iframe>
+    </section>
+    <nav class="wrap release-sections" aria-label="Release sections">
+      <a href="#highlights">VR &amp; spatial UI</a><a href="#studio">Studio</a><a href="#studio-mobile">Mobile</a><a href="#performance">Performance</a>
+      <a href="#playground">Playground &amp; AI</a><a href="#engine">Platforms</a><a href="#changelog">Changelog</a>
       <button id="weather" type="button" aria-pressed="false" hidden>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <path id="ray" d="M12 12V1m-3 3 3 3 3-3"/>
@@ -32,28 +55,6 @@
         </svg>
         Snow <span aria-hidden="true">off</span>
       </button>
-    </div>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="wrap opening">
-        <div class="intro">
-          <p class="label">AdaEngine + Ada Studio <span>New Year edition</span></p>
-          <h1 id="title">AdaEngine <span>1.2.0</span></h1>
-          <p class="lead">Edit scenes on your phone, test gameplay with Ada AI and build for OpenXR, WebXR and visionOS.</p>
-          <div class="actions">
-            <a class="primary" href="#highlights">Release highlights <span aria-hidden="true">↓</span></a>
-            <a href="#changelog">Full changelog <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-      </div>
-      <iframe id="winter-lens" src="media/winter-lens.html?cover"
-        title="Winter Lens, an interactive snow globe. Move the pointer, swipe or use the arrow keys."
-        width="1440" height="574" allow="xr-spatial-tracking"></iframe>
-    </section>
-    <nav class="wrap" aria-label="Release sections">
-      <a href="#highlights">VR &amp; spatial UI</a><a href="#studio">Studio</a><a href="#studio-mobile">Mobile</a><a href="#performance">Performance</a>
-      <a href="#playground">Playground &amp; AI</a><a href="#engine">Platforms</a><a href="#changelog">Changelog</a>
     </nav>
     <div class="wrap">
       <section id="highlights">
@@ -421,5 +422,6 @@
     <img alt="">
     <p id="caption"></p>
   </dialog>
+  </div>
 </body>
 </html>

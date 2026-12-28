@@ -1,4 +1,5 @@
 import './scene-reveal.js'
+import './release-navigation.ts'
 
 const viewer = document.querySelector('dialog')
 const caption = viewer.querySelector('#caption')

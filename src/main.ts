@@ -1,12 +1,13 @@
+import { renderSiteHeader, setupSiteHeader, siteStoreURL } from './siteHeader'
 import { renderLanguageSwitcher, setupLanguageSwitcher } from './languagePicker'
-import { getLocale, initialLocale, localizedPath, localeFromPath, locales, readSavedLocale, setLocale, t, withoutLocale } from './localization'
+import { getLocale, initialLocale, localizedPath, localeFromPath, locales, message, readSavedLocale, setLocale, t, withoutLocale } from './localization'
 import './style.css'
 import { renderStudioContent } from './studio'
 import './theme.css'
 import './build.css'
 import './commercial.css'
 import { renderPricingContent, renderPublicLegalContent } from './commercial'
-import { appStoreURL, assetsFor, assetLabel, fallbackDownloadCatalog, fallbackRelease, loadDownloadCatalog, type DownloadCatalog, type DesktopPlatform } from './downloads'
+import { appStoreURL, assetsFor, assetLabel, fallbackDownloadCatalog, fallbackRelease, loadDownloadCatalog, loadVersionDownloadCatalog, type DownloadCatalog, type DesktopPlatform } from './downloads'
 import { languageClass, renderHighlightedCodeLines } from './codeHighlight'
 import { articles, releasePreview, getArticleBySlug, type ArticleAuthor, type ArticleHeading } from './content'
 import { findDemoBySlug, groupDemosByTag, loadDemoSource, loadDemosManifest, type DemoEntry, type DemosManifest } from './demos'
@@ -368,41 +369,15 @@ function renderHeader(): string {
   const isStoreView = /^\/store(\/|$)/.test(withoutLocale(entryPath)) || (/^store(?:-test)?\./.test(window.location.hostname) && withoutLocale(entryPath) === '/')
   const isCloudView = /^\/(cloud|games)(\/|$)/.test(withoutLocale(entryPath)) || (/^cloud(?:-test)?\./.test(window.location.hostname) && withoutLocale(entryPath) === '/')
   const activePage = isStoreView ? 'store' : isCloudView ? 'cloud' : currentRoute.name === 'static-page' ? currentRoute.page : currentRoute.name === 'demo' ? 'demos' : currentRoute.name
-  const navItems = [
-    { label: t('Home'), href: hrefFor('/'), active: activePage === 'home' },
-    { label: t('Studio'), href: hrefFor('/studio'), active: activePage === 'studio' },
-    { label: t('Pricing'), href: hrefFor('/pricing'), active: activePage === 'pricing' },
-    ...(articles.length ? [{ label: t('News'), href: hrefFor('/blog'), active: activePage === 'blog' }] : []),
-    { label: t('Demos'), href: hrefFor('/demos'), active: activePage === 'demos' },
-    { label: t('Learn'), href: hrefFor('/learn'), active: activePage === 'learn' },
-    { label: t('Socials'), href: hrefFor('/community'), active: activePage === 'community', secondary: true },
-    { label: t('Store'), href: isStoreView ? hrefFor('/store') : `https://${/^(cloud-test|store-test)\./.test(window.location.hostname) ? 'store-test' : 'store'}.adaengine.org${getLocale() === 'ru' ? '/ru/store' : '/store?lang=en'}`, active: isStoreView, secondary: true },
-    { label: 'Playground', href: playgroundHref(), active: isCloudView, secondary: true },
-    { label: t('Donate'), href: hrefFor('/donate'), active: activePage === 'donate', secondary: true },
-  ]
-  const isLearnPage = activePage === 'learn'
-
-  return `
-    <header class="header${isLearnPage ? ' header-learn' : ''}">
-      <section class="container content-restriction header-container">
-        <a class="header-logo" href="${hrefFor('/')}" aria-label="${t("Ada home")}">
-          <picture class="header-logo-picture">
-            <source srcset="${assetFor('images/ae_logo~dark.svg')}" media="(prefers-color-scheme: dark)" />
-            <img src="${assetFor('images/ae_logo.svg')}" alt="Ada" />
-          </picture>
-        </a>
-        <button class="burger-container" type="button" aria-label="${t("Open menu")}" aria-expanded="false">
-          <span id="burger" aria-hidden="true"><span class="bar topBar"></span><span class="bar bottomBar"></span></span>
-        </button>
-        <nav aria-label="${t("Main navigation")}">
-          <ul class="navigation">
-            ${navItems.map((item) => `<li class="navigation-item${'secondary' in item && item.secondary ? ' navigation-item-secondary' : ''}"><a class="navigation-item-link${item.active ? ' is-active' : ''}"${item.active ? ' aria-current="page"' : ''} href="${item.href}">${item.label}</a></li>`).join('')}
-            <li class="navigation-item download-button"><a class="navigation-item-link" href="${hrefFor('/build')}"${activePage === 'build' ? ' aria-current="page"' : ''}>${t('Build with Ada')}</a></li>
-          </ul>
-        </nav>
-      </section>
-    </header>
-  `
+  return renderSiteHeader({
+    activePage,
+    assetFor,
+    hrefFor,
+    locale: getLocale(),
+    playgroundHref: playgroundHref(),
+    showNews: articles.length > 0,
+    storeHref: isStoreView ? hrefFor('/store') : siteStoreURL(window.location.hostname, getLocale()),
+  })
 }
 
 function renderNewsItems(): string {
@@ -1294,13 +1269,13 @@ function setupDemoCategoryNavigation() {
   setActiveCategory()
 }
 
-function renderDownloadCards(catalog: DownloadCatalog): string {
+function renderDownloadCards(catalog: DownloadCatalog, includeAppStore = true): string {
   const platforms: Array<{ id: DesktopPlatform; title: string; description: string }> = [
     { id: 'macos', title: 'Mac', description: t('The native editor for your Mac. Build with AdaScript and Swift.') },
     { id: 'windows', title: 'Windows', description: t('Create Ada games on your Windows PC.') },
     { id: 'linux', title: 'Linux', description: t('Build with the open-source engine on Linux.') },
   ]
-  return platforms.map(({ id, title, description }) => {
+  const desktopCards = platforms.map(({ id, title, description }) => {
     const release = catalog.platforms[id]
     const assets = release ? assetsFor(id, release) : []
     return `<article class="platform-download" aria-labelledby="download-${id}">
@@ -1311,7 +1286,9 @@ function renderDownloadCards(catalog: DownloadCatalog): string {
         : `<span class="download-status">${t("Installer coming soon")}</span><a class="download-source-link" href="${escapeHtml(catalog.latest.url)}">${t("Get the source code ↗")}</a>`
       }</div>
     </article>`
-  }).join('') + `<article class="platform-download platform-download-ios" aria-labelledby="download-ios">
+  }).join('')
+  if (!includeAppStore) return desktopCards
+  return desktopCards + `<article class="platform-download platform-download-ios" aria-labelledby="download-ios">
     <span class="platform-symbol" aria-hidden="true">▯</span>
     <h2 id="download-ios">iOS</h2><p>${t("Create and run AdaScript projects on iPad.")}</p>
     <div class="platform-download-actions"><a class="app-store-badge" href="${appStoreURL}" aria-label="${t("Download on the App Store")}"><img src="${assetFor('images/downloads/app-store.svg')}" alt="${t("Download on the App Store")}" width="120" height="40" /></a></div>
@@ -1434,7 +1411,26 @@ function renderBuildPage() {
   setupAgentPrompt()
 }
 
+function requestedDownloadVersion(): string | null {
+  const version = new URLSearchParams(location.search).get('version')
+  return version && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(version) ? version : null
+}
+
 function renderDownloadPage() {
+  const version = requestedDownloadVersion()
+  if (version) {
+    app.innerHTML = `${renderHeader()}
+      <main class="page-shell download-page-shell"><section class="container content-restriction download-page">
+        <header class="download-hero">
+          <h1>${message('Download Ada Studio {0}', version)}</h1>
+          <p role="status" data-version-download-status>${t('Checking for installers…')}</p>
+          <a class="download-release" href="${hrefFor('/download')}">${t('Other versions')} <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="download-grid" data-download-cards hidden></div>
+      </section></main>
+      ${renderFooter()}`
+    return
+  }
   app.innerHTML = `${renderHeader()}
     <main class="page-shell download-page-shell"><section class="container content-restriction download-page">
       <header class="download-hero"><p class="hero-eyebrow">${t("Make something of your own")}</p>
@@ -1450,8 +1446,21 @@ function renderDownloadPage() {
 }
 
 async function refreshDownloads() {
-  const cards = document.querySelector('[data-download-cards]')
+  const cards = document.querySelector<HTMLElement>('[data-download-cards]')
   if (!cards) return
+  const version = requestedDownloadVersion()
+  if (version) {
+    const catalog = await loadVersionDownloadCatalog(version)
+    const status = document.querySelector<HTMLElement>('[data-version-download-status]')
+    if (!catalog) {
+      if (status) status.textContent = t('Installers for this version are not available yet.')
+      return
+    }
+    if (status) status.textContent = t('Choose your platform. Start building.')
+    cards.innerHTML = renderDownloadCards(catalog, false)
+    cards.hidden = false
+    return
+  }
   const catalog = await loadDownloadCatalog()
   const release = catalog.latest
   document.querySelectorAll('[data-download-version]').forEach(node => { node.textContent = `v${release.version}` })
@@ -1530,58 +1539,7 @@ async function renderRoute() {
 function setupHeaderNavigation() {
   setupLanguageSwitcher(baseUrl)
   const header = document.querySelector<HTMLElement>('.header')
-  const burger = document.querySelector<HTMLButtonElement>('.burger-container')
-  if (!header || header.dataset.navigationReady === 'true') return
-  header.dataset.navigationReady = 'true'
-  let menuOpenTimer: number | undefined
-  let menuCloseTimer: number | undefined
-
-  const setMenuOpen = (isOpen: boolean) => {
-    if (!header || !burger) return
-
-    window.clearTimeout(menuOpenTimer)
-    window.clearTimeout(menuCloseTimer)
-    header.classList.toggle('menu-opened', isOpen)
-    document.body.classList.toggle('menu-opened', isOpen)
-    burger.setAttribute('aria-expanded', String(isOpen))
-    burger.setAttribute('aria-label', isOpen ? t('Close menu') : t('Open menu'))
-
-    if (isOpen) {
-      header.classList.remove('menu-closing')
-      header.classList.add('menu-opening')
-      menuOpenTimer = window.setTimeout(() => {
-        header.classList.remove('menu-opening')
-      }, 620)
-      return
-    }
-
-    header.classList.remove('menu-opening')
-    header.classList.add('menu-closing')
-    menuCloseTimer = window.setTimeout(() => {
-      header.classList.remove('menu-closing')
-    }, 760)
-  }
-
-  burger?.addEventListener('click', () => {
-    setMenuOpen(!header?.classList.contains('menu-opened'))
-  })
-
-  header.querySelectorAll('.navigation-item-link').forEach((link) => {
-    link.addEventListener('click', () => setMenuOpen(false))
-  })
-  header.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !header.classList.contains('menu-opened')) return
-    setMenuOpen(false)
-    burger?.focus({ preventScroll: true })
-  })
-  header.addEventListener('focusout', (event) => {
-    if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget) && header.classList.contains('menu-opened')) {
-      setMenuOpen(false)
-    }
-  })
-  window.matchMedia('(max-width: 803px)').addEventListener('change', () => {
-    if (header.classList.contains('menu-opened')) setMenuOpen(false)
-  })
+  if (header) setupSiteHeader(header, getLocale())
 }
 
 function setupInteractions() {

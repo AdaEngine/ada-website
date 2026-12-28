@@ -16,7 +16,7 @@ await build({ configFile: false, publicDir: false, logLevel: 'silent', define: {
 } })
 const code = readFileSync(join(output, 'site.js'), 'utf8')
 const manifest = JSON.parse(readFileSync('public/demos/manifest.json', 'utf8'))
-async function page(path, run, { languages = ['en-US'], saved, storageBlocked = false, saveData = false, hostname = 'adaengine.org', services = false, signedIn = false } = {}) {
+async function page(path, run, { languages = ['en-US'], saved, storageBlocked = false, saveData = false, hostname = 'adaengine.org', services = false, signedIn = false, releaseFeed } = {}) {
   const w = new Window({ url: 'https://' + hostname + path })
   const redirects = [], navigations = []
   w.location.assign = url => { navigations.push(url) }
@@ -42,6 +42,7 @@ async function page(path, run, { languages = ['en-US'], saved, storageBlocked = 
       if (data === undefined) throw new Error('Unexpected service endpoint: ' + path)
       return Response.json(data)
     }
+    if (releaseFeed && String(url).startsWith('https://api.github.com/repos/AdaEngine/Ada/releases?')) return Response.json(releaseFeed)
     if (String(url).endsWith('demos/manifest.json')) return Response.json(manifest)
     if (String(url).endsWith('.swift')) return new Response('let demo = 1')
     throw new Error('Offline fixture')
@@ -202,6 +203,27 @@ test('links from the home and news pages open the English 1.2 preview and its tw
     })
     await page(prefix + '/blog', doc => assert.equal(doc.querySelector('.blog-entry-card').getAttribute('href'), route))
   }
+})
+
+test('the 1.2 download route never substitutes installers from another release', async () => {
+  const release = version => ({
+    tag_name: 'v' + version,
+    html_url: 'https://github.com/AdaEngine/Ada/releases/tag/v' + version,
+    assets: [{
+      name: `AdaStudio-${version}-windows-x64.exe`,
+      browser_download_url: `https://github.com/AdaEngine/Ada/releases/download/v${version}/AdaStudio-${version}-windows-x64.exe`,
+    }],
+  })
+  await page('/ru/download?version=1.2.0', doc => {
+    assert.match(doc.querySelector('h1').textContent, /Скачать Ada Studio 1\.2\.0/)
+    assert.match(doc.querySelector('[data-version-download-status]').textContent, /пока недоступны/)
+    assert.equal(doc.querySelector('[data-download-cards] a'), null)
+  }, { releaseFeed: [release('1.3.0'), release('1.1.0')] })
+  await page('/download?version=1.2.0', doc => {
+    const installers = doc.querySelectorAll('[data-download-cards] a[href*="/releases/download/"]')
+    assert.equal(installers.length, 1)
+    assert.match(installers[0].href, /\/v1\.2\.0\//)
+  }, { releaseFeed: [release('1.3.0'), release('1.2.0'), release('1.1.0')] })
 })
 
 test('the 1.2 preview ships its linked media, cover and chapter anchors', async () => {
