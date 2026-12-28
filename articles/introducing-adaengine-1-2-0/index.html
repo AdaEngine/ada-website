@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Preview AdaEngine and Ada Studio 1.2.0 with OpenXR, WebXR, spatial AdaUI and the Storm Pass cinematic timeline.">
+  <meta name="description" content="Preview AdaEngine 1.2.0 with Ada Studio Mobile, gameplay checks in Ada AI, faster WebGPU rendering, immersive VR and the Storm Pass timeline.">
   <link rel="canonical" href="https://adaengine.org/articles/introducing-adaengine-1-2-0/">
   <meta property="og:url" content="https://adaengine.org/articles/introducing-adaengine-1-2-0/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="AdaEngine 1.2.0 · New Year edition">
-  <meta property="og:description" content="Explore spatial AdaUI and see how Storm Pass was filmed in Ada Studio.">
+  <meta property="og:description" content="Edit a scene on your phone, test your game with Ada AI and see how Storm Pass was filmed in Ada Studio.">
   <meta property="og:image" content="https://adaengine.org/articles/introducing-adaengine-1-2-0/media/winter.jpg">
   <title>AdaEngine 1.2.0 · New Year edition</title>
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
@@ -40,7 +40,7 @@
         <div class="intro">
           <p class="label">AdaEngine + Ada Studio <span>New Year edition</span></p>
           <h1 id="title">AdaEngine <span>1.2.0</span></h1>
-          <p class="lead">Build for OpenXR and WebXR, place AdaUI panels in 3D and direct your first cinematic in Ada Studio.</p>
+          <p class="lead">Edit scenes on your phone, test gameplay with Ada AI and build for OpenXR, WebXR and visionOS.</p>
           <div class="actions">
             <a class="primary" href="#highlights">Release highlights <span aria-hidden="true">↓</span></a>
             <a href="#changelog">Full changelog <span aria-hidden="true">↓</span></a>
@@ -52,7 +52,7 @@
         width="1440" height="574" allow="xr-spatial-tracking"></iframe>
     </section>
     <nav class="wrap" aria-label="Release sections">
-      <a href="#highlights">VR &amp; spatial UI</a><a href="#studio">Studio</a><a href="#performance">Performance</a>
+      <a href="#highlights">VR &amp; spatial UI</a><a href="#studio">Studio</a><a href="#studio-mobile">Mobile</a><a href="#performance">Performance</a>
       <a href="#playground">Playground &amp; AI</a><a href="#engine">Platforms</a><a href="#changelog">Changelog</a>
     </nav>
     <div class="wrap">
@@ -90,7 +90,7 @@
         <div class="paired">
           <div>
             <h3>Hand input on visionOS</h3>
-            <p>Define an <code>ImmersiveSpace</code> with a <code>SpatialView</code>. Attach a live AdaUI panel to a 3D object, give it a physical size and handle touches and pinches in stereo.</p>
+            <p>Register an AdaEngine <code>ImmersiveSpace</code> in your SwiftUI app. The guide shows how to pinch a cube to move it and use a live AdaUI button to reset its position. Set each attachment’s size and position in metres.</p>
             <div class="links"><a href="https://docs.adaengine.org/branches/main/adaengine/visionosimmersive/">visionOS example</a></div>
           </div>
           <div>
@@ -110,6 +110,29 @@
             <p>Frame a shot in the viewport and choose <strong>Key from view</strong>. Move the playhead, add a second camera, then cue a sound or an animation on the cut. Render a PNG sequence or use FFmpeg for MP4 and AVI.</p>
             <div class="links"><a href="https://docs.adaengine.org/branches/main/adaengine/studiomoviemaker/">Movie Maker guide</a>
               <a class="zoom" href="media/cinematic.png" data-caption="Camera preview and sequence timeline in Ada Studio on Windows">View timeline</a></div>
+          </div>
+        </article>
+        <article class="feature" id="studio-mobile">
+          <a class="zoom" href="media/studio-mobile-landscape.png" data-caption="Ada Studio Mobile landscape layout · design reference">
+            <img width="914" height="442" loading="lazy" src="/articles/introducing-adaengine-1-2-0/media/studio-mobile-landscape.png" alt="Mobile workspace design with a portal in the 3D viewport and its Transform fields beside it.">
+          </a>
+          <div class="copy">
+            <p class="label">Ada Studio Mobile · Landscape design reference</p>
+            <h3>Edit a scene on your phone</h3>
+            <p>Open an AdaScript project on iPhone or Android and go straight to its entry scene. Pick an object, change its position in the Inspector, and test the saved scene with Play. Pause, resume or restart the game from the preview.</p>
+            <p>Turn the phone sideways to keep the scene beside its properties. On iPhone Duo, the expanded layout can pair the viewport, files or game with Ada AI. Folding or rotating preserves your selection and unsent prompt.</p>
+            <div class="links"><a href="https://docs.adaengine.org/branches/main/adaengine/studiomobileworkspace/">Mobile Studio guide</a></div>
+          </div>
+        </article>
+        <article class="feature reverse" id="studio-desktop">
+          <a class="zoom" href="media/studio-launcher.png">
+            <img width="1024" height="700" loading="lazy" src="/articles/introducing-adaengine-1-2-0/media/studio-launcher.png" alt="Ada Studio’s Windows launcher showing AdaScript and AdaScript plus Swift project templates.">
+          </a>
+          <div class="copy">
+            <p class="label">Ada Studio · Desktop</p>
+            <h3>From project template to scene</h3>
+            <p>The launcher uses the same controls as the editor for projects, templates and samples. Once you open a scene, the Inspector groups each component in a collapsible card. Tinted headers help you find camera, physics, transform and UI settings as you scan.</p>
+            <div class="links"><a href="https://github.com/AdaEngine/Ada/pull/334">Launcher changes</a><a href="https://github.com/AdaEngine/Ada/pull/331">Inspector cards</a></div>
           </div>
         </article>
         <div class="tiles">
@@ -212,6 +235,17 @@
             <p><strong>macOS · M3 Pro</strong><br>Median GPU time for the main 3D command in a paired player run at 2048 × 1400, before and after the Metal shader change. MetalFX was off. <a href="https://github.com/AdaEngine/Ada/pull/299">Metal measurements ↗</a></p>
           </div>
         </div>
+        <div class="paired" id="webgpu-performance">
+          <div>
+            <h3>50,000 sprites at 92.86 FPS</h3>
+            <p>In Firefly Current, the median rose from 75.78 to 92.86 FPS. WebGPU now uploads a smaller record for each sprite in an ordered batch while keeping transparent sprites in draw order.</p>
+          </div>
+          <div>
+            <h3>4,096 mesh instances at 92.84 FPS</h3>
+            <p>In a separate Orbital Foundry comparison, the median rose from 71.96 to 92.84 FPS. Visible copies of the same mesh can reuse part and material choices while retaining their own transforms.</p>
+          </div>
+        </div>
+        <p class="credit">Both workloads used hardware WebGPU in Chrome on Windows at 1920 × 1080 with a Ryzen 9 7900X and an RTX 4070. FPS counts completed copies into the game canvas. <a href="https://github.com/AdaEngine/Ada/blob/f7600346b6d317a4f1851d3438c101977d0535c6/specs/077-wasm-frame-performance/results.md">Read both benchmark reports ↗</a></p>
       </section>
       <section id="playground">
         <h2>Playground and Ada AI</h2>
@@ -228,9 +262,9 @@
               <li><strong>Build a 3D level.</strong> Find Store assets by role, bring in models and a HUD, then check wireframes, lighting and frame rate.</li>
               <li><strong>Write AdaScript.</strong> Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> for local suggestions. Edit shared files with teammates and undo your own changes.</li>
               <li><strong>Work with Ada AI.</strong> Follow the agent’s plan and actions. Nine workflows cover tasks from prototyping to balancing. Long chats retain more of your original brief and visual references.</li>
-              <li><strong>Check gameplay.</strong> Follow a manual checklist or let Ada run scenarios on a supported player. The agent checks what happened in the game before reporting success.</li>
+              <li><strong>Check gameplay.</strong> Ask Ada to test that each firefly counts once, the last pickup triggers victory and restart clears the score. On supported Playground and desktop Studio players, Ada can run those checks against the current project revision and report what it actually observed.</li>
             </ul>
-            <div class="links"><a href="https://docs.adaengine.org/branches/main/adaengine/studioweb/">Studio Web guide</a><a href="https://github.com/AdaEngine/Ada/pull/315">Agent checks</a></div>
+            <div class="links"><a href="https://docs.adaengine.org/branches/main/adaengine/studioweb/">Studio Web guide</a><a href="https://github.com/AdaEngine/Ada/pull/335">Gameplay verification</a></div>
           </div>
         </article>
       </section>
@@ -268,11 +302,13 @@
 
       <section id="changelog">
         <h2>Full changelog</h2>
-        <p>Changes since AdaEngine 1.1.0, through <time datetime="2026-12-27">27 December 2026</time>.</p>
+        <p>Changes since AdaEngine 1.1.0, through <time datetime="2026-12-28">28 December 2026</time>.</p>
         <div id="changes">
           <details>
             <summary>Studio editing and playtesting</summary>
             <ul>
+              <li>Edit the entry scene on mobile, switch between the viewport and Inspector, and run the saved game. Project preparation stays off the main thread, closing Play releases the game world, and obsolete preview builds are cancelled. <a href="https://github.com/AdaEngine/Ada/commit/e5d727fa816c7f9bd3144296c88f07a742689604">Mobile workspace</a> · <a href="https://github.com/AdaEngine/Ada/commit/c77dcd231bab429e3c86f0d218e6c9a3d93bd3b4">Lifecycle</a> · <a href="https://github.com/AdaEngine/Ada/commit/5cf15077baff02cd69a66968dd1246b386dd59d1">Preview cancellation</a></li>
+              <li>Use shared Studio controls in the desktop launcher and collapse individual, color-coded components in the scene Inspector. <a href="https://github.com/AdaEngine/Ada/pull/334">Launcher</a> · <a href="https://github.com/AdaEngine/Ada/pull/331">Inspector</a></li>
               <li>AdaUI reuses layout measurements and glyph batches. Studio updates visible timeline rows, reuses model previews and groups key edits for undo. <a href="https://github.com/AdaEngine/Ada/commit/548de58db602fd5656118ae95288a8bba6cbfb3c" aria-label="View commit 548de58db">548de58</a></li>
               <li>Fixed the file Inspector after switching tabs, the immersive AdaScript launcher and transforms on meshes retained after a failed replacement. <a href="https://github.com/AdaEngine/Ada/commit/55273377e23540937219c40d49c579c49ada4ba2" aria-label="View commit 55273377e">5527337</a></li>
               <li>Stage camera poses, cuts, animation, visibility and sound cues in a scene. Save Draft and Final render profiles and automate takes from the CLI. <a href="https://github.com/AdaEngine/Ada/commit/8b60e1a33f470ffad4587833a12d11414570ca0a" aria-label="View commit 8b60e1a33">8b60e1a</a></li>
@@ -288,6 +324,8 @@
           <details>
             <summary>Terrain, shaders and rendering</summary>
             <ul>
+              <li>Send less sprite data to WebGPU and reuse mesh part selection for adjacent instances at the same detail level. The Swift WASM benchmarks cover both workloads. <a href="https://github.com/AdaEngine/Ada/blob/f7600346b6d317a4f1851d3438c101977d0535c6/specs/077-wasm-frame-performance/results.md">Benchmark results</a></li>
+              <li>Reduce redundant Liquid Glass sampling on Windows Vulkan. On macOS, pipeline synchronized window rendering and use three native drawables. Skip a redundant copy for eligible native-resolution 2D cameras. <a href="https://github.com/AdaEngine/Ada/commit/a381db4c9fea8bb622d734b8f8064b6217f5c279">Liquid Glass</a> · <a href="https://github.com/AdaEngine/Ada/pull/336">macOS windows</a> · <a href="https://github.com/AdaEngine/Ada/pull/329">2D cameras</a></li>
               <li>Core3D updates camera and object transforms together and preserves Vulkan motion history when presentation slots are busy. <a href="https://github.com/AdaEngine/Ada/commit/52dc2431ac91212fd5737d5058be50496543680a" aria-label="View commit 52dc2431a">52dc243</a></li>
               <li>The updated SAGA package supports opt-in Vulkan submission pipelining on Windows with <code>SAGA_VULKAN_PIPELINING=1</code>. <a href="https://github.com/AdaEngine/Ada/commit/903bc229ce1d2c7c2b5a1fc0fd8ceb652c027fc8" aria-label="View commit 903bc229c">903bc22</a></li>
               <li>WebGPU exports now include missing 3D particle shaders and limit pending presentations to two to prevent stale frames. <a href="https://github.com/AdaEngine/Ada/commit/1c334f42b271fb59286d29dd4e0a0f56ea2e0630" aria-label="View commit 1c334f42b">1c334f4</a></li>
@@ -303,6 +341,7 @@
           <details>
             <summary>AdaScript, audio and input</summary>
             <ul>
+              <li>Resolve AdaScript component fields once per ECS query loop, then reuse those bindings as the VM or ahead-of-time build visits each entity. <a href="https://github.com/AdaEngine/Ada/commit/5b0b5d0ef8eac33daf909df52c3d941f2396344a">Query bindings</a></li>
               <li>Connect and reconnect gamepads on Windows, Linux, Android and the web. Read buttons, sticks and triggers through AdaInput. <a href="https://github.com/AdaEngine/Ada/commit/6c3a9ea62ad4983bcc9b09a86a642e5d7cc112b7" aria-label="View commit 6c3a9ea62">6c3a9ea</a></li>
               <li>Define native AdaUI views with structs, builders and bindings. Desktop Preview supports static and interactive sessions, refresh, reset and a detached window. <a href="https://github.com/AdaEngine/Ada/commit/cf8683c9ce329028280b0a62fc6253128c148a68" aria-label="View commit cf8683c9c">cf8683c</a></li>
               <li>Inspect declarations and check AdaScript drafts before saving. Choose Auto, Whole project or Off for compiler contracts. Reports distinguish unverified conditions from errors. <a href="https://github.com/AdaEngine/Ada/commit/d7583c36510ffc0aca6d676f132a40d641c0194d" aria-label="View commit d7583c365">d7583c3</a> <a href="https://github.com/AdaEngine/Ada/commit/f902c17b81d01a41c244c318dc90c8f19d10d00a" aria-label="View commit f902c17b8">f902c17</a></li>
@@ -314,6 +353,7 @@
           <details>
             <summary>Playground, collaboration and Ada AI</summary>
             <ul>
+              <li>Verify observable gameplay rules such as pickups, victory and restart against the tested project revision. Playground and Studio now share a way to compare recorded results. <a href="https://github.com/AdaEngine/Ada/pull/335">Gameplay verification</a></li>
               <li>Ada AI keeps relevant instructions and references in long chats, removes duplicate source reads and checks gameplay with fresh evidence. <a href="https://github.com/AdaEngine/Ada/commit/29a83cfb95660fbefee68a4143fb4b58c6dabcf3" aria-label="View commit 29a83cfb9">29a83cf</a></li>
               <li>The startup screen shows WebAssembly loading progress while the editor opens. Play and Stop reuse the running player and keep the last frame visible during updates. <a href="https://github.com/AdaEngine/Ada/commit/66f072051854e217e804ee6549d03ab2530a8583" aria-label="View commit 66f072051">66f0720</a></li>
               <li>Build a 3D adventure with Store assets, replace individual models and export a portable project with its credits. Ada3D research moved out of the engine. <a href="https://github.com/AdaEngine/Ada/commit/d7583c36510ffc0aca6d676f132a40d641c0194d" aria-label="View commit d7583c365">d7583c3</a> <a href="https://github.com/AdaEngine/Ada/commit/f902c17b81d01a41c244c318dc90c8f19d10d00a" aria-label="View commit f902c17b8">f902c17</a></li>
@@ -329,6 +369,7 @@
           <details>
             <summary>Platforms, tools and documentation</summary>
             <ul>
+              <li>Keep the Android viewport in sync with rotation. Fix Linux gamepad builds and speed up contributor review checks. <a href="https://github.com/AdaEngine/Ada/commit/1c4c9b24e13caa1b90017bfaa40372dc06c9d199">Android rotation</a> · <a href="https://github.com/AdaEngine/Ada/commit/d03b1e7bf6a3b3892461bf85a8250bd79155015c">Linux gamepads</a> · <a href="https://github.com/AdaEngine/Ada/commit/351e1f61e5c15d722b3a12cf2ae00a1f7346b03d">Review checks</a></li>
               <li>Configure OpenXR in Studio for Android and Windows. The experimental WebXR Room sample shares the same scene, tracked input and stereo Spatial AdaUI controls. <a href="https://github.com/AdaEngine/Ada/commit/51667dd07450ac7ad96aecf2384bf15b728c617e" aria-label="View commit 51667dd07">51667dd</a></li>
               <li>Mado handles standalone window and input events on Windows, Linux, Android and the web. Fixed window wake-ups and Linux playtest memory reporting. <a href="https://github.com/AdaEngine/Ada/commit/5058610ed9ae3e103db2c87273638a81ab728ea9" aria-label="View commit 5058610ed">5058610</a></li>
               <li>Window Play runs in a separate process on Windows and macOS, isolating the editor from game failures. <a href="https://github.com/AdaEngine/Ada/commit/cfdaa780b78e7de749d081cd9b342afa45e07f3b" aria-label="View commit cfdaa780b">cfdaa78</a> <a href="https://github.com/AdaEngine/Ada/commit/d25a95a246274f8ba6e2c8d0ab8fdcf8d137694a" aria-label="View commit d25a95a24">d25a95a</a></li>
@@ -344,7 +385,7 @@
             </ul>
           </details>
         </div>
-        <a class="compare" href="https://github.com/AdaEngine/Ada/compare/v1.1.0...e6e005d38b87128e8176325e1c19e6803bbef4f7">Compare source revisions ↗</a>
+        <a class="compare" href="https://github.com/AdaEngine/Ada/compare/v1.1.0...5cf15077baff02cd69a66968dd1246b386dd59d1">Compare source revisions ↗</a>
         <p class="credit">The snow globe and fireworks use <a href="vendor/three.LICENSE.txt">Three.js</a>. The pixelation demo uses the <a href="https://godotengine.org/press/">Godot Engine icon</a> by Andrea Calabrò, © 2017, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The browser applies the color and pixel effects.</p>
       </section>
     </div>
