@@ -582,7 +582,8 @@ function renderDemoPlayer(demo: DemoEntry): string {
   }
 
   const { browser } = demo
-  const src = assetFor(demo.embed) + (browser ? `?lang=${getLocale()}` : '')
+  const querySeparator = demo.embed.includes('?') ? '&' : '?'
+  const src = assetFor(demo.embed) + (browser ? `${querySeparator}lang=${getLocale()}` : '')
   const permissions = browser
     ? 'autoplay; fullscreen'
     : 'fullscreen; gamepad; keyboard-map; clipboard-read; clipboard-write; webgpu' + (demo.product === 'WebXRRoom' ? '; xr-spatial-tracking' : '')

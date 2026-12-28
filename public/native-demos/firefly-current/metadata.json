@@ -1,0 +1,36 @@
+{
+  "product": "WASMShowcase",
+  "slug": "firefly-current",
+  "title": "Firefly Current",
+  "tag": "Benchmarks",
+  "tagTitle": "Benchmarks",
+  "description": "Guide a swarm of up to 50,000 sprites and watch the live WebGPU frame counter.",
+  "sourcePath": "Benchmarks/WASM/Sources/Fireflies.swift",
+  "sourceRepository": "AdaEngine/Ada",
+  "sourceRef": "f7600346b6d317a4f1851d3438c101977d0535c6",
+  "source": "native-demos/firefly-current/play/Fireflies.swift",
+  "embed": "native-demos/firefly-current/play/embed.html?scene=fireflies&v=cb74297b",
+  "browser": {
+    "description": "Guide a swarm of up to 50,000 sprites and watch the live WebGPU frame counter.",
+    "requirements": "Use a browser with hardware WebGPU. Click the demo to focus the keyboard controls.",
+    "controls": [
+      {
+        "key": "Pointer",
+        "action": "Guide the swarm or orbit the scene"
+      },
+      {
+        "key": "Click",
+        "action": "Send a wave through the scene"
+      },
+      {
+        "key": "1 / 2",
+        "action": "Switch benchmarks"
+      },
+      {
+        "key": "S / R / H",
+        "action": "Change load, reset, or toggle the metrics"
+      }
+    ]
+  },
+  "hasBuild": true
+}

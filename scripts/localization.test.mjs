@@ -312,6 +312,25 @@ test('the localized WebXR room grants headset access and links to the published 
   assert.match(doc.querySelector('a[href*="github.com/AdaEngine/AdaExamples/blob/"]').href, /\/WebXRRoom\/OpenXRRoom\.swift$/)
 }))
 
+test('both WebGPU benchmarks appear in Demos and open the correct workload and language', async () => {
+  const benchmarks = [['firefly-current', 'fireflies'], ['orbital-foundry', 'foundry']]
+  for (const [prefix, lang] of [['', 'en'], ['/ru', 'ru']]) {
+    await page(prefix + '/demos', doc => {
+      for (const [slug] of benchmarks) assert.ok(doc.querySelector(`.demo-card[href="${prefix}/demos/${slug}"]`))
+    })
+    for (const [slug, scene] of benchmarks) {
+      await page(`${prefix}/demos/${slug}`, doc => {
+        const player = doc.querySelector('.demo-player iframe')
+        assert.ok(player)
+        const url = new URL(player.src)
+        assert.equal(url.searchParams.get('scene'), scene)
+        assert.equal(url.searchParams.get('lang'), lang)
+        assert.ok(statSync('public' + url.pathname).size > 0)
+      })
+    }
+  }
+})
+
 test('original articles are marked as English inside the Russian site', () => page('/ru/articles/introducing-adaengine-1-0-0', doc => {
   assert.equal(doc.querySelector('.article-content').lang, 'en')
   assert.match(doc.querySelector('.article-language-note').textContent, /на английском языке/)

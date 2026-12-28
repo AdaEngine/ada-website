@@ -210,6 +210,16 @@
           <p>Each pair compares the same task before and after its optimization. Shorter bars mean less time. Each task has its own scale.</p>
           <div class="metrics">
             <div class="metric">
+              <h4>AdaScript movement query · VM</h4>
+              <div>Before <i></i><span>143.43 ms</span></div>
+              <div>After <i style="width:2.19%"></i><span>3.14 ms</span></div>
+            </div>
+            <div class="metric">
+              <h4>AdaScript movement query · native AOT</h4>
+              <div>Before <i></i><span>44.72 ms</span></div>
+              <div>After <i style="width:7.36%"></i><span>3.29 ms</span></div>
+            </div>
+            <div class="metric">
               <h4>AdaUI environment comparison · p95</h4>
               <div>Before <i></i><span>7.65 ms</span></div>
               <div>After <i style="width:13.33%"></i><span>1.02 ms</span></div>
@@ -234,15 +244,18 @@
             <p><strong>Windows · Ryzen 9 7900X</strong><br>The AdaUI test compares 674 nodes across six pairs of runs. Timeline and cold preview figures come from single runs on intermediate Release builds. P95 is the 95th percentile. <a href="https://github.com/AdaEngine/Ada/blob/e6e005d38b87128e8176325e1c19e6803bbef4f7/specs/073-adaui-studio-performance/results.md">Studio measurements ↗</a></p>
             <p><strong>macOS · M3 Pro</strong><br>Median GPU time for the main 3D command in a paired player run at 2048 × 1400, before and after the Metal shader change. MetalFX was off. <a href="https://github.com/AdaEngine/Ada/pull/299">Metal measurements ↗</a></p>
           </div>
+          <p class="credit"><strong>AdaScript · Apple M3 Pro</strong><br>The same movement system updated 10,000 entities in each paired run. AdaScript now binds component fields once per query instead of looking them up for every entity. VM runs the script in the virtual machine. Native AOT compiles it ahead of time. These timings cover one scheduler update and exclude setup and rendering. <a href="https://github.com/AdaEngine/Ada/blob/5b0b5d0ef8eac33daf909df52c3d941f2396344a/.specify/bugs/adascript-query-slots/test.md#final-benchmark-results-before-rebasing">AdaScript benchmark ↗</a></p>
         </div>
         <div class="paired" id="webgpu-performance">
           <div>
             <h3>50,000 sprites at 92.86 FPS</h3>
             <p>In Firefly Current, the median rose from 75.78 to 92.86 FPS. WebGPU now uploads a smaller record for each sprite in an ordered batch while keeping transparent sprites in draw order.</p>
+            <div class="links"><a href="../../demos/firefly-current/">Run Firefly Current</a></div>
           </div>
           <div>
             <h3>4,096 mesh instances at 92.84 FPS</h3>
             <p>In a separate Orbital Foundry comparison, the median rose from 71.96 to 92.84 FPS. Visible copies of the same mesh can reuse part and material choices while retaining their own transforms.</p>
+            <div class="links"><a href="../../demos/orbital-foundry/">Run Orbital Foundry</a></div>
           </div>
         </div>
         <p class="credit">Both workloads used hardware WebGPU in Chrome on Windows at 1920 × 1080 with a Ryzen 9 7900X and an RTX 4070. FPS counts completed copies into the game canvas. <a href="https://github.com/AdaEngine/Ada/blob/f7600346b6d317a4f1851d3438c101977d0535c6/specs/077-wasm-frame-performance/results.md">Read both benchmark reports ↗</a></p>
