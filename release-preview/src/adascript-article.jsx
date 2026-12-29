@@ -2,8 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { CodeExample, counter } from './adascript-code.jsx';
 import { adaScriptGuide } from './content.js';
-import { isLocalDraft, mediaPath, releaseBase } from './site-paths.js';
+import { releaseBase } from './site-paths.js';
 import './style.css';
+import { releaseArticleHref } from './article-header.js';
 
 const source = 'https://github.com/AdaEngine/Ada/blob/2c8b930e/';
 const scriptingDocs = source + 'Sources/AdaScripting/AdaScripting.docc/';
@@ -27,15 +28,9 @@ class ComboScore {
 
 function AdaScriptArticle() {
   return <>
-    <header className="top">
-      <div className="top-wrap">
-        <a className="brand" href="/"><img width="28" height="22" src={mediaPath('ada.svg')} alt="" /> AdaEngine</a>
-        {isLocalDraft && <span className="draft">Local release draft</span>}
-      </div>
-    </header>
     <main className="page-width">
       <article className="release-article">
-        <a className="article-back" href={releaseBase + '#adascript'}>← AdaEngine 1.1.0</a>
+        <a className="article-back" href={releaseArticleHref(releaseBase + '#adascript')}>← AdaEngine 1.1.0</a>
         <h1>What’s new in AdaScript</h1>
         <p className="article-intro">Test your gameplay systems in isolation, connect AdaUI controls to script handlers, and let AdaScript implement contracts that Swift code can call.</p>
         <nav className="jump" aria-label="In this article">

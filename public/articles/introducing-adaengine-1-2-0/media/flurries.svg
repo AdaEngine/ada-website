@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" fill="#d2e7ff">
+  <radialGradient id="soft">
+    <stop stop-color="#f8fcff" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#b2d8ff" stop-opacity="0"/>
+  </radialGradient>
+  <g fill="url(#soft)">
+    <circle cx="142" cy="106" r="3.7"/>
+    <circle cx="465" cy="276" r="3.1"/>
+    <circle cx="89" cy="404" r="2.8"/>
+    <circle cx="309" cy="488" r="4"/>
+  </g>
+  <g opacity=".8">
+    <circle cx="87" cy="18" r="1.2"/>
+    <circle cx="348" cy="71" r="1.4"/>
+    <circle cx="233" cy="184" r="1"/>
+    <circle cx="513" cy="110" r="1"/>
+    <circle cx="54" cy="255" r="1.35"/>
+    <circle cx="280" cy="311" r="1.5"/>
+    <circle cx="379" cy="388" r="1.2"/>
+    <circle cx="167" cy="462" r="1.25"/>
+    <circle cx="474" cy="494" r="1"/>
+  </g>
+  <g opacity=".5">
+    <circle cx="28" cy="102" r=".8"/>
+    <circle cx="202" cy="41" r="1"/>
+    <circle cx="262" cy="114" r=".8"/>
+    <circle cx="396" cy="93" r="1.1"/>
+    <circle cx="450" cy="34" r=".8"/>
+    <circle cx="97" cy="163" r=".9"/>
+    <circle cx="365" cy="177" r=".85"/>
+    <circle cx="427" cy="192" r="1.1"/>
+    <circle cx="151" cy="237" r="1"/>
+    <circle cx="229" cy="224" r=".85"/>
+    <circle cx="340" cy="266" r=".95"/>
+    <circle cx="16" cy="322" r=".9"/>
+    <circle cx="129" cy="335" r="1.1"/>
+    <circle cx="186" cy="318" r=".75"/>
+    <circle cx="405" cy="339" r="1"/>
+    <circle cx="496" cy="389" r="1.2"/>
+    <circle cx="243" cy="409" r="1.1"/>
+    <circle cx="306" cy="421" r=".8"/>
+    <circle cx="26" cy="472" r="1.1"/>
+    <circle cx="147" cy="508" r=".8"/>
+    <circle cx="384" cy="461" r=".9"/>
+  </g>
+</svg>

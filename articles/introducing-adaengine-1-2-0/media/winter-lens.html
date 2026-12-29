@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Winter Lens · AdaEngine</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#05162e;color:white;font:16px/1.45 system-ui,sans-serif}
+    main,canvas,img{position:absolute;inset:0;width:100%;height:100%}
+    img{object-fit:contain}
+    canvas{touch-action:pan-y}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    nav{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+    nav:not([hidden]){display:flex;gap:8px}
+    button{cursor:pointer;min-width:48px;min-height:48px;padding:0 12px;color:#fff;background:linear-gradient(145deg,#19385ed9,#0a203cc9);
+      border:1px solid #e1faff82;border-radius:50%;box-shadow:inset 0 1px 2px #fff5,0 3px 12px #020d2336;backdrop-filter:blur(16px);font:inherit}
+    button:hover{border-color:white;box-shadow:inset 0 0 9px #bdefff80}
+    button:active{transform:scale(.94)}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    :focus-visible{outline:3px solid #fff;outline-offset:3px}
+    canvas:focus-visible{outline-offset:-5px}
+    svg{display:block}
+    [data-paused=true] .pause,[data-paused=false] .play{display:none}
+    #vr{border-radius:16px}
+    [role=status]{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 110px);padding:6px 12px;background:#041329;color:white;font-size:14px}
+    @media(min-width:761px){
+      .cover img{left:min(21.3vw,253px);width:calc(100% - min(42.6vw,506px))}
+      .cover [role=status]{left:50%;max-width:48%}
+    }
+  </style>
+</head>
+<body>
+  <header class="sr"><h1>Winter Lens</h1></header>
+  <main>
+    <img hidden width="1440" height="900" fetchpriority="high" src="/articles/introducing-adaengine-1-2-0/media/winter.jpg" alt="A VR robot beside a Christmas tree with a red AdaEngine ornament inside a snow globe.">
+    <canvas tabindex="0" aria-label="Snow globe with a VR robot and a red AdaEngine ornament on the Christmas tree" aria-describedby="hint"></canvas>
+    <div role="status">Preparing the snow globe…</div>
+    <nav hidden aria-label="Scene controls">
+      <button id="vr" hidden>Enter VR</button>
+      <button id="pause" aria-label="Pause animation">
+        <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="pause"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></g>
+          <path class="play" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/>
+        </svg>
+      </button>
+    </nav>
+  </main>
+  <footer id="hint" class="sr">Move the pointer, drag horizontally or use the arrow keys to look around. Home centers the camera.</footer>
+  <script type="module" src="../winter/scene.js"></script>
+</body>
+</html>

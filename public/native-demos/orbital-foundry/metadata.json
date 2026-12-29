@@ -1,0 +1,36 @@
+{
+  "product": "WASMShowcase",
+  "slug": "orbital-foundry",
+  "title": "Orbital Foundry",
+  "tag": "Benchmarks",
+  "tagTitle": "Benchmarks",
+  "description": "Orbit a turbine with up to 4,096 animated mesh instances and live WebGPU frame timings.",
+  "sourcePath": "Benchmarks/WASM/Sources/Foundry.swift",
+  "sourceRepository": "AdaEngine/Ada",
+  "sourceRef": "f7600346b6d317a4f1851d3438c101977d0535c6",
+  "source": "native-demos/firefly-current/play/Foundry.swift",
+  "embed": "native-demos/firefly-current/play/embed.html?scene=foundry&v=cb74297b",
+  "browser": {
+    "description": "Orbit a turbine with up to 4,096 animated mesh instances and live WebGPU frame timings.",
+    "requirements": "Use a browser with hardware WebGPU. Click the demo to focus the keyboard controls.",
+    "controls": [
+      {
+        "key": "Pointer",
+        "action": "Guide the swarm or orbit the scene"
+      },
+      {
+        "key": "Click",
+        "action": "Send a wave through the scene"
+      },
+      {
+        "key": "1 / 2",
+        "action": "Switch benchmarks"
+      },
+      {
+        "key": "S / R / H",
+        "action": "Change load, reset, or toggle the metrics"
+      }
+    ]
+  },
+  "hasBuild": true
+}

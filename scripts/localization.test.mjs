@@ -1,6 +1,6 @@
 import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { build } from 'vite'
@@ -16,12 +16,13 @@ await build({ configFile: false, publicDir: false, logLevel: 'silent', define: {
 } })
 const code = readFileSync(join(output, 'site.js'), 'utf8')
 const manifest = JSON.parse(readFileSync('public/demos/manifest.json', 'utf8'))
-async function page(path, run, { languages = ['en-US'], saved, storageBlocked = false, hostname = 'adaengine.org', services = false, signedIn = false } = {}) {
+async function page(path, run, { languages = ['en-US'], saved, storageBlocked = false, saveData = false, hostname = 'adaengine.org', services = false, signedIn = false, releaseFeed } = {}) {
   const w = new Window({ url: 'https://' + hostname + path })
   const redirects = [], navigations = []
   w.location.assign = url => { navigations.push(url) }
   w.location.replace = url => { redirects.push(url) }
   Object.defineProperty(w.navigator, 'languages', { value: languages })
+  if (saveData) Object.defineProperty(w.navigator, 'connection', { value: { saveData: true } })
   if (saved) w.localStorage.setItem(localeStorageKey, saved)
   if (storageBlocked) Object.defineProperty(w, 'localStorage', { get() { throw new Error('Storage blocked') } })
   const requests = []
@@ -41,6 +42,7 @@ async function page(path, run, { languages = ['en-US'], saved, storageBlocked = 
       if (data === undefined) throw new Error('Unexpected service endpoint: ' + path)
       return Response.json(data)
     }
+    if (releaseFeed && String(url).startsWith('https://api.github.com/repos/AdaEngine/Ada/releases?')) return Response.json(releaseFeed)
     if (String(url).endsWith('demos/manifest.json')) return Response.json(manifest)
     if (String(url).endsWith('.swift')) return new Response('let demo = 1')
     throw new Error('Offline fixture')
@@ -83,7 +85,7 @@ for (const [prefix, label, playground] of [
   ['/ru', 'Создавайте с Ada', 'https://cloud.adaengine.org/ru/games'],
 ]) {
   test(`Header and home lead to the build page at ${prefix}/build`, () => page(prefix || '/', doc => {
-    for (const selector of ['.header nav li:last-child a', '.hero-actions .header-buttons']) {
+    for (const selector of ['.header nav li:last-child a', '.hero-actions .primary']) {
       const link = doc.querySelector(selector)
       assert.equal(link.textContent.trim(), label)
       assert.equal(link.getAttribute('href'), prefix + '/build')
@@ -160,12 +162,154 @@ test('English fallback does not redirect visitors with unsupported languages', (
   assert.deepEqual(redirects, [])
 }, { languages: ['ja-JP'] }))
 
-test('Russian home and feature details use the same catalog', () => page('/ru', (doc, w) => {
-  assert.match(doc.querySelector('h1').textContent, /Ваши идеи/)
-  doc.querySelector('[data-feature-index]').dispatchEvent(new w.MouseEvent('click', { bubbles: true }))
-  assert.equal(doc.querySelector('.feature-modal').hidden, false)
-  assert.match(doc.querySelector('#feature-modal-description').textContent, /AdaScript использует/)
-  assert.match(doc.querySelector('[data-modal-close]')?.getAttribute('aria-label') ?? doc.querySelector('.feature-modal-close').getAttribute('aria-label'), /Закрыть/)
+test('home uses the site navigation and keeps its only language picker in the footer', async () => {
+  for (const prefix of ['', '/ru']) {
+    await page(prefix || '/', doc => {
+      assert.equal(doc.querySelectorAll('[data-site-language]').length, 1)
+      assert.equal(doc.querySelector('footer [data-site-language]').value, prefix ? 'ru' : 'en')
+      assert.equal(doc.querySelector('.header #language-link, .header [data-site-language], .header #motion'), null)
+      for (const path of ['studio', 'pricing', 'blog', 'demos', 'learn', 'community', 'donate']) {
+        assert.ok(doc.querySelector(`.header nav a[href="${prefix}/${path}"]`), path)
+      }
+      assert.equal(doc.querySelector('.editor-note a').getAttribute('href'), prefix + '/download')
+      assert.deepEqual([...doc.querySelectorAll('main > section')].map(s => s.id), ['top', 'news', 'games', 'engines', 'features'])
+      assert.match(doc.querySelector('h1').textContent, prefix ? /ИИ-агентами/ : /AI agents/)
+      assert.match(doc.querySelector('.hero p').textContent, /Swift/)
+      assert.equal(doc.querySelector('.more-news').getAttribute('href'), prefix + '/blog')
+      assert.equal(doc.querySelectorAll('.news-item').length, 3)
+      for (const date of doc.querySelectorAll('.news-item time')) assert.match(date.dateTime, /^\d{4}-\d{2}-\d{2}$/)
+      const ids = [...doc.querySelectorAll('[id]')].map(el => el.id)
+      assert.equal(new Set(ids).size, ids.length)
+      for (const img of doc.querySelectorAll('main img[src], main video[src]')) {
+        const path = img.getAttribute('src')
+        assert.ok(statSync('public' + path).size > 0, path)
+      }
+    })
+  }
+})
+
+test('links from the home and news pages open the English 1.2 preview and its two scenes', async () => {
+  const route = '/articles/introducing-adaengine-1-2-0/'
+  const source = readFileSync('.' + route + 'index.html', 'utf8')
+  assert.doesNotMatch(source, /Local release draft|noindex|localhost|127\.0\.0\.1/)
+  for (const prefix of ['', '/ru']) {
+    await page(prefix || '/', doc => {
+      for (const [selector, hash] of [['.lead-story', ''], ['.to-robots', '#spatial-adaui'], ['.to-storm', '#movie-maker'], ['.release-link', '#movie-maker']]) {
+        const link = doc.querySelector(selector)
+        assert.equal(link.getAttribute('href'), route + hash)
+        assert.equal(link.hreflang, 'en')
+        if (hash) assert.ok(source.includes(`id="${hash.slice(1)}"`))
+      }
+    })
+    await page(prefix + '/blog', doc => assert.equal(doc.querySelector('.blog-entry-card').getAttribute('href'), route))
+  }
+})
+
+test('the 1.2 download route never substitutes installers from another release', async () => {
+  const release = version => ({
+    tag_name: 'v' + version,
+    html_url: 'https://github.com/AdaEngine/Ada/releases/tag/v' + version,
+    assets: [{
+      name: `AdaStudio-${version}-windows-x64.exe`,
+      browser_download_url: `https://github.com/AdaEngine/Ada/releases/download/v${version}/AdaStudio-${version}-windows-x64.exe`,
+    }],
+  })
+  await page('/ru/download?version=1.2.0', doc => {
+    assert.match(doc.querySelector('h1').textContent, /Скачать Ada Studio 1\.2\.0/)
+    assert.match(doc.querySelector('[data-version-download-status]').textContent, /пока недоступны/)
+    assert.equal(doc.querySelector('[data-download-cards] a'), null)
+  }, { releaseFeed: [release('1.3.0'), release('1.1.0')] })
+  await page('/download?version=1.2.0', doc => {
+    const installers = doc.querySelectorAll('[data-download-cards] a[href*="/releases/download/"]')
+    assert.equal(installers.length, 1)
+    assert.match(installers[0].href, /\/v1\.2\.0\//)
+  }, { releaseFeed: [release('1.3.0'), release('1.2.0'), release('1.1.0')] })
+})
+
+test('the 1.2 preview ships its linked media, cover and chapter anchors', async () => {
+  const route = '/articles/introducing-adaengine-1-2-0/'
+  const w = new Window({ url: 'https://adaengine.org' + route })
+  try {
+    for (const entry of ['index.html', 'media/winter-lens.html']) {
+      const base = new URL(entry, w.location.href)
+      const source = readFileSync('.' + base.pathname, 'utf8')
+      const doc = new w.DOMParser().parseFromString(source, 'text/html')
+      for (const el of doc.querySelectorAll('[href], [src], [poster]')) {
+        for (const attr of ['href', 'src', 'poster']) {
+          const value = el.getAttribute(attr)
+          if (!value) continue
+          const url = new URL(value, base)
+          if (value.startsWith('#')) assert.ok(doc.getElementById(value.slice(1)), value)
+          if (url.origin !== base.origin || url.pathname.endsWith('/')) continue
+          const path = /\.(js|css|html)$/.test(url.pathname) ? '.' + url.pathname : 'public' + url.pathname
+          assert.ok(statSync(path).size > 0, path)
+        }
+      }
+    }
+  } finally { await w.happyDOM.close() }
+})
+
+test('the mobile menu closes on Escape or when focus leaves the header', () => page('/', (doc, w) => {
+  const button = doc.querySelector('.burger-container')
+  const link = doc.querySelector('.header .navigation-item-link')
+  button.click()
+  assert.equal(button.getAttribute('aria-expanded'), 'true')
+  link.focus()
+  link.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+  assert.equal(button.getAttribute('aria-expanded'), 'false')
+  assert.equal(doc.activeElement, button)
+  button.click()
+  link.focus()
+  doc.querySelector('.hero-actions .primary').focus()
+  assert.equal(button.getAttribute('aria-expanded'), 'false')
+  assert.ok(!doc.body.classList.contains('menu-opened'))
+}))
+
+test('data saving keeps the poster, editor, and all feature panels accessible without autoplay', () => page('/', doc => {
+  assert.equal(doc.documentElement.dataset.motion, 'off')
+  assert.equal(doc.querySelector('#crossing').hasAttribute('src'), false)
+  assert.ok(!doc.querySelector('.editor').inert)
+  for (const tab of doc.querySelectorAll('.topics [role=tab]')) {
+    tab.click()
+    const panel = doc.getElementById(tab.getAttribute('aria-controls'))
+    assert.equal(panel.hidden, false)
+    const video = panel.querySelector('video')
+    if (video) {
+      assert.ok(video.controls && video.paused)
+      assert.ok(video.getAttribute('poster'))
+    }
+  }
+}, { saveData: true }))
+
+test('showcases update the active game and the localized media dialog', () => page('/ru', doc => {
+  assert.equal(doc.querySelector('#game-title').textContent, 'Medival God')
+  doc.querySelector('#next').click()
+  assert.equal(doc.querySelector('#game-title').textContent, 'Zerg Rush')
+  assert.equal(doc.querySelector('#play-zerg').getAttribute('href'), '/ru/demos/zerg-rush')
+  doc.querySelector('#prev').click()
+  assert.equal(doc.querySelector('#play-zerg').hidden, true)
+  doc.querySelector('#inspect').click()
+  assert.ok(doc.querySelector('#viewer').open)
+  assert.match(doc.querySelector('#media-title').textContent, /Storm Pass/)
+  assert.match(doc.querySelector('#dismiss').getAttribute('aria-label'), /Закрыть/)
+  doc.querySelector('#dismiss').click()
+  assert.equal(doc.querySelector('#viewer').open, false)
+}))
+
+test('localized feature tabs support the keyboard, light slider and tilemap switch', () => page('/ru', (doc, w) => {
+  const slider = doc.querySelector('#compare')
+  slider.value = '72'
+  slider.dispatchEvent(new w.Event('input'))
+  assert.match(slider.getAttribute('aria-valuetext'), /72%.*13.*28%.*14/)
+  doc.querySelector('#light-tab').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'End', bubbles: true }))
+  assert.equal(doc.querySelector('#script-tab').getAttribute('aria-selected'), 'true')
+  assert.equal(doc.querySelector('#script-panel').hidden, false)
+  assert.match(doc.querySelector('#script-panel p').textContent, /AdaScript/)
+  doc.querySelector('#map-tab').click()
+  assert.equal(doc.querySelector('#script-panel').hidden, true)
+  doc.querySelector('.map-switch').click()
+  assert.equal(doc.querySelector('#tile-editor').getAttribute('aria-hidden'), 'true')
+  assert.equal(doc.querySelector('#tile-game').getAttribute('aria-hidden'), 'false')
 }))
 
 for (const [route, heading] of [['studio', 'Ваша следующая игра.'], ['learn', 'Изучайте Ada'], ['community', 'Присоединяйтесь к сообществу'], ['donate', 'Поддержите Ada'], ['blog', 'Новости движка'], ['demos', 'Демо Ada']]) {
@@ -189,6 +333,25 @@ test('the localized WebXR room grants headset access and links to the published 
   assert.match(player.getAttribute('allow'), /xr-spatial-tracking/)
   assert.match(doc.querySelector('a[href*="github.com/AdaEngine/AdaExamples/blob/"]').href, /\/WebXRRoom\/OpenXRRoom\.swift$/)
 }))
+
+test('both WebGPU benchmarks appear in Demos and open the correct workload and language', async () => {
+  const benchmarks = [['firefly-current', 'fireflies'], ['orbital-foundry', 'foundry']]
+  for (const [prefix, lang] of [['', 'en'], ['/ru', 'ru']]) {
+    await page(prefix + '/demos', doc => {
+      for (const [slug] of benchmarks) assert.ok(doc.querySelector(`.demo-card[href="${prefix}/demos/${slug}"]`))
+    })
+    for (const [slug, scene] of benchmarks) {
+      await page(`${prefix}/demos/${slug}`, doc => {
+        const player = doc.querySelector('.demo-player iframe')
+        assert.ok(player)
+        const url = new URL(player.src)
+        assert.equal(url.searchParams.get('scene'), scene)
+        assert.equal(url.searchParams.get('lang'), lang)
+        assert.ok(statSync('public' + url.pathname).size > 0)
+      })
+    }
+  }
+})
 
 test('original articles are marked as English inside the Russian site', () => page('/ru/articles/introducing-adaengine-1-0-0', doc => {
   assert.equal(doc.querySelector('.article-content').lang, 'en')

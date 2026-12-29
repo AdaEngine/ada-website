@@ -60,29 +60,40 @@ export function assetLabel(asset: ReleaseAsset): string {
   return 'Download'
 }
 
-export function selectDownloadCatalog(data: unknown): DownloadCatalog {
+export function selectDownloadCatalog(data: unknown): DownloadCatalog
+export function selectDownloadCatalog(data: unknown, version: string): DownloadCatalog | undefined
+export function selectDownloadCatalog(data: unknown, version?: string): DownloadCatalog | undefined {
   const releases = Array.isArray(data)
     ? data.map(parseRelease).filter((release): release is DownloadRelease => release !== undefined)
     : []
   const platforms = ['macos', 'windows', 'linux'] as const
-  const candidates = [...releases, fallbackRelease]
+  const candidates = version === undefined
+    ? [...releases, fallbackRelease]
+    : releases.filter(release => release.version === version)
   const hasInstaller = (release: DownloadRelease, platform: DesktopPlatform) => assetsFor(platform, release).length > 0
+  const latest = candidates.find(release => platforms.some(platform => hasInstaller(release, platform)))
+  if (!latest) return undefined
   return {
-    latest: candidates.find(release => platforms.some(platform => hasInstaller(release, platform))) ?? fallbackRelease,
+    latest,
     platforms: Object.fromEntries(platforms.map(platform => [platform, candidates.find(release => hasInstaller(release, platform))])),
   }
 }
 
 export const fallbackDownloadCatalog = selectDownloadCatalog(undefined)
 
-export async function loadDownloadCatalog(): Promise<DownloadCatalog> {
+async function fetchReleases(): Promise<unknown> {
   try {
     const response = await fetch('https://api.github.com/repos/AdaEngine/Ada/releases?per_page=20', {
       headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(5000),
     })
-    if (!response.ok) return fallbackDownloadCatalog
-    const data: unknown = await response.json()
-    return selectDownloadCatalog(data)
-  } catch { /* The checked-in release stays available when offline or rate limited. */ }
-  return fallbackDownloadCatalog
+    if (response.ok) return await response.json()
+  } catch { /* Use locally available information if GitHub is unreachable. */ }
+}
+
+export async function loadDownloadCatalog(): Promise<DownloadCatalog> {
+  return selectDownloadCatalog(await fetchReleases())
+}
+
+export async function loadVersionDownloadCatalog(version: string): Promise<DownloadCatalog | undefined> {
+  return selectDownloadCatalog(await fetchReleases(), version)
 }

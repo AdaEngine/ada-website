@@ -55,16 +55,17 @@ function writeIfChanged(path, content) {
   writeFileSync(absolutePath, content)
 }
 
-// Browser exports can replace public/demos. Keep native releases outside that
-// directory and merge them before generating both language routes and the index.
+// Browser exports can replace public/demos. Merge separately packaged demos
+// before generating both language routes and the index.
 const manifestPath = 'public/demos/manifest.json'
 const manifest = JSON.parse(readFileSync(join(root, manifestPath), 'utf8'))
-const browserDemos = manifest.demos.filter(demo => !demo.download)
-const nativeDemos = readdirSync(join(root, 'public/native-demos'), { withFileTypes: true })
+const packagedDemos = readdirSync(join(root, 'public/native-demos'), { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(entry => JSON.parse(readFileSync(join(root, 'public/native-demos', entry.name, 'metadata.json'), 'utf8')))
   .sort((a, b) => a.slug.localeCompare(b.slug))
-manifest.demos = [...browserDemos, ...nativeDemos]
+const packagedSlugs = new Set(packagedDemos.map(demo => demo.slug))
+const browserDemos = manifest.demos.filter(demo => !demo.download && !packagedSlugs.has(demo.slug))
+manifest.demos = [...browserDemos, ...packagedDemos]
 if (new Set(manifest.demos.map(demo => demo.slug)).size !== manifest.demos.length) {
   throw new Error('Demo slugs must be unique')
 }
