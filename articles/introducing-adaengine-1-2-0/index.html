@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Preview AdaEngine 1.2.0 with Ada Studio Mobile, gameplay checks in Ada AI, faster WebGPU rendering, immersive VR and the Storm Pass timeline.">
+  <meta name="description" content="Preview AdaEngine 1.2.0 with the Studio Audio Mixer, mobile scene editing, gameplay checks in Ada AI, faster WebGPU rendering and immersive VR.">
   <link rel="canonical" href="https://adaengine.org/articles/introducing-adaengine-1-2-0/">
   <meta property="og:url" content="https://adaengine.org/articles/introducing-adaengine-1-2-0/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="AdaEngine 1.2.0 · New Year edition">
-  <meta property="og:description" content="Edit a scene on your phone, test your game with Ada AI and see how Storm Pass was filmed in Ada Studio.">
+  <meta property="og:description" content="Mix game audio in Ada Studio, edit scenes on your phone and test gameplay with Ada AI.">
   <meta property="og:image" content="https://adaengine.org/articles/introducing-adaengine-1-2-0/media/winter.jpg">
   <title>AdaEngine 1.2.0 · New Year edition</title>
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
@@ -27,7 +27,7 @@
         <div class="intro">
           <p class="label">AdaEngine + Ada Studio <span>New Year edition</span></p>
           <h1 id="title">AdaEngine <span>1.2.0</span></h1>
-          <p class="lead">Edit scenes on your phone, test gameplay with Ada AI and build for OpenXR, WebXR and visionOS.</p>
+          <p class="lead">Mix game audio in Ada Studio, edit scenes on your phone and test gameplay with Ada AI. Build for OpenXR, WebXR and visionOS.</p>
           <div class="actions">
             <a class="primary download-cta" href="../../download/?version=1.2.0">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -44,7 +44,7 @@
         width="1440" height="574" allow="xr-spatial-tracking"></iframe>
     </section>
     <nav class="wrap release-sections" aria-label="Release sections">
-      <a href="#highlights">VR &amp; spatial UI</a><a href="#studio">Studio</a><a href="#studio-mobile">Mobile</a><a href="#performance">Performance</a>
+      <a href="#highlights">VR &amp; spatial UI</a><a href="#studio">Studio</a><a href="#audio-mixer">Audio Mixer</a><a href="#studio-mobile">Mobile</a><a href="#performance">Performance</a>
       <a href="#playground">Playground &amp; AI</a><a href="#engine">Platforms</a><a href="#changelog">Changelog</a>
       <button id="weather" type="button" aria-pressed="false" hidden>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
@@ -103,6 +103,18 @@
       </section>
       <section id="studio">
         <h2>Ada Studio</h2>
+        <article class="feature" id="audio-mixer">
+          <a class="zoom" href="media/studio-tools-mixer.png" data-caption="Ada Studio Tools dock · Audio Mixer design reference">
+            <img width="1280" height="874" loading="lazy" decoding="async" src="/articles/introducing-adaengine-1-2-0/media/studio-tools-mixer.png" alt="Audio Mixer design showing Master, Music, SFX and UI faders. The Footsteps source is routed to SFX.">
+          </a>
+          <div class="copy">
+            <p class="label">Desktop Studio · Mixer design reference</p>
+            <h3>Mix audio while you play</h3>
+            <p>Open <strong>Tools → Audio Mixer</strong> and route your soundtrack, footsteps and menu sounds to Music, SFX and UI. Balance them during Play with bus faders and live stereo meters. Use mute to silence a bus or solo to audition it on its own.</p>
+            <p>Save an <strong>Underwater</strong> snapshot with a low-pass filter on SFX and blend into it as the player dives. Menu sounds still play clearly on their own bus. Add a little pitch variation so repeated footsteps sound different.</p>
+            <div class="links"><a href="https://github.com/AdaEngine/Ada/blob/89029e5047a90942caa1a021015bd16861923657/Sources/AdaEngine/AdaEngine.docc/Articles/Studio/StudioAudioMixer.md">Audio Mixer guide</a></div>
+          </div>
+        </article>
         <article class="feature reverse" id="movie-maker" data-studio="../../showcases/home/studio.png">
           <video width="1152" height="648" src="/articles/introducing-adaengine-1-2-0/media/storm-pass.mp4" controls playsinline muted preload="none" poster="/articles/introducing-adaengine-1-2-0/media/storm-pass.jpg" aria-label="Storm Pass, a silent 16-second cut following a rover through a flooded valley"></video>
           <div class="copy">
@@ -120,7 +132,7 @@
           <div class="copy">
             <p class="label">Ada Studio Mobile · Landscape design reference</p>
             <h3>Edit a scene on your phone</h3>
-            <p>Open an AdaScript project on iPhone or Android and go straight to its entry scene. Pick an object, change its position in the Inspector, and test the saved scene with Play. Pause, resume or restart the game from the preview.</p>
+            <p>Open an AdaScript project on iPhone or Android and go straight to its entry scene. Switch the viewport between 2D and 3D beside Play, edit an object in the Inspector, then test the saved scene. Pause, resume or restart the game from the preview.</p>
             <p>Turn the phone sideways to keep the scene beside its properties. On iPhone Duo, the expanded layout can pair the viewport, files or game with Ada AI. Folding or rotating preserves your selection and unsent prompt.</p>
             <div class="links"><a href="https://docs.adaengine.org/branches/main/adaengine/studiomobileworkspace/">Mobile Studio guide</a></div>
           </div>
@@ -136,6 +148,18 @@
             <div class="links"><a href="https://github.com/AdaEngine/Ada/pull/334">Launcher changes</a><a href="https://github.com/AdaEngine/Ada/pull/331">Inspector cards</a></div>
           </div>
         </article>
+        <div class="paired">
+          <div>
+            <h3>Choose where Play runs</h3>
+            <p>Open <strong>Run Destination</strong> beside Play. Studio shows the options for this editor, including local previews on mobile and in the browser. With the Android tools set up on Windows, pick a connected phone or emulator and run the selected build target there.</p>
+            <div class="links"><a href="https://github.com/AdaEngine/Ada/pull/346">Run Destination changes</a></div>
+          </div>
+          <div>
+            <h3>Inspect AdaScript dependencies</h3>
+            <p>Expand <strong>Dependencies</strong> in the desktop Files panel to browse every locked library, including indirect dependencies. Open its source read-only or jump to Project Dependencies to recover missing files.</p>
+            <div class="links"><a class="zoom" href="media/studio-dependencies.png" data-caption="Locked AdaScript libraries in the desktop Files panel">View the Files panel</a><a href="https://github.com/AdaEngine/Ada/pull/347">Dependency browser changes</a></div>
+          </div>
+        </div>
         <div class="tiles">
           <article id="shaders">
             <div class="shader-demo" style="--split: 48%">
@@ -327,11 +351,15 @@
 
       <section id="changelog">
         <h2>Full changelog</h2>
-        <p>Changes since AdaEngine 1.1.0, through <time datetime="2026-12-28">28 December 2026</time>.</p>
+        <p>Changes since AdaEngine 1.1.0, through <time datetime="2026-12-29">29 December 2026</time>.</p>
         <div id="changes">
           <details>
             <summary>Studio editing and playtesting</summary>
             <ul>
+              <li>Open the Audio Mixer, Shader Editor and Terrain from the desktop Tools dock. Connected ACP agents with Editor MCP and the relevant project permissions can edit mixer settings, shaders and terrain. <a href="https://github.com/AdaEngine/Ada/pull/345">Tools dock and agent tools</a></li>
+              <li>Select a Run Destination for the current editor. On Windows, standalone Studio can discover and run on Android phones or emulators after setup. <a href="https://github.com/AdaEngine/Ada/pull/346">Run Destination</a></li>
+              <li>Browse locked AdaScript dependencies in the desktop Files panel, open their managed source and recover missing dependencies from project settings. <a href="https://github.com/AdaEngine/Ada/pull/347">Dependencies</a></li>
+              <li>Switch between 2D and 3D in the mobile viewport. Desktop Transform fields keep the active edit when the Inspector narrows and show read-only values during Play. <a href="https://github.com/AdaEngine/Ada/pull/343">Viewport and Transform controls</a></li>
               <li>Edit the entry scene on mobile, switch between the viewport and Inspector, and run the saved game. Project preparation stays off the main thread, closing Play releases the game world, and obsolete preview builds are cancelled. <a href="https://github.com/AdaEngine/Ada/commit/e5d727fa816c7f9bd3144296c88f07a742689604">Mobile workspace</a> · <a href="https://github.com/AdaEngine/Ada/commit/c77dcd231bab429e3c86f0d218e6c9a3d93bd3b4">Lifecycle</a> · <a href="https://github.com/AdaEngine/Ada/commit/5cf15077baff02cd69a66968dd1246b386dd59d1">Preview cancellation</a></li>
               <li>Use shared Studio controls in the desktop launcher and collapse individual, color-coded components in the scene Inspector. <a href="https://github.com/AdaEngine/Ada/pull/334">Launcher</a> · <a href="https://github.com/AdaEngine/Ada/pull/331">Inspector</a></li>
               <li>AdaUI reuses layout measurements and glyph batches. Studio updates visible timeline rows, reuses model previews and groups key edits for undo. <a href="https://github.com/AdaEngine/Ada/commit/548de58db602fd5656118ae95288a8bba6cbfb3c" aria-label="View commit 548de58db">548de58</a></li>
@@ -371,6 +399,7 @@
               <li>Define native AdaUI views with structs, builders and bindings. Desktop Preview supports static and interactive sessions, refresh, reset and a detached window. <a href="https://github.com/AdaEngine/Ada/commit/cf8683c9ce329028280b0a62fc6253128c148a68" aria-label="View commit cf8683c9c">cf8683c</a></li>
               <li>Inspect declarations and check AdaScript drafts before saving. Choose Auto, Whole project or Off for compiler contracts. Reports distinguish unverified conditions from errors. <a href="https://github.com/AdaEngine/Ada/commit/d7583c36510ffc0aca6d676f132a40d641c0194d" aria-label="View commit d7583c365">d7583c3</a> <a href="https://github.com/AdaEngine/Ada/commit/f902c17b81d01a41c244c318dc90c8f19d10d00a" aria-label="View commit f902c17b8">f902c17</a></li>
               <li>Use Spatial AdaUI to place individual panels or groups of attachments in world space. Bind positions to script values or have a panel face the camera. <a href="https://github.com/AdaEngine/Ada/commit/2f0532fd8151762e083a3b8a6de5f75f38366265" aria-label="View commit 2f0532fd8">2f0532f</a></li>
+              <li>Route audio sources through project mixer buses, adjust gain and low-pass filters, blend between snapshots and vary pitch per source. <a href="#audio-mixer">Audio Mixer</a> · <a href="https://github.com/AdaEngine/Ada/pull/345">Implementation</a></li>
               <li>Play Ogg Vorbis and choose spatial playback per audio source. Existing scenes keep spatial playback by default. <a href="https://github.com/AdaEngine/Ada/commit/c6a11346a96f254a0d27d98259bfaad4c676e2c9" aria-label="View commit c6a11346a">c6a1134</a></li>
               <li>Read both horizontal and vertical scroll deltas for the current frame in Swift and AdaScript. <a href="https://github.com/AdaEngine/Ada/commit/b2171fa499374c6397f951e4294208f120c803c5" aria-label="View commit b2171fa49">b2171fa</a></li>
             </ul>
@@ -410,7 +439,7 @@
             </ul>
           </details>
         </div>
-        <a class="compare" href="https://github.com/AdaEngine/Ada/compare/v1.1.0...5cf15077baff02cd69a66968dd1246b386dd59d1">Compare source revisions ↗</a>
+        <a class="compare" href="https://github.com/AdaEngine/Ada/compare/v1.1.0...89029e5047a90942caa1a021015bd16861923657">Compare source revisions ↗</a>
         <p class="credit">The snow globe and fireworks use <a href="vendor/three.LICENSE.txt">Three.js</a>. The pixelation demo uses the <a href="https://godotengine.org/press/">Godot Engine icon</a> by Andrea Calabrò, © 2017, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The browser applies the color and pixel effects.</p>
       </section>
     </div>
