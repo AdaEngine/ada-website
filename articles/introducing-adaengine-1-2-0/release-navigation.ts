@@ -7,6 +7,9 @@ if (mount) {
     siteBase: import.meta.env.BASE_URL,
     localPlayground: import.meta.env.DEV,
   })
+  for (const translation of document.querySelectorAll<HTMLElement>('[data-note-language]')) {
+    translation.hidden = translation.dataset.noteLanguage !== locale
+  }
   const download = document.querySelector<HTMLAnchorElement>('.download-cta')
   const label = download?.querySelector('span')
   if (download && label) {

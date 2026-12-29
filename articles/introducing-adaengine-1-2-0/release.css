@@ -123,6 +123,34 @@ html { scroll-padding-top: 60px; }
 #highlights { margin-top: 48px; }
 h2 { font-size: clamp(35px, 4.7vw, 62px); letter-spacing: -.055em; line-height: 1.05; margin-bottom: 32px; text-wrap: balance; }
 h3 { font-size: clamp(25px, 2.45vw, 34px); letter-spacing: -.04em; line-height: 1.1; margin: 12px 0 15px; text-wrap: balance; }
+.release-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 36px);
+  max-width: 860px;
+  margin: clamp(28px, 4vw, 56px) auto 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.release-note-portrait {
+  width: clamp(88px, 12vw, 140px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 37%;
+  border-radius: 8px;
+}
+.release-note h2 {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -.03em;
+}
+.release-note p { color: #c1c5d0; }
+.release-note p + p { margin-top: 12px; }
+.release-note .release-note-signature { margin-top: 20px; }
 strong, code, kbd { color: var(--fg); }
 code, kbd { font: .9em var(--font-mono); overflow-wrap: anywhere; }
 .copy, .paired > div, .tiles article { display: flex; flex-direction: column; min-width: 0; }
@@ -366,6 +394,8 @@ footer .actions { justify-content: center; margin-top: 24px; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 32px); }
+  .release-note { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .release-note-portrait { width: 76px; }
   #weather { min-width: auto; font-size: 12px; padding: 7px; min-height: 44px; gap: 4px; margin-left: 0; }
   .intro .label, .release-sections, .actions, .links { font-size: 12px; }
   h2 { margin-bottom: 22px; }
