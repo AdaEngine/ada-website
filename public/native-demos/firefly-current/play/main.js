@@ -5,6 +5,13 @@ import { WASI, File, OpenFile, ConsoleStdout, PreopenDirectory, Directory } from
 import { createInstantiator } from "./bridge-js.js";
 import { SwiftRuntime } from "./runtime.mjs";
 
+const assetVersion = new URL(import.meta.url).searchParams.get("v");
+function versionedURL(path) {
+  const url = new URL(path, import.meta.url);
+  if (assetVersion) url.searchParams.set("v", assetVersion);
+  return url;
+}
+
 const loader = document.getElementById("ada-loader");
 const loaderStatus = document.getElementById("ada-loader-status");
 const loaderProgress = document.getElementById("ada-loader-progress");
@@ -38,7 +45,7 @@ function failLoader(error) {
 
 async function run() {
   updateLoader(2, "Loading WebAssembly…", { indeterminate: true });
-  const wasmURL = new URL("./WASMShowcase-cb74297b.wasm.gz", import.meta.url);
+  const wasmURL = new URL("./WASMShowcase-49101236.wasm.gz", import.meta.url);
   if (!navigator.gpu) throw new Error("Open this benchmark in a browser with hardware WebGPU enabled.");
   const startup = globalThis.__adaStudioStartup;
   startup?.("engine");
@@ -51,7 +58,7 @@ async function run() {
         : response.body.pipeThrough(new DecompressionStream("gzip"));
       return new Response(body, { headers: {
         "Content-Type": "application/wasm",
-        "Content-Length": "114745961",
+        "Content-Length": "115027556",
       } });
     }).then(response => compileEngine(response, (received, total) => {
       updateLoader(5 + 43 * received / total, "Loading WebAssembly…");
@@ -109,21 +116,21 @@ async function run() {
   globalThis.__adaWebGPUDevice = device;
   // The browser renders through SAGA. Presentation attaches to the engine canvas when its window is created.
   updateLoader(66, "Opening SAGA WebGPU host…");
-  const { openWebGPU } = await import("./saga-webgpu.mjs");
+  const { openWebGPU } = await import(versionedURL("./saga-webgpu.mjs").href);
   globalThis.__adaSAGAHost = await openWebGPU(null, { deferCanvas: true });
   globalThis.__adaSAGADebug = new URLSearchParams(location.search).has("sagadebug");
 
   async function makeResourcePreopenDirectories() {
     updateLoader(68, "Loading resources…");
     startup?.("resources");
-    const response = await fetch(new URL("./ada-resource-manifest.json", import.meta.url));
+    const response = await fetch(versionedURL("./ada-resource-manifest.json"));
     const manifest = response.ok ? await response.json() : [];
     installResourceFetchResolver(manifest);
     const root = new Map();
 
     const resources = await fetchResources(
       manifest,
-      (url, options) => fetch(new URL(url, import.meta.url), options),
+      (url, options) => fetch(versionedURL(url), options),
       (done, total) => {
         updateLoader(68 + 10 * done / total, "Loading resources…");
         startup?.("resources", done, total);
@@ -198,7 +205,7 @@ async function run() {
     const resourceURLsByPath = new Map();
     for (const entry of manifest) {
       if (!entry || typeof entry.path !== "string" || typeof entry.url !== "string") continue;
-      const resourceURL = new URL(entry.url, import.meta.url).href;
+      const resourceURL = versionedURL(entry.url).href;
       const relativePath = entry.path.replace(/^\/+/, "");
       resourceURLsByPath.set(entry.path, resourceURL);
       resourceURLsByPath.set(relativePath, resourceURL);
@@ -267,7 +274,7 @@ async function run() {
   updateLoader(90, "Instantiating WebAssembly…", { indeterminate: true });
   let madoHost;
   if (WebAssembly.Module.imports(wasmModule).some(({module}) => module === "mado")) {
-    const { createMadoHost } = await import("./mado-runtime.js");
+    const { createMadoHost } = await import(versionedURL("./mado-runtime.js").href);
     document.addEventListener("keydown", event => {
       const target = event.target;
       const isCanvas = target?.matches?.("canvas[data-mado-window]");

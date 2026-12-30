@@ -7,9 +7,9 @@
   "description": "Orbit a turbine with up to 4,096 animated mesh instances and live WebGPU frame timings.",
   "sourcePath": "Benchmarks/WASM/Sources/Foundry.swift",
   "sourceRepository": "AdaEngine/Ada",
-  "sourceRef": "f7600346b6d317a4f1851d3438c101977d0535c6",
+  "sourceRef": "6cc1dc8f5df6469cefb9179b1d397d97572d135f",
   "source": "native-demos/firefly-current/play/Foundry.swift",
-  "embed": "native-demos/firefly-current/play/embed.html?scene=foundry&v=cb74297b",
+  "embed": "native-demos/firefly-current/play/embed.html?scene=foundry&v=49101236",
   "browser": {
     "description": "Orbit a turbine with up to 4,096 animated mesh instances and live WebGPU frame timings.",
     "requirements": "Use a browser with hardware WebGPU. Click the demo to focus the keyboard controls.",
