@@ -349,9 +349,9 @@
       "description": "Guide a swarm of up to 50,000 sprites and watch the live WebGPU frame counter.",
       "sourcePath": "Benchmarks/WASM/Sources/Fireflies.swift",
       "sourceRepository": "AdaEngine/Ada",
-      "sourceRef": "6cc1dc8f5df6469cefb9179b1d397d97572d135f",
+      "sourceRef": "f7600346b6d317a4f1851d3438c101977d0535c6",
       "source": "native-demos/firefly-current/play/Fireflies.swift",
-      "embed": "native-demos/firefly-current/play/embed.html?scene=fireflies&v=49101236",
+      "embed": "native-demos/firefly-current/play/embed.html?scene=fireflies&v=cb74297b",
       "browser": {
         "description": "Guide a swarm of up to 50,000 sprites and watch the live WebGPU frame counter.",
         "requirements": "Use a browser with hardware WebGPU. Click the demo to focus the keyboard controls.",
@@ -385,9 +385,9 @@
       "description": "Orbit a turbine with up to 4,096 animated mesh instances and live WebGPU frame timings.",
       "sourcePath": "Benchmarks/WASM/Sources/Foundry.swift",
       "sourceRepository": "AdaEngine/Ada",
-      "sourceRef": "6cc1dc8f5df6469cefb9179b1d397d97572d135f",
+      "sourceRef": "f7600346b6d317a4f1851d3438c101977d0535c6",
       "source": "native-demos/firefly-current/play/Foundry.swift",
-      "embed": "native-demos/firefly-current/play/embed.html?scene=foundry&v=49101236",
+      "embed": "native-demos/firefly-current/play/embed.html?scene=foundry&v=cb74297b",
       "browser": {
         "description": "Orbit a turbine with up to 4,096 animated mesh instances and live WebGPU frame timings.",
         "requirements": "Use a browser with hardware WebGPU. Click the demo to focus the keyboard controls.",
@@ -433,7 +433,7 @@
       "sourceRef": "b91af61231568ecee87c1c176575805c83c26dd9",
       "source": "native-demos/zerg-rush/source.swift",
       "hasBuild": true,
-      "embed": "native-demos/zerg-rush/play/embed.html",
+      "embed": "native-demos/zerg-rush/play/embed.html?v=421a1e78d606b6",
       "browser": {
         "description": "Play Zerg Rush in a WebGPU browser or download it for Windows. Fire on the beat, dodge the Hounds and face the Conductor in this rhythm shooter built with AdaEngine.",
         "requirements": "Use a desktop browser with WebGPU, a mouse and a keyboard.",

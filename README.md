@@ -12,13 +12,15 @@ The production site is published at `https://adaengine.org/`, so the Vite base p
 
 The Zerg Rush release lives under `public/native-demos/zerg-rush`. The catalog generator merges its `metadata.json` into `public/demos/manifest.json` during `npm run geo`. This keeps the Windows download, screenshots and game player together when the examples exporter replaces `public/demos`.
 
-To update the browser game, check out the AdaExamples revision in `sourceRef` and follow the [browser build notes](https://github.com/AdaEngine/AdaExamples/blob/b91af61231568ecee87c1c176575805c83c26dd9/Samples/ZergRush/Design/Validation.md#browser-build). Run the following in `Samples/ZergRush` on Linux or WSL.
+To update the browser game, check out the AdaExamples revision in `sourceRef` and follow the [browser build notes](https://github.com/AdaEngine/AdaExamples/blob/b91af61231568ecee87c1c176575805c83c26dd9/Samples/ZergRush/Design/Validation.md#browser-build). The site build uses Swift 6.3.2 and [Ada `release/1.2.0` at `6cc1dc8f`](https://github.com/AdaEngine/Ada/commit/6cc1dc8f5df6469cefb9179b1d397d97572d135f). Run the following in `Samples/ZergRush` on Linux or WSL with the engine checkout available locally.
 
 ```sh
+export ADAENGINE_PACKAGE_PATH=/path/to/AdaEngine
+export ADAENGINE_GRAVITY_PACKAGE_PATH="$ADAENGINE_PACKAGE_PATH/Sources/gravity-lang"
 bash Web/build.sh .local/web/play --poster ../conductor.png
 ```
 
-Replace `public/native-demos/zerg-rush/play` with that output. Include the WASI shim's `dist` directory and the notices. The compressed WebAssembly, data and audio filenames include content hashes. Publish the loader with these files in the same commit. Keep `sourceRef` and `source.swift` in sync with the sample. The Windows ZIP has a separate release URL and size.
+Include `Assets/Audio/ProjectMixer.adamix` in the build inputs with Ada's default Master bus. Replace `public/native-demos/zerg-rush/play` with the packaged output, including the WASI shim's `dist` directory and the notices. The compressed WebAssembly, data and audio filenames include content hashes. Publish the loader with these files in the same commit and set the catalog's embed `v` to the version used by `main.js` in `embed.html`. Keep `sourceRef` and `source.swift` in sync with the sample. The Windows ZIP has a separate release URL and size.
 
 ## Link preview image
 

@@ -152,7 +152,7 @@
   <link rel="stylesheet" href="./showcase.css">
   <script type="module" src="./showcase.mjs"></script>
   <script type="module">
-    import("./player.mjs?v=49101236").catch(error => {
+    import("./player.mjs").catch(error => {
       document.getElementById("ada-loader").dataset.state = "error";
       document.getElementById("ada-loader-status").textContent = "Could not load the player: " + error.message;
       document.getElementById("ada-loader-progress").dataset.indeterminate = "false";

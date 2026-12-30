@@ -19,7 +19,7 @@
   "sourceRef": "b91af61231568ecee87c1c176575805c83c26dd9",
   "source": "native-demos/zerg-rush/source.swift",
   "hasBuild": true,
-  "embed": "native-demos/zerg-rush/play/embed.html",
+  "embed": "native-demos/zerg-rush/play/embed.html?v=421a1e78d606b6",
   "browser": {
     "description": "Play Zerg Rush in a WebGPU browser or download it for Windows. Fire on the beat, dodge the Hounds and face the Conductor in this rhythm shooter built with AdaEngine.",
     "requirements": "Use a desktop browser with WebGPU, a mouse and a keyboard.",
