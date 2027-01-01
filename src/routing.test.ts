@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { assetsFor, parseRelease, selectDownloadCatalog, appStoreURL } from './downloads.ts'
+import { assetsFor, parseRelease, selectDownloadCatalog, appStoreURL, fallbackRelease, cachedVersionDownloadCatalog, packageAssetsFor, assetArchitecture, assetLabel, loadDownloadCatalog, loadVersionDownloadCatalog } from './downloads.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { markdownToHtml } from './content.ts'
@@ -254,19 +254,19 @@ const releaseFixture = (tag: string, names: string[]) => ({
   assets: names.map(name => ({ name, browser_download_url: `https://github.com/AdaEngine/AdaEngine/releases/download/${tag}/${name}` })),
 })
 const installerRelease = releaseFixture('editor-v1.0-3', ['AdaEngine-1.0-3-macOS.zip', 'AdaEngine-windows.zip', 'AdaEngine-Linux.AppImage', 'AdaEngine-1.0-3-macOS.zip.sha256'])
-const selectedRelease = selectDownloadCatalog([releaseFixture('2.0.0', []), installerRelease]).latest
+const selectedRelease = selectDownloadCatalog([releaseFixture('2.0.0', []), installerRelease], '1.0')!.latest
 assert.equal(selectedRelease.version, '1.0')
 assert.equal(assetsFor('macos', selectedRelease).length, 1)
 assert.equal(assetsFor('windows', selectedRelease).length, 1)
 assert.equal(assetsFor('linux', selectedRelease).length, 1)
 const staggeredRelease = selectDownloadCatalog([
-  releaseFixture('v1.1.0', ['AdaStudio-v1.1.0-windows-x86_64.zip']),
-  installerRelease,
+  releaseFixture('v2.1.0', ['AdaStudio-v2.1.0-windows-x86_64.zip']),
+  releaseFixture('editor-v2.0-3', ['AdaEngine-2.0-3-macOS.zip', 'AdaEngine-Linux.AppImage']),
 ])
-assert.equal(staggeredRelease.latest.version, '1.1.0')
-assert.equal(staggeredRelease.platforms.windows?.version, '1.1.0')
-assert.equal(staggeredRelease.platforms.macos?.version, '1.0')
-assert.equal(staggeredRelease.platforms.linux?.version, '1.0')
+assert.equal(staggeredRelease.latest.version, '2.1.0')
+assert.equal(staggeredRelease.platforms.windows?.version, '2.1.0')
+assert.equal(staggeredRelease.platforms.macos?.version, '2.0')
+assert.equal(staggeredRelease.platforms.linux?.version, '2.0')
 assert.equal(parseRelease({ ...installerRelease, prerelease: true }), undefined)
 assert.equal(parseRelease({ ...installerRelease, html_url: 'javascript:alert(1)' }), undefined)
 assert.equal(parseRelease({ ...installerRelease, assets: [{ name: 'bad.exe', browser_download_url: 'https://example.com/bad.exe' }] })?.assets.length, 0)
@@ -276,8 +276,66 @@ const canonicalInstaller = {
   html_url: installerRelease.html_url.replace('/AdaEngine/AdaEngine/', '/AdaEngine/Ada/'),
   assets: installerRelease.assets.map(asset => ({ ...asset, browser_download_url: asset.browser_download_url.replace('/AdaEngine/AdaEngine/', '/AdaEngine/Ada/') })),
 }
-assert.equal(assetsFor('macos', selectDownloadCatalog([canonicalInstaller]).latest).length, 1)
+assert.equal(assetsFor('macos', selectDownloadCatalog([canonicalInstaller], '1.0')!.latest).length, 1)
 assert.equal(parseRelease(canonicalInstaller)?.url, canonicalInstaller.html_url)
+
+const publishedAssets = [
+  'AdaEngine-1.2.0-20261229-macOS.zip',
+  'AdaEngine-1.2.0-20261230-macOS-arm64.zip',
+  'AdaStudio-Setup-1.2.0-windows-x86_64.exe',
+  'AdaStudio-Setup-1.2.0-hotfix.1-windows-x86_64.exe',
+  'AdaStudio-v1.2.0-windows-x86_64.zip',
+  'AdaStudio-1.2.0-hotfix.1-windows-x86_64.zip',
+  'AdaStudio-1.2.0-x86_64-linux.tar.gz',
+  'AdaStudio-1.2.0-hotfix.1-x86_64-linux.tar.gz',
+  'adastudio.exe',
+  'adastudio-macos-universal',
+  'adastudio-linux-x86_64',
+  'adastudio-linux-aarch64',
+]
+const actual = releaseFixture('v1.2.0', [...publishedAssets, 'AdaStudio-Setup-1.2.0-hotfix.1-windows-x86_64.exe.sha256', 'ada-studio-docs.json'])
+const actualParsed = parseRelease(actual)!
+const names = (assets: { name: string }[]) => assets.map(asset => asset.name)
+const windows = packageAssetsFor('windows', actualParsed)
+assert.deepEqual(names(windows.preferred), [publishedAssets[3], publishedAssets[5]])
+assert.deepEqual(windows.preferred.map(assetLabel), ['Installer', 'Portable ZIP'])
+assert.deepEqual(names(windows.earlier), [publishedAssets[2], publishedAssets[4]])
+assert.deepEqual(names(windows.cli), [publishedAssets[8]])
+const mac = packageAssetsFor('macos', actualParsed)
+assert.deepEqual(names(mac.preferred), [publishedAssets[1]])
+assert.equal(assetArchitecture(mac.preferred[0]), 'ARM64')
+assert.deepEqual(names(mac.earlier), [publishedAssets[0]])
+assert.equal(assetArchitecture(mac.earlier[0]), '', 'Do not infer Intel support from an unnamed architecture')
+assert.deepEqual(names(mac.cli), [publishedAssets[9]])
+const linux = packageAssetsFor('linux', actualParsed)
+assert.deepEqual(names(linux.preferred), [publishedAssets[7]])
+assert.deepEqual(names(linux.earlier), [publishedAssets[6]])
+assert.deepEqual(names(linux.cli), [publishedAssets[10], publishedAssets[11]])
+assert.deepEqual(names(fallbackRelease.assets).sort(), [...publishedAssets].sort())
+assert.equal(selectDownloadCatalog([installerRelease]).latest.version, '1.2.0', 'Do not let a stale feed downgrade known release')
+assert.equal(cachedVersionDownloadCatalog('1.2.0')?.latest.url, 'https://github.com/AdaEngine/Ada/releases/tag/v1.2.0')
+assert.equal(cachedVersionDownloadCatalog('1.3.0'), undefined, 'Never substitute a different version for a pinned request')
+const oldSnapshot = releaseFixture('v1.2.0', [publishedAssets[2]])
+const merged = selectDownloadCatalog([oldSnapshot], '1.2.0')!
+assert.deepEqual(names(packageAssetsFor('windows', merged.latest).preferred), [publishedAssets[3], publishedAssets[5]])
+assert.equal(selectDownloadCatalog([releaseFixture('v1.10.0', ['AdaStudio-windows.zip']), actual]).latest.version, '1.10.0', 'Sort version components numerically')
+
+const originalFetch = globalThis.fetch
+try {
+  globalThis.fetch = async () => { throw new Error('Offline fixture') }
+  assert.equal((await loadDownloadCatalog()).latest.version, '1.2.0')
+  assert.equal((await loadVersionDownloadCatalog('1.2.0'))?.latest.version, '1.2.0')
+  assert.equal(await loadVersionDownloadCatalog('9.9.9'), undefined)
+  globalThis.fetch = async () => new Response(null, { status: 403 })
+  assert.equal((await loadDownloadCatalog()).latest.version, '1.2.0')
+  const requests: string[] = []
+  globalThis.fetch = async url => {
+    requests.push(String(url))
+    return Response.json(releaseFixture('v1.3.0', ['AdaStudio-1.3.0-windows-x64.exe']))
+  }
+  assert.equal((await loadVersionDownloadCatalog('1.3.0'))?.latest.version, '1.3.0')
+  assert.deepEqual(requests, ['https://api.github.com/repos/AdaEngine/Ada/releases/tags/v1.3.0'])
+} finally { globalThis.fetch = originalFetch }
 
 assert.equal(playgroundURL('adaengine.org'), 'https://cloud.adaengine.org/games')
 assert.equal(playgroundURL('store-test.adaengine.org'), 'https://cloud-test.adaengine.org/games')
