@@ -7,7 +7,7 @@ import './theme.css'
 import './build.css'
 import './commercial.css'
 import { renderPricingContent, renderPublicLegalContent } from './commercial'
-import { appStoreURL, assetsFor, assetLabel, fallbackDownloadCatalog, fallbackRelease, loadDownloadCatalog, loadVersionDownloadCatalog, type DownloadCatalog, type DesktopPlatform } from './downloads'
+import { appStoreURL, releasesURL, assetLabel, assetArchitecture, assetRevision, packageAssetsFor, cachedVersionDownloadCatalog, fallbackDownloadCatalog, fallbackRelease, loadDownloadCatalog, loadVersionDownloadCatalog, type DownloadCatalog, type DesktopPlatform, type ReleaseAsset } from './downloads'
 import { languageClass, renderHighlightedCodeLines } from './codeHighlight'
 import { articles, releasePreview, getArticleBySlug, type ArticleAuthor, type ArticleHeading } from './content'
 import { findDemoBySlug, groupDemosByTag, loadDemoSource, loadDemosManifest, type DemoEntry, type DemosManifest } from './demos'
@@ -1277,14 +1277,23 @@ function renderDownloadCards(catalog: DownloadCatalog, includeAppStore = true): 
   ]
   const desktopCards = platforms.map(({ id, title, description }) => {
     const release = catalog.platforms[id]
-    const assets = release ? assetsFor(id, release) : []
+    const packages = release ? packageAssetsFor(id, release) : { preferred: [], earlier: [], cli: [] }
+    const assetLink = (asset: ReleaseAsset, primary = false) => {
+      const architecture = assetArchitecture(asset)
+      const revision = assetRevision(asset)
+      const title = [t(assetLabel(asset)), architecture && t(architecture)].filter(Boolean).join(' · ')
+      return `<a class="${primary ? 'header-buttons' : 'download-source-link'}" href="${escapeHtml(asset.url)}" title="${escapeHtml(asset.name)}">${title} <span>v${escapeHtml(release?.version ?? '')}${revision ? ' · ' + escapeHtml(revision) : ''}</span>${primary ? '' : `<small>${escapeHtml(asset.name)}</small>`}</a>`
+    }
+    const alternatives = (label: string, assets: ReleaseAsset[]) => assets.length
+      ? `<details class="download-alternatives"><summary>${t(label)}</summary><ul>${assets.map(asset => `<li>${assetLink(asset)}</li>`).join('')}</ul></details>`
+      : ''
     return `<article class="platform-download" aria-labelledby="download-${id}">
       <span class="platform-symbol platform-symbol-image" aria-hidden="true" style="--platform-icon: url('${assetFor(`images/downloads/${id}.svg`)}')"></span>
       <h2 id="download-${id}">${title}</h2><p>${description}</p>
-      <div class="platform-download-actions">${release && assets.length
-        ? assets.map(asset => `<a class="header-buttons" href="${escapeHtml(asset.url)}">${t(assetLabel(asset))} <span>v${escapeHtml(release.version)}</span></a>`).join('')
-        : `<span class="download-status">${t("Installer coming soon")}</span><a class="download-source-link" href="${escapeHtml(catalog.latest.url)}">${t("Get the source code ↗")}</a>`
-      }</div>
+      <div class="platform-download-actions">${packages.preferred.length
+        ? packages.preferred.map(asset => assetLink(asset, true)).join('')
+        : `<span class="download-status">${t("No desktop package listed")}</span><a class="download-source-link" href="${escapeHtml(release?.url ?? catalog.latest.url)}">${t("View release on GitHub")}</a>`
+      }${alternatives('Earlier builds', packages.earlier)}${alternatives('CLI tools', packages.cli)}</div>
     </article>`
   }).join('')
   if (!includeAppStore) return desktopCards
@@ -1419,14 +1428,18 @@ function requestedDownloadVersion(): string | null {
 function renderDownloadPage() {
   const version = requestedDownloadVersion()
   if (version) {
+    const cached = cachedVersionDownloadCatalog(version)
     app.innerHTML = `${renderHeader()}
       <main class="page-shell download-page-shell"><section class="container content-restriction download-page">
         <header class="download-hero">
           <h1>${message('Download Ada Studio {0}', version)}</h1>
-          <p role="status" data-version-download-status>${t('Checking for installers…')}</p>
-          <a class="download-release" href="${hrefFor('/download')}">${t('Other versions')} <span aria-hidden="true">↗</span></a>
+          <p role="status" data-version-download-status>${cached ? t("Choose your platform. Start building.") : t('Checking for installers…')}</p>
+          <div class="download-release-links">
+            <a class="download-release" href="${hrefFor('/download')}">${t('Other versions')} <span aria-hidden="true">↗</span></a>
+            <a class="download-release" data-version-release-link href="${escapeHtml(cached?.latest.url ?? releasesURL)}">${t('View releases on GitHub')} <span aria-hidden="true">↗</span></a>
+          </div>
         </header>
-        <div class="download-grid" data-download-cards hidden></div>
+        <div class="download-grid" data-download-cards${cached ? '' : ' hidden'}>${cached ? renderDownloadCards(cached, false) : ''}</div>
       </section></main>
       ${renderFooter()}`
     return
@@ -1436,8 +1449,9 @@ function renderDownloadPage() {
       <header class="download-hero"><p class="hero-eyebrow">${t("Make something of your own")}</p>
         <h1>${t("Download Ada")}</h1><p>${t("Choose your platform. Start building.")}</p>
         <div class="download-release-links">
-          <a class="download-release" href="${hrefFor('/articles/introducing-adaengine-1-1-0')}">${t("What's new in 1.1.0")} <span aria-hidden="true">↗</span></a>
+          <a class="download-release" href="/articles/introducing-adaengine-1-2-0/" hreflang="en">${t('What’s new in AdaEngine 1.2.0')} <span aria-hidden="true">↗</span></a>
           <a class="download-release" data-release-link href="${fallbackRelease.url}">${t("Release notes ·")} <span data-download-version>v${fallbackRelease.version}</span> ↗</a>
+          <a class="download-release" href="${releasesURL}">${t('View releases on GitHub')} <span aria-hidden="true">↗</span></a>
         </div>
       </header>
       <div class="download-grid" data-download-cards>${renderDownloadCards(fallbackDownloadCatalog)}</div>
@@ -1453,10 +1467,12 @@ async function refreshDownloads() {
     const catalog = await loadVersionDownloadCatalog(version)
     const status = document.querySelector<HTMLElement>('[data-version-download-status]')
     if (!catalog) {
-      if (status) status.textContent = t('Installers for this version are not available yet.')
+      if (status) status.textContent = t('Could not load installers for this version. Check releases on GitHub.')
       return
     }
     if (status) status.textContent = t('Choose your platform. Start building.')
+    const releaseLink = document.querySelector<HTMLAnchorElement>('[data-version-release-link]')
+    if (releaseLink) releaseLink.href = catalog.latest.url
     cards.innerHTML = renderDownloadCards(catalog, false)
     cards.hidden = false
     return
