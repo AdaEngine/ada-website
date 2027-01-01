@@ -16,7 +16,7 @@ await build({ configFile: false, publicDir: false, logLevel: 'silent', define: {
 } })
 const code = readFileSync(join(output, 'site.js'), 'utf8')
 const manifest = JSON.parse(readFileSync('public/demos/manifest.json', 'utf8'))
-async function page(path, run, { languages = ['en-US'], saved, storageBlocked = false, saveData = false, hostname = 'adaengine.org', services = false, signedIn = false, releaseFeed } = {}) {
+async function page(path, run, { languages = ['en-US'], saved, storageBlocked = false, saveData = false, hostname = 'adaengine.org', services = false, signedIn = false, releaseFeed, exactRelease } = {}) {
   const w = new Window({ url: 'https://' + hostname + path })
   const redirects = [], navigations = []
   w.location.assign = url => { navigations.push(url) }
@@ -41,6 +41,11 @@ async function page(path, run, { languages = ['en-US'], saved, storageBlocked = 
       }[path]
       if (data === undefined) throw new Error('Unexpected service endpoint: ' + path)
       return Response.json(data)
+    }
+    if (String(url).startsWith('https://api.github.com/repos/AdaEngine/Ada/releases/tags/')) {
+      const tag = decodeURIComponent(String(url).split('/').at(-1))
+      const release = exactRelease?.tag_name === tag ? exactRelease : releaseFeed?.find(item => item.tag_name === tag)
+      return release ? Response.json(release) : new Response(null, { status: 404 })
     }
     if (releaseFeed && String(url).startsWith('https://api.github.com/repos/AdaEngine/Ada/releases?')) return Response.json(releaseFeed)
     if (String(url).endsWith('demos/manifest.json')) return Response.json(manifest)
@@ -136,7 +141,7 @@ test('A blocked clipboard opens the prompt for manual copying', () => page('/bui
 test('Russian download page localizes dynamic cards and keeps page, query and hash when switching', () => page('/ru/download?from=home#mac', (doc, w, _redirects, navigations) => {
   assert.equal(doc.documentElement.lang, 'ru')
   assert.equal(doc.querySelector('h1').textContent, 'Скачать Ada')
-  assert.match(doc.querySelector('[data-download-cards]').textContent, /Скачать|Установщик скоро появится/)
+  assert.match(doc.querySelector('[data-download-cards]').textContent, /Установщик|ZIP-архив/)
   assert.equal(doc.querySelector('.navigation-item-link').getAttribute('href'), '/ru')
   assert.equal(doc.querySelector('link[rel=canonical]').href, 'https://adaengine.org/ru/download')
   const picker = doc.querySelector('[data-site-language]')
@@ -205,25 +210,80 @@ test('links from the home and news pages open the English 1.2 preview and its tw
   }
 })
 
-test('the 1.2 download route never substitutes installers from another release', async () => {
-  const release = version => ({
-    tag_name: 'v' + version,
-    html_url: 'https://github.com/AdaEngine/Ada/releases/tag/v' + version,
-    assets: [{
-      name: `AdaStudio-${version}-windows-x64.exe`,
-      browser_download_url: `https://github.com/AdaEngine/Ada/releases/download/v${version}/AdaStudio-${version}-windows-x64.exe`,
-    }],
-  })
-  await page('/ru/download?version=1.2.0', doc => {
-    assert.match(doc.querySelector('h1').textContent, /Скачать Ada Studio 1\.2\.0/)
-    assert.match(doc.querySelector('[data-version-download-status]').textContent, /пока недоступны/)
+const desktopReleaseFixture = (version, names = [`AdaStudio-${version}-windows-x64.exe`]) => ({
+  tag_name: 'v' + version,
+  html_url: 'https://github.com/AdaEngine/Ada/releases/tag/v' + version,
+  assets: names.map(name => ({
+    name, browser_download_url: `https://github.com/AdaEngine/Ada/releases/download/v${version}/${name}`,
+  })),
+})
+const publishedDesktopPackages = [
+  'AdaEngine-1.2.0-20261229-macOS.zip',
+  'AdaEngine-1.2.0-20261230-macOS-arm64.zip',
+  'AdaStudio-Setup-1.2.0-windows-x86_64.exe',
+  'AdaStudio-Setup-1.2.0-hotfix.1-windows-x86_64.exe',
+  'AdaStudio-v1.2.0-windows-x86_64.zip',
+  'AdaStudio-1.2.0-hotfix.1-windows-x86_64.zip',
+  'AdaStudio-1.2.0-x86_64-linux.tar.gz',
+  'AdaStudio-1.2.0-hotfix.1-x86_64-linux.tar.gz',
+  'adastudio.exe',
+  'adastudio-macos-universal',
+  'adastudio-linux-x86_64',
+  'adastudio-linux-aarch64',
+]
+function assertDownloadPackages(doc, russian) {
+  const card = platform => doc.getElementById('download-' + platform).closest('article')
+  const names = (platform, selector) => [...card(platform).querySelectorAll(selector)].map(link => link.href.split('/').at(-1))
+  assert.equal(doc.querySelector('[data-download-cards]').hidden, false)
+  assert.deepEqual(names('windows', 'a.header-buttons'), [publishedDesktopPackages[3], publishedDesktopPackages[5]])
+  assert.match(card('windows').querySelectorAll('a.header-buttons')[0].textContent, russian ? /Установщик/ : /Installer/)
+  assert.match(card('windows').querySelectorAll('a.header-buttons')[1].textContent, russian ? /Портативный ZIP/ : /Portable ZIP/)
+  assert.deepEqual(names('macos', 'a.header-buttons'), [publishedDesktopPackages[1]])
+  assert.match(card('macos').querySelector('a.header-buttons').textContent, /ARM64/)
+  assert.deepEqual(names('linux', 'a.header-buttons'), [publishedDesktopPackages[7]])
+  assert.match(card('windows').querySelector('details summary').textContent, russian ? /Предыдущие сборки/ : /Earlier builds/)
+  assert.deepEqual(names('windows', 'details:first-of-type a'), [publishedDesktopPackages[2], publishedDesktopPackages[4]])
+  assert.deepEqual(names('windows', 'details:last-of-type a'), [publishedDesktopPackages[8]])
+  assert.match(card('windows').querySelector('details:last-of-type summary').textContent, russian ? /Инструменты CLI/ : /CLI tools/)
+  assert.deepEqual(names('macos', 'details:first-of-type a'), [publishedDesktopPackages[0]])
+  assert.deepEqual(names('macos', 'details:last-of-type a'), [publishedDesktopPackages[9]])
+  assert.deepEqual(names('linux', 'details:last-of-type a'), [publishedDesktopPackages[10], publishedDesktopPackages[11]])
+  for (const link of doc.querySelectorAll('[data-download-cards] a[href*="/releases/download/"]')) {
+    assert.match(link.href, /github\.com\/AdaEngine\/Ada\/releases\/download\/v1\.2\.0\//)
+  }
+}
+test('the verified 1.2 download packages render in English and Russian even without GitHub API access', async () => {
+  for (const [prefix, russian] of [['', false], ['/ru', true]]) {
+    await page(prefix + '/download?version=1.2.0', doc => {
+      assertDownloadPackages(doc, russian)
+      assert.equal(doc.querySelector('[data-version-release-link]').href, 'https://github.com/AdaEngine/Ada/releases/tag/v1.2.0')
+      assert.equal(doc.querySelector('.platform-download-ios'), null)
+    })
+    await page(prefix + '/download', doc => {
+      assertDownloadPackages(doc, russian)
+      assert.equal(doc.querySelector('[data-download-version]').textContent, 'v1.2.0')
+      assert.ok(doc.querySelector('.platform-download-ios'))
+    }, { releaseFeed: [desktopReleaseFixture('1.0.0')] })
+    await page(prefix + '/download?version=1.2.0', doc => {
+      assertDownloadPackages(doc, russian)
+    }, { releaseFeed: [desktopReleaseFixture('1.2.0', [...publishedDesktopPackages, publishedDesktopPackages[3] + '.sha256'])] })
+  }
+})
+test('a pinned download route never substitutes installers from another release, and links to GitHub', async () => {
+  await page('/ru/download?version=1.4.0', doc => {
+    assert.match(doc.querySelector('h1').textContent, /Скачать Ada Studio 1\.4\.0/)
+    assert.match(doc.querySelector('[data-version-download-status]').textContent, /Не удалось загрузить список/)
+    assert.equal(doc.querySelector('[data-version-release-link]').href, 'https://github.com/AdaEngine/Ada/releases')
     assert.equal(doc.querySelector('[data-download-cards] a'), null)
-  }, { releaseFeed: [release('1.3.0'), release('1.1.0')] })
-  await page('/download?version=1.2.0', doc => {
+  }, { releaseFeed: [desktopReleaseFixture('1.3.0'), desktopReleaseFixture('1.1.0')] })
+  // The exact tag can be available even when it is omitted from the first feed page.
+  await page('/download?version=1.3.0', (doc, _w, _redirects, _navigations, requests) => {
     const installers = doc.querySelectorAll('[data-download-cards] a[href*="/releases/download/"]')
     assert.equal(installers.length, 1)
-    assert.match(installers[0].href, /\/v1\.2\.0\//)
-  }, { releaseFeed: [release('1.3.0'), release('1.2.0'), release('1.1.0')] })
+    assert.match(installers[0].href, /\/v1\.3\.0\//)
+    assert.ok(requests.includes('https://api.github.com/repos/AdaEngine/Ada/releases/tags/v1.3.0'))
+    assert.ok(!requests.some(url => url.includes('/releases?')))
+  }, { releaseFeed: [desktopReleaseFixture('1.2.0')], exactRelease: desktopReleaseFixture('1.3.0') })
 })
 
 test('the 1.2 preview ships its linked media, cover and chapter anchors', async () => {
